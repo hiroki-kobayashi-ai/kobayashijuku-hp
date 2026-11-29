@@ -104,8 +104,12 @@ def ga_tag():
     gid = SITE.get("ga_id", "")
     if not gid:
         return ""
-    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
-            f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{gid}");</script>')
+    # 社内の確認用：?nostat=1 で開いた端末は計測しない（?nostat=0 で解除）。?src=xxx は流入元として記録
+    return ('<script>(function(){var q=new URLSearchParams(location.search),n=q.get("nostat");'
+            'try{if(n==="1")localStorage.setItem("lp_nostat","1");if(n==="0")localStorage.removeItem("lp_nostat");if(localStorage.getItem("lp_nostat")==="1")return;}catch(e){}'
+            f'var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={gid}";document.head.appendChild(s);'
+            'window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());'
+            f'var c={{}},src=q.get("src");if(src){{c.campaign_source=src;c.campaign_medium="referral";}}gtag("config","{gid}",c);}})();</script>')
 
 def org_ld():
     return json.dumps({
