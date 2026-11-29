@@ -293,10 +293,11 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
   .wrap{padding:0 20px}
   .hero{padding:110px 0 70px}
   .hero .wrap{grid-template-columns:1fr}
-  .phones{height:420px;margin-top:10px}
-  .ph-v{width:150px;border-width:4px;border-radius:20px}
-  .ph-v.b{width:170px;left:30%}
-  .ph-v.a{left:0;top:60px}.ph-v.c{left:auto;right:0;top:90px}
+  .phones{height:380px;margin-top:10px}
+  .ph-v{width:128px;border-width:4px;border-radius:18px}
+  .ph-v figcaption{display:none}
+  .ph-v.b{width:160px;left:50%;margin-left:-80px;top:0}
+  .ph-v.a{left:0;top:70px}.ph-v.c{left:auto;right:0;top:90px}
   .scroll{display:none}
   .concept,.split,.msg,.cta-b{grid-template-columns:1fr;gap:40px}
   .cta-b{padding:48px 28px;border-radius:22px}
