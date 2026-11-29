@@ -54,6 +54,46 @@ def fetch_youtube():
         json.dump(VIDEOS, open(D("data/videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print("youtube added:", [a["id"] for a in added])
 
+# ---------------- Instagram の最新投稿を自動で取り込む ----------------
+# GitHub の Secrets に IG_TOKEN（Instagramの長期アクセストークン）を入れると動く。無いときは何もしない。
+def fetch_instagram():
+    tok = os.environ.get("IG_TOKEN", "").strip()
+    if not tok:
+        return
+    try:
+        q = "https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=12&access_token=" + tok
+        items = json.loads(urllib.request.urlopen(q, timeout=30).read()).get("data", [])
+        os.makedirs(D("img/ig"), exist_ok=True)
+        out = []
+        for it in items:
+            src = it.get("thumbnail_url") if it.get("media_type") == "VIDEO" else it.get("media_url")
+            if not src:
+                continue
+            fn = f"img/ig/{it['id']}.jpg"
+            if not os.path.exists(D(fn)):
+                open(D(fn), "wb").write(urllib.request.urlopen(src, timeout=30).read())
+            cap = (it.get("caption") or "").split("\n")[0][:60]
+            out.append({"img": fn, "url": it["permalink"], "caption": cap, "date": it.get("timestamp", "")[:10], "video": it.get("media_type") == "VIDEO"})
+            if len(out) >= 8:
+                break
+        if out:
+            json.dump(out, open(D("data/instagram.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            print("instagram:", len(out))
+        # トークンの有効期限（60日）を延ばす
+        urllib.request.urlopen("https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=" + tok, timeout=30).read()
+    except Exception as ex:
+        print("instagram skip:", ex)
+
+def ig_grid():
+    p = D("data/instagram.json")
+    if not os.path.exists(p):
+        return ""
+    items = json.load(open(p, encoding="utf-8"))
+    if not items:
+        return ""
+    cells = "".join(f'<a class="ig rv" href="{it["url"]}" target="_blank" rel="noopener"><img loading="lazy" src="{it["img"]}" alt="{esc(it["caption"])}">{"<i>▶</i>" if it.get("video") else ""}</a>' for it in items)
+    return f'<div class="igs">{cells}</div>'
+
 # ---------------- コラム ----------------
 def load_posts():
     posts = []
@@ -284,6 +324,7 @@ def build(posts):
 <section class="dark"><div class="wrap">
   <div class="sh rv"><div><div class="label" style="color:#F4B48E"><span class="en">Follow us</span>SNS</div><h2 class="t">日々の制作は、SNSで。</h2></div></div>
   <div class="sns">{sns_cards}</div>
+  {ig_grid()}
 </div></section>
 {cta()}
 """
@@ -423,6 +464,7 @@ def write(rel, s):
 if __name__ == "__main__":
     if os.environ.get("NO_FETCH") != "1":
         fetch_youtube()
+        fetch_instagram()
     posts = load_posts()
     build(posts)
     print("built", len(posts), "columns,", len(VIDEOS), "videos")

@@ -19,6 +19,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install markdown
       - run: python build.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: 変更があれば保存
         run: |
           git config user.name "kobayashijuku-bot"
