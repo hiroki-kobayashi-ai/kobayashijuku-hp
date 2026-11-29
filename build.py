@@ -24,7 +24,8 @@ KEIRI = "https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/"
 LASALLE = "https://lasalle2023.com/"
 SRC = "?src=kjhp"
 TODAY = datetime.date.today().isoformat()
-VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
+import hashlib
+VER = hashlib.md5((open(os.path.join(ROOT,"assets/style.css"),"rb").read() + open(os.path.join(ROOT,"assets/main.js"),"rb").read())).hexdigest()[:8]
 esc = html.escape
 
 # ---------------- YouTube の新着を自動で取り込む ----------------
@@ -406,7 +407,7 @@ def build(posts):
 
     # ---- サイトマップ ----
     urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html"] + [f"column/{p['slug']}.html" for p in posts]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 
