@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""有限会社小林塾 コーポレートサイト 生成スクリプト
+
+GitHub Actions が毎朝（と更新のたび）にこれを動かします。
+- data/*.json（お知らせ・動画・実績・SNS）を読み込む
+- YouTube チャンネルの新しい動画を RSS から取ってきて「制作動画」に自動で足す
+- column/posts/*.md（コラム）から記事ページと一覧を作る
+- sitemap.xml を作る
+手で直すのは data/ と column/posts/ だけ。HTML は毎回ここから作り直されます。
+"""
+import json, os, re, html, datetime, urllib.request, xml.etree.ElementTree as ET
+import markdown
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+D = lambda *p: os.path.join(ROOT, *p)
+SITE = json.load(open(D("data/site.json"), encoding="utf-8"))
+NEWS = json.load(open(D("data/news.json"), encoding="utf-8"))
+VIDEOS = json.load(open(D("data/videos.json"), encoding="utf-8"))
+WORKS = json.load(open(D("data/works.json"), encoding="utf-8"))
+BASE = SITE["url"].rstrip("/") + "/"
+DRAMA = "https://drama.lasalle2023.com/"
+EIGYO = "https://eigyo.kobayashijuku.co.jp/"
+KEIRI = "https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/"
+LASALLE = "https://lasalle2023.com/"
+SRC = "?src=kjhp"
+TODAY = datetime.date.today().isoformat()
+esc = html.escape
+
+# ---------------- YouTube の新着を自動で取り込む ----------------
+def fetch_youtube():
+    known = {v["id"] for v in VIDEOS}
+    added = []
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    for ch in SITE.get("youtube_channels", []):
+        try:
+            url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["id"]
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
+            for e in ET.fromstring(raw).findall("a:entry", ns):
+                vid = e.find("yt:videoId", ns).text
+                title = e.find("a:title", ns).text or ""
+                pub = (e.find("a:published", ns).text or "")[:10]
+                if vid in known:
+                    continue
+                title = re.sub(r"[（(]AIショートドラマ見本[）)]", "", title).strip()
+                added.append({"id": vid, "title": title, "tag": "新着", "date": pub, "auto": True})
+                known.add(vid)
+        except Exception as ex:  # 取れない日は前回のまま
+            print("youtube skip:", ch.get("name"), ex)
+    if added:
+        added.sort(key=lambda v: v.get("date", ""), reverse=True)
+        VIDEOS[:0] = added
+        json.dump(VIDEOS, open(D("data/videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        print("youtube added:", [a["id"] for a in added])
+
+# ---------------- コラム ----------------
+def load_posts():
+    posts = []
+    pdir = D("column/posts")
+    for fn in sorted(os.listdir(pdir), reverse=True):
+        if not fn.endswith(".md"):
+            continue
+        txt = open(os.path.join(pdir, fn), encoding="utf-8").read()
+        m = re.match(r"---\n(.*?)\n---\n(.*)", txt, re.S)
+        meta, body = {}, txt
+        if m:
+            for line in m.group(1).splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+            body = m.group(2)
+        if meta.get("draft") == "true":
+            continue
+        slug = fn[:-3]
+        posts.append({"slug": slug, "title": meta.get("title", slug), "date": meta.get("date", slug[:10]),
+                      "tag": meta.get("tag", "コラム"), "desc": meta.get("description", ""),
+                      "html": markdown.markdown(body, extensions=["extra", "sane_lists"])})
+    posts.sort(key=lambda p: p["date"], reverse=True)
+    return posts
+
+TAGCLS = {"ホームページ": "t1", "動画": "t2", "営業": "t3", "経理": "t4"}
+def eycls(tag): return TAGCLS.get(tag, "t1")
+
+# ---------------- アイコン ----------------
+ICON = {
+ "video": '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+ "web": '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
+ "sns": '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg>',
+ "recruit": '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M16 8h5M18.5 5.5v5"/></svg>',
+ "sales": '<svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5z"/><path d="M11.5 14.5L21 4"/></svg>',
+ "keiri": '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h7M8.5 15h4"/></svg>',
+}
+SNSI = {
+ "youtube": '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>',
+ "instagram": '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.2 5.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
+ "x": '<svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7 4.2H5z"/></svg>',
+}
+
+NAV = [("index.html", "トップ"), ("services.html", "サービス"), ("works.html", "制作実績"),
+       ("price.html", "料金"), ("column/index.html", "コラム"), ("company.html", "会社概要")]
+
+def ga_tag():
+    gid = SITE.get("ga_id", "")
+    if not gid:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+            f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{gid}");</script>')
+
+def org_ld():
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "Organization", "name": SITE["name"], "url": BASE,
+        "logo": BASE + "assets/favicon.svg", "email": "info@kobayashijuku.co.jp", "telephone": "+81-50-3696-4531",
+        "address": {"@type": "PostalAddress", "postalCode": "064-0811", "addressRegion": "北海道",
+                    "addressLocality": "札幌市中央区", "streetAddress": "南11条西21丁目2番2号", "addressCountry": "JP"},
+        "sameAs": [s["url"] for s in SITE["sns"]]}, ensure_ascii=False)
+
+def page(path, title, desc, body, active="", light=False, extra_head=""):
+    depth = path.count("/")
+    pre = "../" * depth
+    nav = "".join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    soc = "".join(f'<a href="{s["url"]}" target="_blank" rel="noopener" aria-label="{s["label"]}">{SNSI[s["type"]]}</a>' for s in SITE["sns"])
+    canon = BASE + ("" if path == "index.html" else path)
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="{'article' if path.startswith('column/') and path != 'column/index.html' else 'website'}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{BASE}assets/ogp.png">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pre}assets/style.css">
+<script type="application/ld+json">{org_ld()}</script>
+{extra_head}{ga_tag()}
+</head>
+<body>
+<header class="hd{' light' if light else ''}"><div class="wrap">
+  <a class="logo" href="{pre}index.html"><span class="mk">塾</span><span><b>有限会社小林塾</b><small>KOBAYASHIJUKU</small></span></a>
+  <input type="checkbox" id="mn"><label for="mn" class="mnb" aria-label="メニュー"><span></span></label>
+  <nav class="nav">{nav}<a class="btn sm" href="{pre}contact.html">お問い合わせ</a></nav>
+</div></header>
+<main>
+{body.replace('{{pre}}', pre)}
+</main>
+<footer class="ft"><div class="wrap">
+  <div class="g">
+    <div><a class="logo" href="{pre}index.html"><span class="mk">塾</span><span><b>有限会社小林塾</b><small>KOBAYASHIJUKU</small></span></a>
+      〒064-0811 北海道札幌市中央区南11条西21丁目2番2号<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
+    <div><h4>SITE</h4><a href="{pre}services.html">サービス</a><a href="{pre}works.html">制作実績</a><a href="{pre}price.html">料金</a><a href="{pre}column/index.html">コラム</a><a href="{pre}news.html">お知らせ</a></div>
+    <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a></div>
+    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ（グループ）</a></div>
+  </div>
+  <div class="cp"><span>© 有限会社小林塾 All Rights Reserved.</span><span>表示の料金はすべて税別です。</span></div>
+</div></footer>
+<a class="totop" href="#" aria-label="ページの先頭へ">↑</a>
+<div class="modal" role="dialog" aria-label="動画"><button aria-label="閉じる">×</button><div class="fr"></div></div>
+<script src="{pre}assets/main.js"></script>
+</body>
+</html>
+"""
+
+def label(jp, en):
+    return f'<div class="label"><span class="en">{en}</span>{jp}</div>'
+
+def cta():
+    return f"""<section><div class="wrap"><div class="cta-b rv">
+  <div><div class="label" style="color:#F4B48E"><span class="en">Contact</span>お問い合わせ</div>
+  <h2 style="margin-top:14px">まずは、困っていることを<br>一言だけお聞かせください。</h2>
+  <p>「人が足りない」「何から始めればいいか分からない」でも大丈夫です。合う形と料金を無料でご提案します。</p></div>
+  <div class="bt"><a class="btn arw" href="{{{{pre}}}}contact.html">お問い合わせはこちら</a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
+</div></div></section>"""
+
+def vid_cards(vs, n=None):
+    out = []
+    for v in (vs[:n] if n else vs):
+        out.append(f'<button class="vd" data-id="{v["id"]}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/{v["id"]}/oardefault.jpg" alt="{esc(v["title"])}"><span class="tg">{esc(v.get("tag",""))}</span><span class="pl"></span></div><div class="tt">{esc(v["title"])}</div></button>')
+    return '<div class="vids">' + "".join(out) + "</div>"
+
+def work_cards(ws, cls="works"):
+    out = []
+    for i, w in enumerate(ws):
+        out.append(f'<a class="wk rv d{i%3+1}" href="{w["url"]}{SRC}" target="_blank" rel="noopener"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="sc"><img loading="lazy" src="{{{{pre}}}}{w["img"]}" alt="{esc(w["title"])}"></div></div><div class="meta"><div class="kd">{esc(w["kind"])}</div><h3>{esc(w["title"])}</h3><p>{esc(w["desc"])}</p><div class="cl">{esc(w["client"])}</div></div></a>')
+    return f'<div class="{cls}">' + "".join(out) + "</div>"
+
+def news_list(ns, n=None):
+    out = []
+    for x in (ns[:n] if n else ns):
+        d = x["date"].replace("-", ".")
+        if x.get("url"):
+            u = x["url"] if x["url"].startswith("http") else "{{pre}}" + x["url"]
+            ext = ' target="_blank" rel="noopener"' if x["url"].startswith("http") else ""
+            out.append(f'<li><a href="{u}"{ext}><time>{d}</time><span>{esc(x["title"])}</span></a></li>')
+        else:
+            out.append(f'<li><span class="r"><time>{d}</time><span>{esc(x["title"])}</span></span></li>')
+    return '<ul class="news">' + "".join(out) + "</ul>"
+
+def col_cards(ps, n=None):
+    out = []
+    for p in (ps[:n] if n else ps):
+        out.append(f'<a class="col" href="{{{{pre}}}}column/{p["slug"]}.html" data-tag="{esc(p["tag"])}"><div class="ey {eycls(p["tag"])}">{esc(p["tag"])}</div><div><span class="tg">{esc(p["tag"])}</span><h3>{esc(p["title"])}</h3><time>{p["date"].replace("-", ".")}</time></div></a>')
+    return '<div class="cols">' + "".join(out) + "</div>"
+
+SERVICES = [
+    ("video", "AIショートドラマ・動画制作", "お店・会社の広告や採用を、30秒のショートドラマに。撮影・出演・ロケは不要です。", "1本1万円〜", "services.html#drama"),
+    ("web", "ホームページ・LP制作", "動画を最初の画面に置き、問い合わせボタンまで迷わない作り。このサイトも当社制作です。", "49,800円〜", "services.html#web"),
+    ("sns", "Instagram投稿代行・保守", "月8本の投稿予約、キャプション作成、毎月のご報告。作ったページの修正もお任せください。", "月5,000円〜", "services.html#sns"),
+    ("recruit", "採用まるごとスターターセット", "採用ページ・動画・投稿代行をひとまとめに。歯科・介護・飲食・農業の見本があります。", "初月4.98万円〜", "services.html#saiyou"),
+    ("sales", "フォーム営業代行", "企業の問い合わせフォームへ営業文をお届け。リストづくりから送信までお任せいただけます。", "1通10円〜", "services.html#eigyo"),
+    ("keiri", "ひとり経理", "個人事業主・フリーランスの毎月の経理整理。AIが読み取り、担当者が点検します。", "月980円〜", "services.html#keiri"),
+]
+
+def build(posts):
+    sns_cards = "".join(f'<a class="sn {s["type"]} rv" href="{s["url"]}" target="_blank" rel="noopener"><span class="ic">{SNSI[s["type"]]}</span><span><b>{esc(s["label"])}　{esc(s["name"])}</b><small>{esc(s["note"])}</small></span></a>' for s in SITE["sns"])
+    svc = "".join(f'<a class="sv rv d{i%3+1}" href="{u}"><span class="no">— 0{i+1}</span><span class="ic">{ICON[k]}</span><h3>{t}</h3><p>{d}</p><div class="pr">{p}<span class="tx">（税別）</span><i>詳しく →</i></div></a>' for i, (k, t, d, p, u) in enumerate(SERVICES))
+    marquee = "".join(f"<span>{w}</span>" for w in ["AIショートドラマ", "ホームページ制作", "LP制作", "Instagram運用", "採用支援", "フォーム営業代行", "ひとり経理"] * 2)
+
+    index = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kick rv"><i></i>札幌から、全国の小さな会社へ</span>
+    <h1 class="rv d1">人手が足りない会社に、<br><span class="ac">AIでまわる仕組み</span>を。</h1>
+    <p class="sub rv d2">動画・ホームページ・営業・経理。一つずつ外注すると高くつく仕事を、AIを使って少人数でも続けられる形にしてお届けします。</p>
+    <div class="cta rv d3"><a class="btn arw" href="services.html">サービスを見る</a><a class="btn line" href="contact.html">無料で相談する</a></div>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <figure class="ph-v a"><video src="img/v2.mp4" poster="img/v2.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>紙芝居型｜工場の採用</figcaption></figure>
+    <figure class="ph-v b"><video src="img/v1.mp4" poster="img/v1.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>ドラマ型｜学習塾の集客</figcaption></figure>
+    <figure class="ph-v c"><video src="img/v3.mp4" poster="img/v3.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>ドラマ型｜葬儀社の集客</figcaption></figure>
+  </div>
+</div><div class="scroll">SCROLL</div></section>
+<div class="mq"><div class="mq-in">{marquee}</div></div>
+
+<section><div class="wrap concept">
+  <div class="rv">{label("私たちについて","About")}<h2 style="margin-top:18px">作って終わり、<br>にしない。</h2></div>
+  <div class="rv d1"><p>動画を作ったら、置く場所（ホームページ・LP）をつくり、届ける（投稿・営業）。見た人数・押した人数まで数えて、次の一手につなげます。</p><p>私たち自身も少人数で、AIを使って動画・ホームページ・営業・経理を回しています。お客さまにお出しするのは、自社で使って確かめた仕組みです。</p>
+  <div class="nums"><div class="num"><b><span data-count="6">6</span><small>サービス</small></b><span>動画・Web・SNS・採用・営業・経理</span></div><div class="num"><b><span data-count="10000">10,000</span><small>件/日</small></b><span>フォーム営業の最大処理件数</span></div><div class="num"><b><span data-count="2000">2,000</span><small>円〜（税別）</small></b><span>30秒動画のお試し（12/31お申し込み分まで）</span></div><div class="num"><b><span data-count="49800">49,800</span><small>円〜（税別）</small></b><span>ホームページ制作（5ページ程度）</span></div></div></div>
+</div></section>
+
+<section class="bg2"><div class="wrap">
+  <div class="sh rv"><div>{label("サービス","Services")}<h2 class="t">必要なところだけ、選べます。</h2></div><a class="more" href="services.html">サービス一覧</a></div>
+  <div class="svc">{svc}</div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="sh rv"><div><div class="label" style="color:#F4B48E"><span class="en">Movies</span>制作動画</div><h2 class="t">30秒で、伝わる。</h2><p class="lead">業種ごとに作ったショートドラマの見本です。押すとこの画面で再生します。新しい動画はYouTubeに公開すると自動でここに並びます。</p></div><a class="more" href="works.html#movies" style="color:#fff">すべて見る</a></div>
+  <div class="rv">{vid_cards(VIDEOS, 8)}</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh rv"><div>{label("制作実績","Works")}<h2 class="t">私たちが作ったページ</h2></div><a class="more" href="works.html">制作実績一覧</a></div>
+  {work_cards(WORKS[:3])}
+</div></section>
+
+<section class="bg2"><div class="wrap">
+  <div class="sh rv"><div>{label("ご依頼の流れ","Flow")}<h2 class="t">ご相談から、公開まで。</h2></div></div>
+  <div class="steps">
+    <div class="st rv"><b>01</b><h3>お問い合わせ</h3><p>メール・お電話・各サービスのページから。ご相談は無料です。</p></div>
+    <div class="st rv d1"><b>02</b><h3>ご提案・お見積り</h3><p>目的とご予算をうかがい、合う組み合わせと料金をご案内します。</p></div>
+    <div class="st rv d2"><b>03</b><h3>お申し込み</h3><p>内容にご納得いただいてから。サービスにより前払いとなります。</p></div>
+    <div class="st rv d3"><b>04</b><h3>制作・運用開始</h3><p>完成後も、反応を見ながら改善を続けます。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="rv"><div class="sh" style="margin-bottom:26px"><div>{label("お知らせ","News")}</div><a class="more" href="news.html">一覧</a></div>{news_list(NEWS, 5)}</div>
+  <div class="rv d1"><div class="sh" style="margin-bottom:26px"><div>{label("コラム","Column")}</div><a class="more" href="column/index.html">一覧</a></div>{col_cards(posts, 3)}</div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="sh rv"><div><div class="label" style="color:#F4B48E"><span class="en">Follow us</span>SNS</div><h2 class="t">日々の制作は、SNSで。</h2></div></div>
+  <div class="sns">{sns_cards}</div>
+</div></section>
+{cta()}
+"""
+    write("index.html", page("index.html", "有限会社小林塾｜AIショートドラマ・ホームページ制作・フォーム営業代行（札幌）",
+          "札幌の有限会社小林塾。AIショートドラマ（1本1万円〜・税別）、ホームページ制作（49,800円〜・税別）、Instagram投稿代行、採用支援、フォーム営業代行、ひとり経理。", index, "index.html"))
+
+    # ---- サービス ----
+    def biz(id_, kd, title, img, intro, items, buttons):
+        im = f'<div class="im"><img loading="lazy" src="{img}" alt=""></div>' if img else ""
+        lis = "".join(f"<li>{x}</li>" for x in items)
+        return f'<div class="biz rv" id="{id_}"><div><span class="kd">{kd}</span><h2>{title}</h2>{im}</div><div><p>{intro}</p><ul>{lis}</ul><div class="row">{buttons}</div></div></div>'
+    b = lambda u, t, c="btn arw": f'<a class="{c}" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}>{t}</a>'
+    services = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ サービス</div>{label("サービス","Services")}<h1>サービス</h1><p>動画で知ってもらい、ホームページで信頼してもらい、投稿と営業で届ける。必要なところだけ選べます。料金はすべて税別です。</p><span class="en">Services</span></div></div>
+<section><div class="wrap">
+{biz("drama","VIDEO","AIショートドラマ・動画制作","img/v1.jpg","お店・会社・スクールの広告や採用を、AIで作る30秒のショートドラマに。写真をつないで見せる「紙芝居型」と、人物が動いて話す「ドラマ型」があります。",["紙芝居型：1本1万円〜（税別）","ドラマ型：1本3万円〜（税別）","12月31日お申し込み分まで、初回1本80%OFF（紙芝居型2,000円・ドラマ型6,000円（税別））","構成案（あらすじとセリフ）は無料でお送りします"], b(DRAMA+SRC,"見本と料金を見る")+b("works.html#movies","制作動画を見る","btn line"))}
+{biz("web","WEB","ホームページ・LP制作","img/works/drama.jpg","会社・お店の顔になるホームページと、動画の受け皿になる1枚のページ（LP）を作ります。スマホで見やすく、問い合わせボタンまで迷わない作りにします。",["ホームページ制作：49,800円〜（税別）　5ページ程度（トップ・サービス・料金・会社案内・問い合わせ）","LP制作（1ページ）：5万円〜（税別）　アクセス計測つき","独自ドメイン・SSL（鍵マーク）の設定もご相談ください","お知らせ・コラム・動画の自動更新にも対応（このサイトと同じ仕組み）"], b("contact.html","制作の相談をする")+b("works.html","制作実績を見る","btn line"))}
+{biz("sns","SNS","Instagram投稿代行・保守","",
+     "作った動画やページを、届け続けるところまでお任せください。",["Instagram投稿代行：月1万円〜（税別）　月8本の投稿予約・キャプション・ストーリーズ誘導・月1回のご報告（動画の制作費は別）","保守・更新：月5,000円〜（税別）　文字・写真・料金などの小さな修正（月2回まで）、毎月のアクセス報告"], b("contact.html","相談する"))}
+{biz("saiyou","RECRUIT","採用まるごとスターターセット","img/works/shika.jpg","求人サイトに載せて待つだけでは応募が来ない時代に。採用ページ・動画・投稿代行をひとまとめにして、働く様子が伝わる発信を続けます。",["紙芝居型コース：初月4.98万円、2か月目から月2.5万円（税別）","ドラマ型コース：初月6.5万円、2か月目から月3.5万円（税別）","最低契約期間なし"], b(DRAMA+"saiyou/shika/"+SRC,"歯科医院向け","btn line")+b(DRAMA+"saiyou/kaigo/sample/"+SRC,"介護事業所向け","btn line")+b(DRAMA+"saiyou/"+SRC,"牧場・農業法人向け","btn line"))}
+{biz("eigyo","SALES","フォーム営業代行","img/works/eigyo.jpg","企業の「お問い合わせフォーム」へ営業文をお届けします。テレアポや飛び込みの負担を減らし、業種・地域を絞ってまとめてご案内できます。",["お手持ちのリストへの送信：1通10円（税別）","送り先リストづくりから当社で：1通15円（税別）","送信完了300通から。営業文面づくりは無料","初回は前金（ご入金確認後に開始）"], b(EIGYO+SRC,"詳しく見る"))}
+{biz("keiri","ACCOUNTING","ひとり経理","","個人事業主・フリーランスの毎月の経理を、AIと一緒に整えます。領収書や明細をAIが読み取り、不明点はご本人が確認、担当者が点検します。",["月980円〜（税別）、初期費用980円（税別）","1か月ごとの自動更新","確定申告書の作成・税務代理は含みません"], b(KEIRI+SRC,"詳しく見る"))}
+{biz("shigyo","FOR PROFESSIONALS","士業事務所向け 相続・事業承継の集客","img/works/souzoku.jpg","税理士・司法書士・行政書士の事務所さま向けに、相続・事業承継のご相談を集めるページ・動画・Instagram運用をまとめてご用意します。",["事務所名入りの相続相談ページ","相続の不安を描いたショートドラマ","LINE相談・予約への導線"], b(DRAMA+"souzoku/sample/"+SRC,"ページの見本を見る","btn line"))}
+{biz("edu","EDUCATION","教育事業「BEAT」","","ラップで覚える学習プログラムと、MCバトル大会「BEAT杯」を運営しています。小林塾の原点である教育を、いまの形で続けています。",[], "")}
+</div></section>{cta()}"""
+    write("services.html", page("services.html", "サービス｜有限会社小林塾", "AIショートドラマ・動画制作、ホームページ・LP制作、Instagram投稿代行、採用まるごとスターターセット、フォーム営業代行、ひとり経理。", services, "services.html"))
+
+    # ---- 制作実績 ----
+    works = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 制作実績</div>{label("制作実績","Works")}<h1>制作実績</h1><p>当社で制作・運用しているページと動画です。見本と書いたものは、業種ごとの提案用に作った架空の事業者のページです。</p><span class="en">Works</span></div></div>
+<section><div class="wrap">{label("ページ","Web")}<h2 class="t" style="margin-bottom:48px">ホームページ・LP</h2>{work_cards(WORKS,"works two")}</div></section>
+<section class="dark" id="movies"><div class="wrap"><div class="label" style="color:#F4B48E"><span class="en">Movies</span>制作動画</div><h2 class="t" style="margin-bottom:16px">ショートドラマ</h2><p class="lead" style="margin-bottom:40px">押すとこの画面で再生します。YouTubeに新しく公開した動画は、毎朝自動でここに追加されます。</p>{vid_cards(VIDEOS)}</div></section>{cta()}"""
+    write("works.html", page("works.html", "制作実績｜有限会社小林塾", "有限会社小林塾が制作したホームページ・LP・AIショートドラマの実績。", works, "works.html"))
+
+    # ---- 料金 ----
+    def tbl(rows):
+        r = "".join(f'<tr><td>{a}<span class="sub">{s}</span></td><td class="y">{c}</td></tr>' for a, s, c in rows)
+        return f'<table class="tbl rv"><thead><tr><th>内容</th><th style="text-align:right">料金</th></tr></thead><tbody>{r}</tbody></table>'
+    price = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 料金</div>{label("料金","Price")}<h1>料金</h1><p>主なサービスの料金です。表示はすべて税別です。内容に合わせて正式なお見積りをお出しします。</p><span class="en">Price</span></div></div>
+<section><div class="wrap">
+<h3 class="ptitle">動画制作（30秒1本あたり）</h3>{tbl([("紙芝居型","写真をつないで見せる動画","1万円〜（税別）"),("ドラマ型","人物が動いて話す動画","3万円〜（税別）"),("初回1本80%OFF","12月31日お申し込み分まで（早期終了あり）","2,000円〜（税別）")])}
+<h3 class="ptitle">ホームページ・LP・SNS</h3>{tbl([("ホームページ制作","5ページ程度・スマホ対応・動画の埋め込み","49,800円〜（税別）"),("LP制作（1ページ）","動画・予約／問い合わせボタン・アクセス計測","5万円〜（税別）"),("保守・更新","小さな修正（月2回まで）・毎月のアクセス報告","月5,000円〜（税別）"),("Instagram投稿代行","月8本の投稿予約・キャプション・月1回のご報告（動画制作費は別）","月1万円〜（税別）")])}
+<h3 class="ptitle">採用まるごとスターターセット</h3>{tbl([("紙芝居型コース","採用ページ・動画・投稿代行・保守","初月4.98万円／2か月目から月2.5万円（税別）"),("ドラマ型コース","採用ページ・動画・投稿代行・保守","初月6.5万円／2か月目から月3.5万円（税別）")])}
+<h3 class="ptitle">フォーム営業代行</h3>{tbl([("お手持ちのリストへの送信","送信完了分のみご請求・300通から","1通10円（税別）"),("送り先リストづくりから","業種・地域のご指定に合わせて作成","1通15円（税別）")])}
+<h3 class="ptitle">ひとり経理（個人事業主・フリーランス向け）</h3>{tbl([("SMART","月30件を目安・AI中心の整理","月980円（税別）"),("STANDARD","月100件を目安・人手確認10件","月2,980円（税別）"),("FULL","月250件を目安・人手確認30件","月4,980円（税別）")])}
+<p class="note">※料金・内容は変更になる場合があります。最新の内容は各サービスのページ、または正式なお見積りでご確認ください。</p>
+</div></section>{cta()}"""
+    write("price.html", page("price.html", "料金｜有限会社小林塾", "有限会社小林塾の主なサービスの料金（すべて税別）。ホームページ制作49,800円〜、AIショートドラマ1本1万円〜。", price, "price.html"))
+
+    # ---- 会社概要 ----
+    company = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 会社概要</div>{label("会社概要","Company")}<h1>会社概要</h1><p>札幌から、中小企業と個人事業主の「手が回らない」を引き受けています。</p><span class="en">Company</span></div></div>
+<section><div class="wrap msg">
+  <blockquote class="rv">人を増やさなくても、<br>仕事は回せる。</blockquote>
+  <div class="rv d1"><p>小さな会社ほど、社長や少ないスタッフが営業も採用も発信も抱えています。良い商品やサービスがあっても、伝える時間が足りない。私たちはその「伝える・届ける・整える」の部分を、AIを使って手の届く料金でお引き受けしています。</p>
+  <p>私たち自身も、少人数で動画・ホームページ・営業・経理を回しています。お客さまにお出しするのは、自社で使って確かめた仕組みです。</p><p class="sign">有限会社小林塾　代表　小林 弘毅</p></div>
+</div></section>
+<section class="bg2"><div class="wrap">{label("会社情報","Profile")}<h2 class="t" style="margin-bottom:40px">会社情報</h2>
+<dl class="dl rv"><dt>会社名</dt><dd>有限会社小林塾</dd><dt>代表者</dt><dd>小林 弘毅</dd><dt>所在地</dt><dd>〒064-0811　北海道札幌市中央区南11条西21丁目2番2号</dd><dt>平岸オフィス</dt><dd>〒062-0932　北海道札幌市豊平区平岸2条5丁目2番19号</dd><dt>電話</dt><dd>050-3696-4531</dd><dt>メール</dt><dd>info@kobayashijuku.co.jp</dd><dt>事業内容</dt><dd>AIショートドラマ・動画制作／ホームページ・LP制作、保守／Instagram投稿代行／採用支援／フォーム営業代行／ひとり経理（個人事業主向け経理整理）／教育事業（BEAT）</dd><dt>グループ会社</dt><dd><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ株式会社</a>（保険代理店）</dd></dl>
+</div></section>{cta()}"""
+    write("company.html", page("company.html", "会社概要｜有限会社小林塾", "有限会社小林塾の会社概要。北海道札幌市中央区。", company, "company.html"))
+
+    # ---- お問い合わせ ----
+    contact = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ お問い合わせ</div>{label("お問い合わせ","Contact")}<h1>お問い合わせ</h1><p>ご相談・お見積りは無料です。メールでは、会社名・お名前・ご相談内容をお書き添えください。</p><span class="en">Contact</span></div></div>
+<section><div class="wrap"><div class="ct">
+  <div class="cc rv"><h3>メール</h3><p>いちばん確実です。2営業日以内にお返事します。</p><a class="big" href="mailto:info@kobayashijuku.co.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%EF%BC%88%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%88%E3%82%8A%EF%BC%89">info@kobayashijuku.co.jp</a></div>
+  <div class="cc rv d1"><h3>お電話</h3><p>出られないときは、折り返しご連絡します。</p><a class="big" href="tel:05036964531">050-3696-4531</a></div>
+  <div class="cc rv d2"><h3>各サービスのページから</h3><p>料金表や見本を見ながら、そのままお申し込みいただけます。</p><a class="btn sm arw" href="{DRAMA}{SRC}" target="_blank" rel="noopener">動画・ホームページ</a><div style="height:10px"></div><a class="btn sm arw" href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a></div>
+</div></div></section>
+<section class="bg2 faq"><div class="wrap">{label("よくあるご質問","FAQ")}<h2 class="t" style="margin-bottom:30px">よくあるご質問</h2>
+  <details><summary>札幌以外の会社でも頼めますか。</summary><p>はい。全国からご依頼いただけます。打ち合わせはメール・お電話・オンラインで進めます。</p></details>
+  <details><summary>一つのサービスだけでも頼めますか。</summary><p>はい。動画1本、ホームページだけ、投稿代行だけのご依頼も大丈夫です。</p></details>
+  <details><summary>支払い方法は何がありますか。</summary><p>主に銀行振込です。サービスにより前払いとなります。詳しくはお見積りの際にご案内します。</p></details>
+  <details><summary>今あるホームページの作り直しもできますか。</summary><p>はい。今の内容を生かしながら、スマホで見やすく、問い合わせにつながる形に作り直します。</p></details>
+  <details><summary>作ったあと、自分で更新できますか。</summary><p>文字や写真の修正は、保守（月5,000円〜・税別）で当社が代わりに行います。お知らせ・コラム・動画の一覧は自動で更新される仕組みにもできます。</p></details>
+</div></section>"""
+    write("contact.html", page("contact.html", "お問い合わせ｜有限会社小林塾", "有限会社小林塾へのお問い合わせ。メール info@kobayashijuku.co.jp、電話 050-3696-4531。", contact, ""))
+
+    # ---- お知らせ ----
+    news = f"""<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ お知らせ</div>{label("お知らせ","News")}<h1>お知らせ</h1><span class="en">News</span></div></div>
+<section><div class="wrap" style="max-width:900px">{news_list(NEWS)}</div></section>"""
+    write("news.html", page("news.html", "お知らせ｜有限会社小林塾", "有限会社小林塾からのお知らせ。", news))
+
+    # ---- コラム一覧・記事 ----
+    tags = sorted({p["tag"] for p in posts})
+    tagbtn = '<div class="taglist"><button class="on" data-tag="">すべて</button>' + "".join(f'<button data-tag="{esc(t)}">{esc(t)}</button>' for t in tags) + "</div>"
+    colidx = f"""<div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ コラム</div>{label("コラム","Column")}<h1>コラム</h1><p>動画・ホームページ・営業・経理について、小さな会社の目線で書いています。</p><span class="en">Column</span></div></div>
+<section><div class="wrap" style="max-width:960px">{tagbtn}{col_cards(posts)}</div></section>"""
+    write("column/index.html", page("column/index.html", "コラム｜有限会社小林塾", "動画・ホームページ・営業・経理のコラム。", colidx, "column/index.html"))
+    for i, p in enumerate(posts):
+        rel = [q for q in posts if q["slug"] != p["slug"]][:3]
+        url = BASE + f"column/{p['slug']}.html"
+        ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "datePublished": p["date"],
+                         "author": {"@type": "Organization", "name": SITE["name"]}, "publisher": {"@type": "Organization", "name": SITE["name"]},
+                         "mainEntityOfPage": url}, ensure_ascii=False)
+        art = f"""<section style="padding-top:150px"><div class="wrap"><article class="article">
+<div class="crumb" style="color:var(--mute)"><a href="../index.html" style="color:var(--mute)">トップ</a> ／ <a href="index.html" style="color:var(--mute)">コラム</a></div>
+<div class="ah"><span class="tg">{esc(p['tag'])}</span><time>{p['date'].replace('-', '.')}</time><h1 class="serif" style="font-size:clamp(26px,3.4vw,38px);margin-top:12px">{esc(p['title'])}</h1></div>
+<div class="ey {eycls(p['tag'])}">{esc(p['title'])}</div>
+<div class="prose">{p['html']}</div>
+<div class="share"><b style="font-size:13px">この記事をシェア</b><a href="https://x.com/intent/post?url={url}&text={urllib.request.quote(p['title'])}" target="_blank" rel="noopener">X</a><a href="https://social-plugins.line.me/lineit/share?url={url}" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u={url}" target="_blank" rel="noopener">Facebook</a></div>
+</article>
+<div style="max-width:780px;margin:70px auto 0">{label("ほかのコラム","More")}<div style="margin-top:24px">{col_cards(rel)}</div></div>
+</div></section>{cta()}"""
+        write(f"column/{p['slug']}.html", page(f"column/{p['slug']}.html", f"{p['title']}｜有限会社小林塾", p["desc"], art, "column/index.html", light=True,
+                                               extra_head=f'<script type="application/ld+json">{ld}</script>\n'))
+
+    # ---- 個人情報・404 ----
+    privacy = """<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 個人情報の取り扱い</div><h1>個人情報の取り扱い</h1><span class="en">Privacy</span></div></div>
+<section><div class="wrap prose" style="max-width:860px">
+<p>有限会社小林塾（以下「当社」）は、お客さまの個人情報を次のとおり取り扱います。</p>
+<h2>1. 取得する情報</h2><p>お問い合わせ・お申し込みの際にいただく会社名、お名前、電話番号、メールアドレス、ご相談内容などです。</p>
+<h2>2. 利用の目的</h2><ul><li>お問い合わせへの回答、お見積り・ご提案のご連絡</li><li>ご依頼いただいたサービスの提供、ご請求・お支払いの確認</li><li>サービスの改善、新しいサービスのご案内</li></ul>
+<h2>3. 第三者への提供</h2><p>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。サービス提供のために業務を委託する場合は、委託先を適切に管理します。</p>
+<h2>4. アクセス解析</h2><p>当サイトでは、利用状況を把握するためにGoogleアナリティクスを使う場合があります。Cookieを使って匿名の情報を集めており、個人を特定するものではありません。Cookieはブラウザの設定で無効にできます。</p>
+<h2>5. 開示・訂正・削除</h2><p>ご本人から個人情報の開示・訂正・削除のご依頼があった場合は、ご本人であることを確認のうえ対応します。</p>
+<h2>6. お問い合わせ窓口</h2><p>有限会社小林塾　info@kobayashijuku.co.jp　050-3696-4531</p>
+</div></section>"""
+    write("privacy.html", page("privacy.html", "個人情報の取り扱い｜有限会社小林塾", "有限会社小林塾の個人情報の取り扱いについて。", privacy))
+    nf = """<section style="padding:200px 0 140px;text-align:center"><div class="wrap"><div class="en" style="font-size:96px;color:var(--accent);line-height:1">404</div><h1 class="serif" style="margin:20px 0">ページが見つかりませんでした。</h1><p style="color:var(--mute)">移動または削除された可能性があります。</p><a class="btn arw" href="/" style="margin-top:20px">トップへ戻る</a></div></section>"""
+    nfp = page("404.html", "ページが見つかりません｜有限会社小林塾", "", nf, light=True)
+    write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
+
+    # ---- サイトマップ ----
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html"] + [f"column/{p['slug']}.html" for p in posts]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
+    open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+
+def write(rel, s):
+    p = D(rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(s)
+
+if __name__ == "__main__":
+    if os.environ.get("NO_FETCH") != "1":
+        fetch_youtube()
+    posts = load_posts()
+    build(posts)
+    print("built", len(posts), "columns,", len(VIDEOS), "videos")

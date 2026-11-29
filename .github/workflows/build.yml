@@ -1,0 +1,29 @@
+# 毎朝6時10分（日本時間）と、data/・column/ を更新したときにサイトを作り直す
+name: build-site
+on:
+  schedule:
+    - cron: "10 21 * * *"
+  push:
+    branches: [main]
+    paths: ["data/**", "column/posts/**", "build.py", "assets/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: build-site, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install markdown
+      - run: python build.py
+      - name: 変更があれば保存
+        run: |
+          git config user.name "kobayashijuku-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "サイト自動更新 $(date +%Y-%m-%d)"
+          git push

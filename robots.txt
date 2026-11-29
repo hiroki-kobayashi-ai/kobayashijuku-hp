@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kobayashijuku.co.jp/sitemap.xml

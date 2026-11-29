@@ -1,0 +1,7 @@
+[
+  {"img": "img/works/drama.jpg", "title": "AIショートドラマ制作 サービスサイト", "kind": "LP制作・動画", "client": "自社（有限会社小林塾）", "url": "https://drama.lasalle2023.com/", "desc": "料金・見本動画・30秒診断・申込フォームまで1ページに。業種別の見本動画を最初の画面に置いています。"},
+  {"img": "img/works/inshoku.jpg", "title": "飲食店さま向け 年末年始キャンペーン", "kind": "キャンペーンLP", "client": "自社キャンペーン", "url": "https://drama.lasalle2023.com/inshoku/", "desc": "写真を主役にした期間限定ページ。LINE・電話・申込みへの導線を画面下に固定しています。"},
+  {"img": "img/works/shika.jpg", "title": "歯科医院 採用ページ（見本）", "kind": "採用LP・動画", "client": "見本：架空の医院", "url": "https://drama.lasalle2023.com/saiyou/shika/sample/", "desc": "働く様子が伝わるショートドラマと、見学・LINE質問への導線。業種ごとに差し替えて使える型です。"},
+  {"img": "img/works/souzoku.jpg", "title": "税理士事務所 相続相談ページ（見本）", "kind": "士業LP・動画", "client": "見本：架空の事務所", "url": "https://drama.lasalle2023.com/souzoku/sample/", "desc": "「何から始めればいいか分からない」方に向けた相続相談の受付ページ。LINE相談・予約ボタン付き。"},
+  {"img": "img/works/eigyo.jpg", "title": "フォーム営業代行 サービスサイト", "kind": "LP制作", "client": "自社（有限会社小林塾）", "url": "https://eigyo.kobayashijuku.co.jp/", "desc": "料金・処理件数・できることを最初の画面で伝える構成。独自ドメインで公開しています。"}
+]
