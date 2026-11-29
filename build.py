@@ -227,7 +227,7 @@ def build(posts):
 <section class="hero"><div class="wrap">
   <div>
     <span class="kick rv"><i></i>札幌から、全国の小さな会社へ</span>
-    <h1 class="rv d1">人手が足りない会社に、<br><span class="ac">AIでまわる仕組み</span>を。</h1>
+    <h1 class="rv d1"><span class="nw">人手が足りない</span><span class="nw">会社に、</span><br><span class="ac nw">AIでまわる</span><span class="nw"><span class="ac">仕組み</span>を。</span></h1>
     <p class="sub rv d2">動画・ホームページ・営業・経理。一つずつ外注すると高くつく仕事を、AIを使って少人数でも続けられる形にしてお届けします。</p>
     <div class="cta rv d3"><a class="btn arw" href="services.html">サービスを見る</a><a class="btn line" href="contact.html">無料で相談する</a></div>
   </div>

@@ -13,11 +13,15 @@
   var mn = document.getElementById("mn");
   document.querySelectorAll(".nav a").forEach(function(a){ a.addEventListener("click", function(){ if(mn) mn.checked = false; }); });
 
-  // スクロールで表示
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
-    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
-  } else { document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); }); }
+  // スクロールで表示（画面より上に来たものも必ず表示する）
+  var rvs = [].slice.call(document.querySelectorAll(".rv"));
+  function reveal(){
+    var h = window.innerHeight * 0.92;
+    rvs = rvs.filter(function(el){ if(el.getBoundingClientRect().top < h){ el.classList.add("in"); return false; } return true; });
+    if(!rvs.length) window.removeEventListener("scroll", reveal);
+  }
+  window.addEventListener("scroll", reveal, {passive:true}); window.addEventListener("resize", reveal); reveal();
+  setTimeout(reveal, 300);
 
   // 数字のカウントアップ
   document.querySelectorAll("[data-count]").forEach(function(el){
@@ -46,9 +50,12 @@
     modal.addEventListener("click", function(e){ if(e.target === modal || e.target.tagName === "BUTTON") close(); });
     document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
   }
-  // サムネ：縦長が無ければ横長に差し替え
+  // サムネ：縦長の画像が無い（灰色の小さい画像が返る）ときは横長に差し替え
   document.querySelectorAll(".vd img").forEach(function(im){
-    im.addEventListener("error", function(){ if(!im.dataset.fb){ im.dataset.fb = 1; im.src = im.src.replace("oardefault","hqdefault"); } });
+    function fb(){ if(!im.dataset.fb){ im.dataset.fb = 1; im.src = im.src.replace("oardefault","hqdefault"); } }
+    im.addEventListener("error", fb);
+    im.addEventListener("load", function(){ if(im.naturalWidth && im.naturalWidth <= 120) fb(); });
+    if(im.complete && im.naturalWidth && im.naturalWidth <= 120) fb();
   });
 
   // コラムの絞り込み
