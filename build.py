@@ -24,6 +24,7 @@ KEIRI = "https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/"
 LASALLE = "https://lasalle2023.com/"
 SRC = "?src=kjhp"
 TODAY = datetime.date.today().isoformat()
+VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 esc = html.escape
 
 # ---------------- YouTube の新着を自動で取り込む ----------------
@@ -138,7 +139,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
 <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/style.css">
+<link rel="stylesheet" href="{pre}assets/style.css?v={VER}">
 <script type="application/ld+json">{org_ld()}</script>
 {extra_head}{ga_tag()}
 </head>
@@ -163,7 +164,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
 </div></footer>
 <a class="totop" href="#" aria-label="ページの先頭へ">↑</a>
 <div class="modal" role="dialog" aria-label="動画"><button aria-label="閉じる">×</button><div class="fr"></div></div>
-<script src="{pre}assets/main.js"></script>
+<script src="{pre}assets/main.js?v={VER}"></script>
 </body>
 </html>
 """
