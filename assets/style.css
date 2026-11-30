@@ -97,11 +97,53 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 .concept{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .concept h2{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.4vw,42px);line-height:1.6}
 .concept p{color:var(--ink2);margin:0 0 18px}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
-.num{background:var(--bg2);border-radius:var(--radius);padding:26px 24px}
-.num b{font-family:"Noto Serif JP",serif;font-size:40px;line-height:1.1;color:var(--ink);display:block}
-.num b small{font-size:14px;font-family:"Noto Sans JP",sans-serif;margin-left:4px}
-.num span{font-size:13px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.num{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 26px 26px;position:relative;overflow:hidden}
+.num:after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(210,88,46,.35),transparent 70%)}
+.num b{font-family:"Noto Serif JP",serif;font-size:clamp(44px,4.6vw,60px);font-weight:900;line-height:1;color:#fff;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;letter-spacing:-.01em}
+.num b span{font-size:inherit;color:inherit}
+.num b small{font-size:16px;font-weight:700;font-family:"Noto Sans JP",sans-serif;color:#F4B48E;letter-spacing:0}
+.num em{display:block;font-style:normal;font-size:15px;font-weight:700;color:#D6DDE8;margin-top:14px;line-height:1.6}
+.num.hot{background:linear-gradient(135deg,#D2582E,#B5431E)}
+.num.hot b small,.num.hot em{color:#fff}
+
+/* ===== AI社長塾 ===== */
+.aij{padding-bottom:60px}
+.aij-in{background:linear-gradient(125deg,#0D1626 0%,#16233B 55%,#3A1E10 100%);color:#fff;border-radius:28px;padding:68px 60px;display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.aij-in:before{content:"AI";position:absolute;right:30px;top:-40px;font-family:"Cormorant Garamond",serif;font-size:260px;font-weight:700;color:rgba(255,255,255,.05);line-height:1}
+.aij h2{font-family:"Noto Serif JP",serif;font-size:clamp(38px,5vw,64px);font-weight:900;margin:12px 0 6px;letter-spacing:.04em}
+.aij .cp{font-family:"Noto Serif JP",serif;font-size:clamp(20px,2.2vw,27px);font-weight:700;color:#F4B48E;line-height:1.6;margin:0 0 18px}
+.aij p{color:#C3CCDA}
+.aij-pt{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.aij-pt li{padding-left:28px;position:relative;font-size:15.5px}
+.aij-pt li:before{content:"✓";position:absolute;left:0;color:#F4B48E;font-weight:900}
+.aij-pt b{color:#fff}
+.aij-pr{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:34px 30px;display:grid;gap:12px;position:relative;z-index:1}
+.aij-pr span{font-size:13px;color:#AEB8C9;letter-spacing:.1em}
+.aij-pr b{font-family:"Noto Serif JP",serif;font-size:54px;font-weight:900;line-height:1}
+.aij-pr b small{font-size:16px;margin-left:4px;color:#F4B48E}
+.aij-pr p{font-size:13.5px;margin:0 0 6px}
+.btn.line.w{color:#fff!important;border-color:rgba(255,255,255,.5)}
+
+/* ===== グループ会社 ===== */
+.grp{padding-top:0}
+.grp-in{border:2px solid var(--accent);border-radius:28px;padding:58px 56px;background:linear-gradient(180deg,#FFF8F2,#fff)}
+.grp h2{font-family:"Noto Serif JP",serif;font-size:clamp(26px,3.2vw,40px);line-height:1.5;margin:14px 0 14px}
+.grp h2 .ac{color:var(--accent)}
+.grp-h p{color:var(--ink2);max-width:760px}
+.grp-c{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+.gc{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:24px 20px;transition:transform .3s var(--ease),box-shadow .3s}
+.gc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(18,28,48,.1)}
+.gc b{display:block;font-size:18px;color:var(--ink);margin-bottom:8px}
+.gc b:after{content:" →";color:var(--accent)}
+.gc span{font-size:14px;color:var(--ink2);line-height:1.75}
+.grp-b{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:900px){
+  .aij-in{grid-template-columns:1fr;padding:46px 26px;gap:30px}
+  .grp-in{padding:40px 22px}
+  .grp-c{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.grp-c{grid-template-columns:1fr}.num b{font-size:46px}.aij-pr b{font-size:44px}.aij-pr b small{font-size:14px}}
 
 /* ===== サービス ===== */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}

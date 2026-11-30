@@ -130,7 +130,9 @@ ICON = {
  "recruit": '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M16 8h5M18.5 5.5v5"/></svg>',
  "sales": '<svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5z"/><path d="M11.5 14.5L21 4"/></svg>',
  "keiri": '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h7M8.5 15h4"/></svg>',
+ "ai": '<svg viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="11" rx="3"/><path d="M12 3v4M9.5 12h.01M14.5 12h.01M9.5 15h5M3 12h3M18 12h3"/></svg>',
 }
+LASALLE_CYBER = "https://hoken.lasalle2023.com/cyber/"
 SNSI = {
  "youtube": '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>',
  "instagram": '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.2 5.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
@@ -267,7 +269,7 @@ SERVICES = [
 def build(posts):
     sns_cards = "".join(f'<a class="sn {s["type"]} rv" href="{s["url"]}" target="_blank" rel="noopener"><span class="ic">{SNSI[s["type"]]}</span><span><b>{esc(s["label"])}　{esc(s["name"])}</b><small>{esc(s["note"])}</small></span></a>' for s in SITE["sns"])
     svc = "".join(f'<a class="sv rv d{i%3+1}" href="{u}"><span class="no">— 0{i+1}</span><span class="ic">{ICON[k]}</span><h3>{t}</h3><p>{d}</p><div class="pr">{p}<span class="tx">（税別）</span><i>詳しく →</i></div></a>' for i, (k, t, d, p, u) in enumerate(SERVICES))
-    marquee = "".join(f"<span>{w}</span>" for w in ["AIショートドラマ", "ホームページ制作", "LP制作", "Instagram運用", "採用支援", "フォーム営業代行", "ひとり経理"] * 2)
+    marquee = "".join(f"<span>{w}</span>" for w in ["AI社長塾", "AIショートドラマ", "ホームページ制作", "LP制作", "Instagram運用", "採用支援", "フォーム営業代行", "ひとり経理"] * 2)
 
     index = f"""
 <section class="hero"><div class="wrap">
@@ -288,12 +290,46 @@ def build(posts):
 <section><div class="wrap concept">
   <div class="rv">{label("私たちについて","About")}<h2 style="margin-top:18px">作って終わり、<br>にしない。</h2></div>
   <div class="rv d1"><p>動画を作ったら、置く場所（ホームページ・LP）をつくり、届ける（投稿・営業）。見た人数・押した人数まで数えて、次の一手につなげます。</p><p>私たち自身も少人数で、AIを使って動画・ホームページ・営業・経理を回しています。お客さまにお出しするのは、自社で使って確かめた仕組みです。</p>
-  <div class="nums"><div class="num"><b><span data-count="6">6</span><small>サービス</small></b><span>動画・Web・SNS・採用・営業・経理</span></div><div class="num"><b><span data-count="10000">10,000</span><small>件/日</small></b><span>フォーム営業の最大処理件数</span></div><div class="num"><b><span data-count="2000">2,000</span><small>円〜（税別）</small></b><span>30秒動画のお試し（12/31お申し込み分まで）</span></div><div class="num"><b><span data-count="49800">49,800</span><small>円〜（税別）</small></b><span>ホームページ制作（5ページ程度）</span></div></div></div>
+  <div class="nums"><div class="num"><b><span data-count="7">7</span><small>事業</small></b><em>AI研修・動画・Web・SNS・採用・営業・経理</em></div><div class="num"><b><span data-count="10000">10,000</span><small>件/日</small></b><em>フォーム営業の最大処理件数</em></div><div class="num hot"><b><span data-count="2000">2,000</span><small>円〜（税別）</small></b><em>30秒動画のお試し<br>12/31お申し込み分まで</em></div><div class="num"><b><span data-count="49800">49,800</span><small>円〜（税別）</small></b><em>ホームページ制作（5ページ程度）</em></div></div></div>
 </div></section>
 
 <section class="bg2"><div class="wrap">
   <div class="sh rv"><div>{label("サービス","Services")}<h2 class="t">必要なところだけ、選べます。</h2></div><a class="more" href="services.html">サービス一覧</a></div>
   <div class="svc">{svc}</div>
+</div></section>
+
+<section class="aij"><div class="wrap">
+  <div class="aij-in rv">
+    <div>
+      <div class="label" style="color:#F4B48E"><span class="en">AI President School</span>社長のためのAI講座</div>
+      <h2>AI社長塾</h2>
+      <p class="cp"><span class="nw">社員を1人雇う前に、</span><br><span class="nw">「AI社員」を1人</span><span class="nw">つくりませんか。</span></p>
+      <p>受講できるのは社長ご本人だけ。業種は問いません。ChatGPT・Claudeを使って、見積・メール・SNS・営業リスト・経理の下ごしらえまで、明日から自社で回る仕組みを一緒に作ります。私たち自身が、この仕組みで少人数の会社を回しています。</p>
+      <ul class="aij-pt"><li><b>1〜3回</b>で基本、<b>4回目</b>で自社の仕事に当てはめ</li><li><b>GPTコース／Claudeコース</b>から選べる</li><li><b>1名から開講</b>。事前アンケートで内容を合わせます</li></ul>
+    </div>
+    <div class="aij-pr">
+      <span>受講料（1名）</span><b>49,800<small>円（税別）</small></b>
+      <p>卒業後はメンテナンス会員（月3,000円／5,000円・税別）で、困ったときにみんなで解決。</p>
+      <a class="btn arw" href="services.html#ai">講座の内容を見る</a><a class="btn line w" href="contact.html">受講の相談をする</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="grp"><div class="wrap">
+  <div class="grp-in rv">
+    <div class="grp-h">
+      <div class="label"><span class="en">Group Company</span>お金と会社を守るご相談</div>
+      <h2><span class="nw">保険・資金繰りの</span><span class="nw">ことは、</span><br><span class="nw">グループ会社</span><span class="nw ac">ラサール＆</span><span class="nw"><span class="ac">パートナーズ</span>へ。</span></h2>
+      <p>売上をつくる仕組みは小林塾。会社とお金を守る備えは、グループの保険代理店・ラサール＆パートナーズがご相談に乗ります。ご相談は無料です。</p>
+    </div>
+    <div class="grp-c">
+      <a class="gc" href="{LASALLE}" target="_blank" rel="noopener"><b>個人事業主の保険</b><span>休業・ケガ・病気・賠償。ひとりで働く方の「もしも」の備え</span></a>
+      <a class="gc" href="{LASALLE}" target="_blank" rel="noopener"><b>法人の保険</b><span>役員・従業員の保障、退職金の準備、事業のリスク対策</span></a>
+      <a class="gc" href="{LASALLE}" target="_blank" rel="noopener"><b>資金繰り・銀行融資・資金調達</b><span>決算書を見ながら、資金繰りと借入れの考え方をご相談</span></a>
+      <a class="gc" href="{LASALLE_CYBER}" target="_blank" rel="noopener"><b>サイバー・情報漏えい対策</b><span>取引先から「セキュリティは大丈夫？」と聞かれたら</span></a>
+    </div>
+    <div class="grp-b"><a class="btn arw" href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズへ</a><a class="btn line" href="{LASALLE_CYBER}" target="_blank" rel="noopener">リスク対策ページを見る</a></div>
+  </div>
 </div></section>
 
 <section class="dark"><div class="wrap">
@@ -340,6 +376,7 @@ def build(posts):
     services = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ サービス</div>{label("サービス","Services")}<h1>サービス</h1><p>動画で知ってもらい、ホームページで信頼してもらい、投稿と営業で届ける。必要なところだけ選べます。料金はすべて税別です。</p><span class="en">Services</span></div></div>
 <section><div class="wrap">
+{biz("ai","AI TRAINING","AI社長塾（社長のためのAI実務講座）","","受講できるのは社長ご本人だけ。業種は問いません。ChatGPT・Claudeで「AI社員」をつくり、見積・メール・SNS投稿・営業リスト・経理の下ごしらえなど、自社の仕事を自動化する方法を、実際に手を動かしながら身につけます。私たち自身が、この仕組みで少人数の会社を回しています。",["受講料：1名49,800円（税別）　お振込み（受講日までにご入金）","1〜3回で基本、4回目で自社の仕事に当てはめて仕上げ","GPTコース／Claudeコース（各AIの有料プランのご契約が受講条件です）","1名から開講。受講前のアンケートでAIの習熟度・教えてほしいことを伺い、内容を合わせます","卒業後のメンテナンス会員：月3,000円／月5,000円（税別）　困ったときにみんなで解決"], b("contact.html","受講の相談をする"))}
 {biz("drama","VIDEO","AIショートドラマ・動画制作","img/v1.jpg","お店・会社・スクールの広告や採用を、AIで作る30秒のショートドラマに。写真をつないで見せる「紙芝居型」と、人物が動いて話す「ドラマ型」があります。",["紙芝居型：1本1万円〜（税別）","ドラマ型：1本3万円〜（税別）","12月31日お申し込み分まで、初回1本80%OFF（紙芝居型2,000円・ドラマ型6,000円（税別））","構成案（あらすじとセリフ）は無料でお送りします"], b(DRAMA+SRC,"見本と料金を見る")+b("works.html#movies","制作動画を見る","btn line"))}
 {biz("web","WEB","ホームページ・LP制作","img/works/drama.jpg","会社・お店の顔になるホームページと、動画の受け皿になる1枚のページ（LP）を作ります。スマホで見やすく、問い合わせボタンまで迷わない作りにします。",["ホームページ制作：49,800円〜（税別）　5ページ程度（トップ・サービス・料金・会社案内・問い合わせ）","LP制作（1ページ）：5万円〜（税別）　アクセス計測つき","独自ドメイン・SSL（鍵マーク）の設定もご相談ください","お知らせ・コラム・動画の自動更新にも対応（このサイトと同じ仕組み）"], b("contact.html","制作の相談をする")+b("works.html","制作実績を見る","btn line"))}
 {biz("sns","SNS","Instagram投稿代行・保守","",
@@ -348,6 +385,7 @@ def build(posts):
 {biz("eigyo","SALES","フォーム営業代行","img/works/eigyo.jpg","企業の「お問い合わせフォーム」へ営業文をお届けします。テレアポや飛び込みの負担を減らし、業種・地域を絞ってまとめてご案内できます。",["お手持ちのリストへの送信：1通10円（税別）","送り先リストづくりから当社で：1通15円（税別）","送信完了300通から。営業文面づくりは無料","初回は前金（ご入金確認後に開始）"], b(EIGYO+SRC,"詳しく見る"))}
 {biz("keiri","ACCOUNTING","ひとり経理","","個人事業主・フリーランスの毎月の経理を、AIと一緒に整えます。領収書や明細をAIが読み取り、不明点はご本人が確認、担当者が点検します。",["月980円〜（税別）、初期費用980円（税別）","1か月ごとの自動更新","確定申告書の作成・税務代理は含みません"], b(KEIRI+SRC,"詳しく見る"))}
 {biz("shigyo","FOR PROFESSIONALS","士業事務所向け 相続・事業承継の集客","img/works/souzoku.jpg","税理士・司法書士・行政書士の事務所さま向けに、相続・事業承継のご相談を集めるページ・動画・Instagram運用をまとめてご用意します。",["事務所名入りの相続相談ページ","相続の不安を描いたショートドラマ","LINE相談・予約への導線"], b(DRAMA+"souzoku/sample/"+SRC,"ページの見本を見る","btn line"))}
+{biz("group","GROUP COMPANY","保険・資金繰りのご相談（ラサール＆パートナーズ）","","個人事業主・法人の保険、資金繰り・銀行融資・資金調達、サイバーなどのリスク対策は、グループ会社の保険代理店「ラサール＆パートナーズ株式会社」がご相談に乗ります。ご相談は無料です。",["個人事業主の保険（休業・ケガ・病気・賠償の備え）","法人の保険（役員・従業員の保障、退職金の準備、事業のリスク対策）","資金繰り・銀行融資・資金調達のご相談","サイバー・情報漏えい対策"], b(LASALLE,"会社ホームページ")+b(LASALLE_CYBER,"リスク対策ページ","btn line"))}
 {biz("edu","EDUCATION","教育事業「BEAT」","","ラップで覚える学習プログラムと、MCバトル大会「BEAT杯」を運営しています。小林塾の原点である教育を、いまの形で続けています。",[], "")}
 </div></section>{cta()}"""
     write("services.html", page("services.html", "サービス｜有限会社小林塾", "AIショートドラマ・動画制作、ホームページ・LP制作、Instagram投稿代行、採用まるごとスターターセット、フォーム営業代行、ひとり経理。", services, "services.html"))
@@ -366,6 +404,7 @@ def build(posts):
     price = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 料金</div>{label("料金","Price")}<h1>料金</h1><p>主なサービスの料金です。表示はすべて税別です。内容に合わせて正式なお見積りをお出しします。</p><span class="en">Price</span></div></div>
 <section><div class="wrap">
+<h3 class="ptitle">AI社長塾（社長のためのAI実務講座）</h3>{tbl([("受講料（1名）","1〜4回・GPTコース／Claudeコース・1名から開講","49,800円（税別）"),("メンテナンス会員","卒業後・困ったときにみんなで解決","月3,000円／月5,000円（税別）")])}
 <h3 class="ptitle">動画制作（30秒1本あたり）</h3>{tbl([("紙芝居型","写真をつないで見せる動画","1万円〜（税別）"),("ドラマ型","人物が動いて話す動画","3万円〜（税別）"),("初回1本80%OFF","12月31日お申し込み分まで（早期終了あり）","2,000円〜（税別）")])}
 <h3 class="ptitle">ホームページ・LP・SNS</h3>{tbl([("ホームページ制作","5ページ程度・スマホ対応・動画の埋め込み","49,800円〜（税別）"),("LP制作（1ページ）","動画・予約／問い合わせボタン・アクセス計測","5万円〜（税別）"),("保守・更新","小さな修正（月2回まで）・毎月のアクセス報告","月5,000円〜（税別）"),("Instagram投稿代行","月8本の投稿予約・キャプション・月1回のご報告（動画制作費は別）","月1万円〜（税別）")])}
 <h3 class="ptitle">採用まるごとスターターセット</h3>{tbl([("紙芝居型コース","採用ページ・動画・投稿代行・保守","初月4.98万円／2か月目から月2.5万円（税別）"),("ドラマ型コース","採用ページ・動画・投稿代行・保守","初月6.5万円／2か月目から月3.5万円（税別）")])}
