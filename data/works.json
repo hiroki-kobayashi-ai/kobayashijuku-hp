@@ -1,5 +1,6 @@
 [
   {"img": "img/works/drama.jpg", "title": "AIショートドラマ制作 サービスサイト", "kind": "LP制作・動画", "client": "自社（有限会社小林塾）", "url": "https://drama.lasalle2023.com/", "desc": "料金・見本動画・30秒診断・申込フォームまで1ページに。業種別の見本動画を最初の画面に置いています。"},
+  {"img": "img/works/lasalle-hp.jpg", "title": "ラサール＆パートナーズ株式会社 会社ホームページ", "kind": "ホームページ制作", "client": "ラサール＆パートナーズ株式会社（グループ会社）", "url": "https://lasalle2023.com/", "desc": "WordPressの旧サイトを作り直し。相談の入口4つ、資金繰り・融資相談の窓口、副社長コラムの自動更新、勧誘方針などの書類ページまでまとめました。"},
   {"img": "img/works/hoken.jpg", "title": "保険代理店 相談ページ（認知症・がん・相続など）", "kind": "LP制作・広告運用", "client": "ラサール＆パートナーズ株式会社（保険代理店）", "url": "https://hoken.lasalle2023.com/", "desc": "9つの悩み別にタブで切り替える相談ページ。電話・LINE・無料特典への導線をまとめ、Google・Meta広告の受け皿として運用しています。"},
   {"img": "img/works/inshoku.jpg", "title": "飲食店さま向け 年末年始キャンペーン", "kind": "キャンペーンLP", "client": "自社キャンペーン", "url": "https://drama.lasalle2023.com/inshoku/", "desc": "写真を主役にした期間限定ページ。LINE・電話・申込みへの導線を画面下に固定しています。"},
   {"img": "img/works/shika.jpg", "title": "歯科医院 採用ページ（見本）", "kind": "採用LP・動画", "client": "見本：架空の医院", "url": "https://drama.lasalle2023.com/saiyou/shika/sample/", "desc": "働く様子が伝わるショートドラマと、見学・LINE質問への導線。業種ごとに差し替えて使える型です。"},
