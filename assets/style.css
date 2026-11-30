@@ -324,7 +324,7 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 
 /* ===== フッター ===== */
 .ft{background:#080D18;color:#8E9BB0;padding:90px 0 30px;font-size:13.5px}
-.ft .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.ft .g{display:grid;grid-template-columns:1.4fr .8fr .9fr 1fr 1.2fr;gap:34px}
 .ft .logo{color:#fff;margin-bottom:22px}
 .ft h4{color:#fff;font-size:13px;letter-spacing:.18em;margin:0 0 16px;font-weight:600}
 .ft a{color:#B8C2D3;text-decoration:none;display:block;margin:8px 0}
