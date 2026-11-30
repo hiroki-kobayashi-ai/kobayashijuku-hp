@@ -315,7 +315,7 @@ def build(posts):
     <div class="aij-pr">
       <span>受講料（1名）</span><b>49,800<small>円（税別）</small></b>
       <p>卒業後はメンテナンス会員（月3,000円／5,000円・税別）で、困ったときにみんなで解決。</p>
-      <a class="btn arw" href="services.html#ai">講座の内容を見る</a><a class="btn line w" href="contact.html">受講の相談をする</a>
+      <a class="btn arw" href="services.html#ai">講座の内容を見る</a><a class="btn line w" href="contact.html?s=AI%E7%A4%BE%E9%95%B7%E5%A1%BE%E3%83%BB%E5%8F%97%E8%AC%9B%E6%97%A5%E7%A8%8B%E3%81%AE%E7%9B%B8%E8%AB%87">受講日程を聞く</a>
     </div>
   </div>
 </div></section>
@@ -380,12 +380,24 @@ def build(posts):
     b = lambda u, t, c="btn arw": f'<a class="{c}" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}>{t}</a>'
     services = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ サービス</div>{label("サービス","Services")}<h1>サービス</h1><p>動画で知ってもらい、ホームページで信頼してもらい、投稿と営業で届ける。必要なところだけ選べます。料金はすべて税別です。</p><span class="en">Services</span></div></div>
-<section><div class="wrap">
-{biz("ai","AI TRAINING","AI社長塾（社長のためのAI実務講座）","","受講できるのは社長ご本人だけ。業種は問いません。ChatGPT・Claudeで「AI社員」をつくり、見積・メール・SNS投稿・営業リスト・経理の下ごしらえなど、自社の仕事を自動化する方法を、実際に手を動かしながら身につけます。私たち自身が、この仕組みで少人数の会社を回しています。",["受講料：1名49,800円（税別）　お振込み（受講日までにご入金）","1〜3回で基本、4回目で自社の仕事に当てはめて仕上げ","GPTコース／Claudeコース（各AIの有料プランのご契約が受講条件です）","1名から開講。受講前のアンケートでAIの習熟度・教えてほしいことを伺い、内容を合わせます","卒業後のメンテナンス会員：月3,000円／月5,000円（税別）　困ったときにみんなで解決"], b("contact.html","受講の相談をする"))}
+<section class="ent-s"><div class="wrap">
+  <a class="camp rv" href="{DRAMA}inshoku/?src=kj_hp_services#sample" target="_blank" rel="noopener"><span class="tg">12月31日お申し込み分まで</span><b>飲食店の方へ｜お店の写真7枚で、忘年会・新年会の予約案内を30秒動画に。</b><span class="pr">紙芝居型 1本2,000円（税別）</span><i>飲食店の予約動画の見本を見る →</i></a>
+  <h2 class="ent-h rv">今いちばん困っていることから、お選びください。</h2>
+  <div class="ents rv">
+    <a href="{DRAMA}inshoku/?src=kj_hp_ent#sample" target="_blank" rel="noopener"><b>お店の予約を増やしたい</b><span>飲食店向け 30秒動画の見本と料金</span></a>
+    <a href="#saiyou"><b>採用の応募を増やしたい</b><span>採用ページ＋動画＋投稿代行のセット</span></a>
+    <a href="#eigyo"><b>法人の新規客を開拓したい</b><span>フォーム営業代行（1通10円〜・税別）</span></a>
+    <a href="#ai"><b>AIを仕事に使いたい</b><span>社長のためのAI実務講座「AI社長塾」</span></a>
+    <a href="#keiri"><b>経理を軽くしたい</b><span>ひとり経理（月980円〜・税別）</span></a>
+    <a href="#web"><b>ホームページを作りたい</b><span>49,800円〜（税別）・このサイトも当社制作</span></a>
+  </div>
+</div></section>
+<section style="padding-top:20px"><div class="wrap">
+{biz("ai","AI TRAINING","AI社長塾（社長のためのAI実務講座）","","受講できるのは社長ご本人だけ。業種は問いません。ChatGPT・Claudeで「AI社員」をつくり、見積・メール・SNS投稿・営業リスト・経理の下ごしらえなど、自社の仕事を自動化する方法を、実際に手を動かしながら身につけます。私たち自身が、この仕組みで少人数の会社を回しています。",["受講料：1名49,800円（税別）　お振込み（受講日までにご入金）","1〜3回で基本、4回目で自社の仕事に当てはめて仕上げ","GPTコース／Claudeコース（各AIの有料プランのご契約が受講条件です）","1名から開講。受講前のアンケートでAIの習熟度・教えてほしいことを伺い、内容を合わせます","卒業後のメンテナンス会員：月3,000円／月5,000円（税別）　困ったときにみんなで解決"], b("contact.html?s=AI%E7%A4%BE%E9%95%B7%E5%A1%BE%E3%83%BB%E5%8F%97%E8%AC%9B%E6%97%A5%E7%A8%8B%E3%81%AE%E7%9B%B8%E8%AB%87","受講日程を聞く"))}
 {biz("drama","VIDEO","AIショートドラマ・動画制作","img/v1.jpg","お店・会社・スクールの広告や採用を、AIで作る30秒のショートドラマに。写真をつないで見せる「紙芝居型」と、人物が動いて話す「ドラマ型」があります。",["紙芝居型：1本1万円〜（税別）","ドラマ型：1本3万円〜（税別）","12月31日お申し込み分まで、初回1本80%OFF（紙芝居型2,000円・ドラマ型6,000円（税別））","構成案（あらすじとセリフ）は無料でお送りします"], b(DRAMA+SRC,"見本と料金を見る")+b("works.html#movies","制作動画を見る","btn line"))}
-{biz("web","WEB","ホームページ・LP制作","img/works/drama.jpg","会社・お店の顔になるホームページと、動画の受け皿になる1枚のページ（LP）を作ります。スマホで見やすく、問い合わせボタンまで迷わない作りにします。",["ホームページ制作：49,800円〜（税別）　5ページ程度（トップ・サービス・料金・会社案内・問い合わせ）","LP制作（1ページ）：5万円〜（税別）　アクセス計測つき","独自ドメイン・SSL（鍵マーク）の設定もご相談ください","お知らせ・コラム・動画の自動更新にも対応（このサイトと同じ仕組み）"], b("contact.html","制作の相談をする")+b("works.html","制作実績を見る","btn line"))}
+{biz("web","WEB","ホームページ・LP制作","img/works/drama.jpg","会社・お店の顔になるホームページと、動画の受け皿になる1枚のページ（LP）を作ります。スマホで見やすく、問い合わせボタンまで迷わない作りにします。",["ホームページ制作：49,800円〜（税別）　5ページ程度（トップ・サービス・料金・会社案内・問い合わせ）","LP制作（1ページ）：5万円〜（税別）　アクセス計測つき","独自ドメイン・SSL（鍵マーク）の設定もご相談ください","お知らせ・コラム・動画の自動更新にも対応（このサイトと同じ仕組み）"], b("contact.html?s=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%83%BBLP%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87","制作の相談をする")+b("works.html","制作実績を見る","btn line"))}
 {biz("sns","SNS","Instagram投稿代行・保守","",
-     "作った動画やページを、届け続けるところまでお任せください。",["Instagram投稿代行：月1万円〜（税別）　月8本の投稿予約・キャプション・ストーリーズ誘導・月1回のご報告（動画の制作費は別）","保守・更新：月5,000円〜（税別）　文字・写真・料金などの小さな修正（月2回まで）、毎月のアクセス報告"], b("contact.html","相談する"))}
+     "作った動画やページを、届け続けるところまでお任せください。",["Instagram投稿代行：月1万円〜（税別）　月8本の投稿予約・キャプション・ストーリーズ誘導・月1回のご報告（動画の制作費は別）","保守・更新：月5,000円〜（税別）　文字・写真・料金などの小さな修正（月2回まで）、毎月のアクセス報告"], b("contact.html?s=Instagram%E6%8A%95%E7%A8%BF%E4%BB%A3%E8%A1%8C%E3%83%BB%E4%BF%9D%E5%AE%88%E3%81%AE%E7%9B%B8%E8%AB%87","相談する"))}
 {biz("saiyou","RECRUIT","採用まるごとスターターセット","img/works/shika.jpg","求人サイトに載せて待つだけでは応募が来ない時代に。採用ページ・動画・投稿代行をひとまとめにして、働く様子が伝わる発信を続けます。",["紙芝居型コース：初月4.98万円、2か月目から月2.5万円（税別）","ドラマ型コース：初月6.5万円、2か月目から月3.5万円（税別）","最低契約期間なし"], b(DRAMA+"saiyou/shika/"+SRC,"歯科医院向け","btn line")+b(DRAMA+"saiyou/kaigo/sample/"+SRC,"介護事業所向け","btn line")+b(DRAMA+"saiyou/"+SRC,"牧場・農業法人向け","btn line"))}
 {biz("eigyo","SALES","フォーム営業代行","img/works/eigyo.jpg","企業の「お問い合わせフォーム」へ営業文をお届けします。テレアポや飛び込みの負担を減らし、業種・地域を絞ってまとめてご案内できます。",["お手持ちのリストへの送信：1通10円（税別）","送り先リストづくりから当社で：1通15円（税別）","送信完了300通から。営業文面づくりは無料","初回は前金（ご入金確認後に開始）"], b(EIGYO+SRC,"詳しく見る"))}
 {biz("keiri","ACCOUNTING","ひとり経理","","個人事業主・フリーランスの毎月の経理を、AIと一緒に整えます。領収書や明細をAIが読み取り、不明点はご本人が確認、担当者が点検します。",["月980円〜（税別）、初期費用980円（税別）","1か月ごとの自動更新","確定申告書の作成・税務代理は含みません"], b(KEIRI+SRC,"詳しく見る"))}
@@ -441,6 +453,11 @@ def build(posts):
   <div class="cc rv d1"><h3>お電話</h3><p>出られないときは、折り返しご連絡します。</p><a class="big" href="tel:05036964531">050-3696-4531</a></div>
   <div class="cc rv d3"><h3>各サービスのページから</h3><p>料金表や見本を見ながら、そのままお申し込みいただけます。</p><a class="btn sm arw" href="{DRAMA}{SRC}" target="_blank" rel="noopener">動画・ホームページ</a><div style="height:10px"></div><a class="btn sm arw" href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a></div>
 </div></div></section>
+<script>(function(){{var t=new URLSearchParams(location.search).get("s");if(!t)return;t=t.slice(0,60);
+var b=document.createElement("div");b.className="sel";b.textContent="ご相談内容："+t;var ct=document.querySelector(".ct");ct.parentNode.insertBefore(b,ct);
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.href="mailto:info@kobayashijuku.co.jp?subject="+encodeURIComponent("【HP】"+t)+"&body="+encodeURIComponent("ご相談内容："+t+"\\n会社名：\\nお名前：\\n\\n")}});
+document.querySelectorAll('a[href*="line.me/R/ti/p/@946zxquu"]').forEach(function(a){{a.href="https://line.me/R/oaMessage/@946zxquu/?"+encodeURIComponent("【"+t+"】について相談したいです。")}});
+try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}})();</script>
 <section class="bg2 faq"><div class="wrap">{label("よくあるご質問","FAQ")}<h2 class="t" style="margin-bottom:30px">よくあるご質問</h2>
   <details><summary>札幌以外の会社でも頼めますか。</summary><p>はい。全国からご依頼いただけます。打ち合わせはメール・お電話・オンラインで進めます。</p></details>
   <details><summary>一つのサービスだけでも頼めますか。</summary><p>はい。動画1本、ホームページだけ、投稿代行だけのご依頼も大丈夫です。</p></details>

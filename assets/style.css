@@ -377,3 +377,19 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 .btn.lnb svg{flex:none}
 .cc.ln{border:2px solid #06C755}
 .cc.ln small{display:block;margin-top:10px;font-size:12.5px;color:var(--mute)}
+
+/* ===== サービス入口 ===== */
+.ent-s{padding:70px 0 40px}
+.camp{display:grid;grid-template-columns:1fr auto;gap:6px 30px;align-items:center;text-decoration:none;background:linear-gradient(120deg,#D2582E,#B5431E);color:#fff;border-radius:22px;padding:30px 36px;box-shadow:0 18px 40px rgba(210,88,46,.25)}
+.camp .tg{grid-column:1/-1;font-size:13px;font-weight:700;background:rgba(255,255,255,.2);justify-self:start;padding:3px 12px;border-radius:999px}
+.camp b{font-family:"Noto Serif JP",serif;font-size:clamp(19px,2.2vw,26px);line-height:1.5}
+.camp .pr{font-weight:700;font-size:16px}
+.camp i{grid-column:1/-1;font-style:normal;font-weight:700;background:#fff;color:#B5431E;justify-self:start;padding:10px 22px;border-radius:999px;margin-top:8px}
+.ent-h{font-family:"Noto Serif JP",serif;font-size:clamp(20px,2.4vw,28px);margin:56px 0 22px}
+.ents{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ents a{display:block;text-decoration:none;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:20px 22px;background:#fff;transition:transform .25s,box-shadow .25s}
+.ents a:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(18,28,48,.1)}
+.ents b{display:block;font-size:17px;color:var(--ink)}.ents b:after{content:" →";color:var(--accent)}
+.ents span{font-size:13.5px;color:var(--mute)}
+.sel{background:var(--accent2);color:var(--ink);font-weight:700;border-radius:12px;padding:14px 20px;margin-bottom:20px}
+@media(max-width:900px){.ents{grid-template-columns:1fr}.camp{grid-template-columns:1fr;padding:24px}}
