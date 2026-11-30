@@ -133,6 +133,7 @@ ICON = {
  "ai": '<svg viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="11" rx="3"/><path d="M12 3v4M9.5 12h.01M14.5 12h.01M9.5 15h5M3 12h3M18 12h3"/></svg>',
 }
 LASALLE_CYBER = "https://hoken.lasalle2023.com/cyber/"
+LASALLE_CYBER_SRC = "https://hoken.lasalle2023.com/cyber/?src=kj_hp"
 LASALLE_HOKEN = "https://hoken.lasalle2023.com/ninchisho/?src=kj_hp#soudan"
 LINE_URL = "https://line.me/R/ti/p/@946zxquu"
 LINE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>'
@@ -326,12 +327,12 @@ def build(posts):
       <p>売上をつくる仕組みは小林塾。会社とお金を守る備えは、グループの保険代理店・ラサール＆パートナーズがご相談に乗ります。ご相談は無料です。</p>
     </div>
     <div class="grp-c">
-      <a class="gc" href="{LASALLE_HOKEN}" target="_blank" rel="noopener"><b>個人の保険（全般）</b><span>医療・がん・認知症・介護・死亡保障・車・家。あらゆる保険の見直し</span></a>
-      <a class="gc" href="{LASALLE_HOKEN}" target="_blank" rel="noopener"><b>個人事業主の保険</b><span>休業・ケガ・病気・賠償。ひとりで働く方の「もしも」の備え</span></a>
-      <a class="gc" href="{LASALLE}" target="_blank" rel="noopener"><b>法人の保険</b><span>役員・従業員の保障、退職金の準備、事業のリスク対策</span></a>
+      <a class="gc" href="{LASALLE_HOKEN}" target="_blank" rel="noopener"><b>あらゆる保険の相談（個人向け）</b><span>医療・がん・認知症・介護・死亡保障・車・家。今の保険の見直しも</span></a>
+      <a class="gc" href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener"><b>個人事業主・法人の保険</b><span>休業・賠償・役員や従業員の保障など、事業のリスク対策</span></a>
+      <a class="gc" href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener"><b>サイバー・情報漏えい対策</b><span>取引先から「セキュリティは大丈夫？」と聞かれたら</span></a>
       <a class="gc" href="{LASALLE}" target="_blank" rel="noopener"><b>資金繰り・銀行融資・資金調達</b><span>決算書を見ながら、資金繰りと借入れの考え方をご相談</span></a>
     </div>
-    <div class="grp-b"><a class="btn arw" href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズへ</a><a class="btn line" href="{LASALLE_HOKEN}" target="_blank" rel="noopener">個人の保険のご相談ページ</a></div>
+    <div class="grp-b"><a class="btn arw" href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズへ</a><a class="btn line" href="{LASALLE_HOKEN}" target="_blank" rel="noopener">あらゆる保険の相談（個人向け）</a><a class="btn line" href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener">個人事業主・法人のリスク対策</a></div>
   </div>
 </div></section>
 
@@ -388,7 +389,7 @@ def build(posts):
 {biz("eigyo","SALES","フォーム営業代行","img/works/eigyo.jpg","企業の「お問い合わせフォーム」へ営業文をお届けします。テレアポや飛び込みの負担を減らし、業種・地域を絞ってまとめてご案内できます。",["お手持ちのリストへの送信：1通10円（税別）","送り先リストづくりから当社で：1通15円（税別）","送信完了300通から。営業文面づくりは無料","初回は前金（ご入金確認後に開始）"], b(EIGYO+SRC,"詳しく見る"))}
 {biz("keiri","ACCOUNTING","ひとり経理","","個人事業主・フリーランスの毎月の経理を、AIと一緒に整えます。領収書や明細をAIが読み取り、不明点はご本人が確認、担当者が点検します。",["月980円〜（税別）、初期費用980円（税別）","1か月ごとの自動更新","確定申告書の作成・税務代理は含みません"], b(KEIRI+SRC,"詳しく見る"))}
 {biz("shigyo","FOR PROFESSIONALS","士業事務所向け 相続・事業承継の集客","img/works/souzoku.jpg","税理士・司法書士・行政書士の事務所さま向けに、相続・事業承継のご相談を集めるページ・動画・Instagram運用をまとめてご用意します。",["事務所名入りの相続相談ページ","相続の不安を描いたショートドラマ","LINE相談・予約への導線"], b(DRAMA+"souzoku/sample/"+SRC,"ページの見本を見る","btn line"))}
-{biz("group","GROUP COMPANY","保険・資金繰りのご相談（ラサール＆パートナーズ）","","個人事業主・法人の保険、資金繰り・銀行融資・資金調達、サイバーなどのリスク対策は、グループ会社の保険代理店「ラサール＆パートナーズ株式会社」がご相談に乗ります。ご相談は無料です。",["個人の保険（医療・がん・認知症・介護・死亡保障・車・家など全般）","個人事業主の保険（休業・ケガ・病気・賠償の備え）","法人の保険（役員・従業員の保障、退職金の準備、事業のリスク対策）","資金繰り・銀行融資・資金調達のご相談","サイバー・情報漏えい対策"], b(LASALLE,"会社ホームページ")+b(LASALLE_HOKEN,"個人の保険のご相談ページ","btn line"))}
+{biz("group","GROUP COMPANY","保険・資金繰りのご相談（ラサール＆パートナーズ）","","個人事業主・法人の保険、資金繰り・銀行融資・資金調達、サイバーなどのリスク対策は、グループ会社の保険代理店「ラサール＆パートナーズ株式会社」がご相談に乗ります。ご相談は無料です。",["あらゆる保険の相談（個人向け）：医療・がん・認知症・介護・死亡保障・車・家など","個人事業主・法人の保険：休業・賠償・役員や従業員の保障など、事業のリスク対策","サイバー・情報漏えい対策","資金繰り・銀行融資・資金調達のご相談"], b(LASALLE,"会社ホームページ")+b(LASALLE_HOKEN,"あらゆる保険の相談（個人向け）","btn line")+b(LASALLE_CYBER_SRC,"個人事業主・法人のリスク対策","btn line"))}
 {biz("edu","EDUCATION","教育事業「BEAT」","","ラップで覚える学習プログラムと、MCバトル大会「BEAT杯」を運営しています。小林塾の原点である教育を、いまの形で続けています。",[], "")}
 </div></section>{cta()}"""
     write("services.html", page("services.html", "サービス｜有限会社小林塾", "AIショートドラマ・動画制作、ホームページ・LP制作、Instagram投稿代行、採用まるごとスターターセット、フォーム営業代行、ひとり経理。", services, "services.html"))
