@@ -409,7 +409,7 @@ def build(posts):
 
     # ---- 制作実績 ----
     works = f"""
-<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 制作実績</div>{label("制作実績","Works")}<h1>制作実績</h1><p>当社で制作・運用しているページと動画です。見本と書いたものは、業種ごとの提案用に作った架空の事業者のページです。</p><span class="en">Works</span></div></div>
+<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 制作実績</div>{label("制作実績","Works")}<h1>制作実績</h1><p>当社で制作・運用しているページと動画です。見本と書いたものは、業種ごとの提案用に作ったページです。</p><span class="en">Works</span></div></div>
 <section><div class="wrap">{label("ページ","Web")}<h2 class="t" style="margin-bottom:48px">ホームページ・LP</h2>{work_cards(WORKS,"works two")}</div></section>
 <section class="dark" id="movies"><div class="wrap"><div class="label" style="color:#F4B48E"><span class="en">Movies</span>制作動画</div><h2 class="t" style="margin-bottom:16px">ショートドラマ</h2><p class="lead" style="margin-bottom:40px">押すとこの画面で再生します。YouTubeに新しく公開した動画は、毎朝自動でここに追加されます。</p>{vid_cards(VIDEOS)}</div></section>{cta()}"""
     write("works.html", page("works.html", "制作実績｜有限会社小林塾", "有限会社小林塾が制作したホームページ・LP・AIショートドラマの実績。", works, "works.html"))
