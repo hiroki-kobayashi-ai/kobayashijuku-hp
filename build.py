@@ -209,7 +209,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
       〒064-0811 北海道札幌市中央区南11条西21丁目2番2号<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
     <div><h4>SITE</h4><a href="{pre}services.html">サービス</a><a href="{pre}works.html">制作実績</a><a href="{pre}price.html">料金</a><a href="{pre}column/index.html">コラム</a><a href="{pre}news.html">お知らせ</a></div>
     <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a></div>
-    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a></div>
+    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a></div>
     <div><h4>GROUP｜保険・資金繰り</h4><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ（会社HP）</a><a href="{LASALLE_HOKEN}" target="_blank" rel="noopener">あらゆる保険の相談（個人向け）</a><a href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener">個人事業主・法人のリスク対策</a><a href="{LASALLE}" target="_blank" rel="noopener">資金繰り・銀行融資・資金調達</a></div>
   </div>
   <div class="cp"><span>© 有限会社小林塾 All Rights Reserved.</span><span>表示の料金はすべて税別です。</span></div>
@@ -496,6 +496,81 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         write(f"column/{p['slug']}.html", page(f"column/{p['slug']}.html", f"{p['title']}｜有限会社小林塾", p["desc"], art, "column/index.html", light=True,
                                                extra_head=f'<script type="application/ld+json">{ld}</script>\n'))
 
+    # ---- 障害福祉 法定研修動画パック ----
+    KS = "contact.html?s=" + urllib.request.quote("障害福祉の法定研修動画パック")
+    kbtn = lambda t="お申し込み・お問い合わせ": f'<a class="btn arw" href="{{{{pre}}}}{KS}">{t}</a>'
+    kenshu = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 障害福祉の法定研修動画パック</div>{label("障害福祉事業所の方へ","Training")}
+<h1>法定研修を、<br>スマホで「見るだけ」に。</h1>
+<p>虐待防止・身体拘束等の適正化・感染症・業務継続計画（BCP）。年1回以上の研修を、約5分の動画4本と、自動でたまる受講記録でまとめて準備します。</p>
+<div class="nums" style="margin-top:34px"><div class="num hot"><b>4,900<small>円（税別）</small></b><em>4テーマ・1事業所の買い切り<br>通常9,800円。2027年1月31日お申し込み分まで</em></div><div class="num"><b>約5<small>分×4本</small></b><em>職員が各自のスマホで、空いた時間に</em></div><div class="num"><b>0<small>枚</small></b><em>出席簿の手書き。受講記録は自動で一覧に</em></div><div class="num"><b>約5<small>営業日</small></b><em>お振込み確認後、事業所名入りで納品</em></div></div>
+<div class="cta" style="margin-top:30px">{kbtn()}<span style="font-size:13px;opacity:.85">お申し込みはメール1通で完了・お振込み確認後 約5営業日で納品</span></div>
+<span class="en">Training</span></div></div>
+
+<section><div class="wrap split">
+  <div class="rv">{label("見本","Sample")}<h2 style="margin-top:18px">まずは60秒、<br>見てください。</h2><p>虐待防止の回の見本です。最後の画面に、貴事業所の名前が入ります。本編は約5分で、最後に確認テストがあります。</p><p class="note">※見本の映像・音声はAIで作成しています。</p></div>
+  <div class="rv d1" style="max-width:300px"><button class="vd" data-id="aIK2_FNcEIM"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/aIK2_FNcEIM/oardefault.jpg" alt="虐待防止研修の見本"><span class="tg">見本・約60秒</span><span class="pl"></span></div><div class="tt">障害福祉事業所向け｜虐待防止研修（見本）</div></button></div>
+</div></section>
+
+<section class="bg2"><div class="wrap">{label("届くもの","Contents")}<h2 class="t" style="margin-bottom:34px">買えば、研修の準備がまとめて終わります。</h2>
+<table class="tbl rv"><thead><tr><th>届くもの</th><th style="text-align:right">内容</th></tr></thead><tbody>
+<tr><td>研修動画 4本<span class="sub">虐待防止／身体拘束等の適正化／感染症の予防とまん延防止／業務継続計画（BCP）</span></td><td class="y">各 約5分</td></tr>
+<tr><td>スマホの確認テスト<span class="sub">動画の最後のQRコードから、名前・キーワード・5問に答えるだけ</span></td><td class="y">各5問</td></tr>
+<tr><td>受講記録の一覧<span class="sub">氏名・受講日時・点数が自動でたまり、まだ見ていない職員も分かります</span></td><td class="y">自動</td></tr>
+<tr><td>法定要件の対応表<span class="sub">「必ずやること」と、動画のどこで扱うか、事業所で足すことを1枚に</span></td><td class="y">テーマごと</td></tr>
+<tr><td>印刷用の資料<span class="sub">配布資料・紙の確認テスト・受講記録シート・委員会の議事録ひな型・研修記録ファイルの表紙</span></td><td class="y">PDF</td></tr>
+<tr><td>事業所名入り<span class="sub">動画の最後の画面と資料に、貴事業所の名前が入ります</span></td><td class="y">標準</td></tr>
+</tbody></table>
+<div style="margin-top:30px">{kbtn()}</div></div></section>
+
+<section><div class="wrap">{label("法定研修の決まり","Rules")}<h2 class="t" style="margin-bottom:20px">回数と記録が、決まりのポイントです。</h2>
+<p class="lead" style="margin-bottom:30px">障害福祉サービスの研修は、テーマごとに「年1回以上」と「新しく職員を採用したとき」に行い、内容（参加者の名簿・資料）を記録しておくことが求められています。<sup>※1</sup></p>
+<table class="tbl rv"><thead><tr><th>決まり</th><th style="text-align:right">このパックでは</th></tr></thead><tbody>
+<tr><td>年1回以上の研修<span class="sub">回数が多い自治体・サービスは、その決まりに合わせます</span></td><td class="y">何度でも視聴可</td></tr>
+<tr><td>新しく採用したときの研修</td><td class="y">採用した日に視聴可</td></tr>
+<tr><td>参加者の名簿と資料の記録</td><td class="y">受講記録が自動</td></tr>
+<tr><td>事業所の指針に基づいた研修<sup>※2</sup><span class="sub">自分の事業所の指針の読み合わせなど</span></td><td class="y">対応表で案内</td></tr>
+</tbody></table>
+<p class="note">※1 研修の目的・回数・記録については、<a href="https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000051/51035/02_siryou_gyakutai.pdf" target="_blank" rel="noopener">枚方市の集団指導資料</a>、<a href="https://www.pref.wakayama.lg.jp/prefg/040400/groupsidou_d/fil/file120.pdf" target="_blank" rel="noopener">和歌山県の留意事項</a>などによります。詳しい回数は自治体・サービスの種類により異なるため、所管の自治体の資料もご確認ください。<br>※2 事業所ごとの指針の確認や、委員会での研修計画の承認は、事業所で行っていただく部分です。対応表で、何をすればよいかをご案内します。</p>
+</div></section>
+
+<section class="bg2"><div class="wrap">{label("ほかの教材との違い","Compare")}<h2 class="t" style="margin-bottom:34px">見せて終わり、にしない。</h2>
+<table class="tbl rv"><thead><tr><th>比べるところ</th><th>一般的な研修DVD・動画</th><th style="text-align:right">このパック</th></tr></thead><tbody>
+<tr><td>受講の記録</td><td>事業所で出席簿を作る</td><td class="y">スマホで答えると自動で一覧に</td></tr>
+<tr><td>最後まで見た証拠</td><td>なし</td><td class="y">動画の最後のキーワードで確認</td></tr>
+<tr><td>見ていない職員</td><td>管理者が数える</td><td class="y">一覧で分かる</td></tr>
+<tr><td>監査で出す書類</td><td>自分でまとめる</td><td class="y">表紙・目次・記録がそろう</td></tr>
+<tr><td>事業所名</td><td>入らない</td><td class="y">最後の画面と資料に入る</td></tr>
+</tbody></table>
+<div style="margin-top:30px">{kbtn()}</div></div></section>
+
+<section><div class="wrap">
+  <div class="sh rv"><div>{label("お申し込みの流れ","Flow")}<h2 class="t">メール1通から、約5営業日で。</h2></div></div>
+  <div class="steps">
+    <div class="st rv"><b>01</b><h3>お申し込み</h3><p>事業所名と、ご担当者さまのお名前・連絡先をお送りください。</p></div>
+    <div class="st rv d1"><b>02</b><h3>ご請求書</h3><p>当社からご請求書をメールでお送りします。</p></div>
+    <div class="st rv d2"><b>03</b><h3>お振込み</h3><p>銀行振込です。お振込みを確認してから制作に入ります。</p></div>
+    <div class="st rv d3"><b>04</b><h3>納品</h3><p>約5営業日で、事業所名入りの動画・受講ページ・資料をお届けします。</p></div>
+  </div>
+  <div style="margin-top:34px">{kbtn()}</div>
+</div></section>
+
+<section class="bg2 faq"><div class="wrap">{label("よくあるご質問","FAQ")}<h2 class="t" style="margin-bottom:30px">よくあるご質問</h2>
+  <details><summary>動画を見るだけで、法定研修をしたことになりますか。</summary><p>研修の回数と記録は、このパックの動画と受講記録で残せます。あわせて、事業所の指針の確認など、事業所で行っていただく部分を対応表でご案内します。</p></details>
+  <details><summary>1本約5分で足りますか。</summary><p>今回調べた自治体の資料では、研修の時間についての決まりは見当たりませんでした。求められているのは、回数・新規採用時の実施・記録です。短いので、忙しい現場でも全員が見やすい長さにしています。</p></details>
+  <details><summary>スマホを持っていない職員がいます。</summary><p>事業所のパソコンやタブレットでも見られます。紙の確認テストと受講記録シートもお付けします。</p></details>
+  <details><summary>年に2回研修が必要なサービスです。</summary><p>同じ動画を何度でもご覧いただけます。2回目も受講記録に残ります。</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="cta-b rv">
+  <div><div class="label" style="color:#F4B48E"><span class="en">Order</span>お申し込み</div>
+  <h2 style="margin-top:14px">研修の準備と記録を、<br>まとめて終わらせませんか。</h2>
+  <p>4テーマ・1事業所 9,800円（税別）を、2027年1月31日お申し込み分まで4,900円（税別）でお届けします。</p></div>
+  <div class="bt"><a class="btn arw" href="{{{{pre}}}}{KS}">お申し込み・お問い合わせ</a><a class="tel" href="mailto:info@kobayashijuku.co.jp?subject=%E6%B3%95%E5%AE%9A%E7%A0%94%E4%BF%AE%E5%8B%95%E7%94%BB%E3%83%91%E3%83%83%E3%82%AF%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">info@kobayashijuku.co.jp<small>メールでもお申し込みいただけます</small></a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
+</div></div></section>"""
+    write("kenshu/index.html", page("kenshu/index.html", "障害福祉の法定研修動画パック｜有限会社小林塾",
+        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画4本（各約5分）と、スマホの確認テスト・自動の受講記録・法定要件の対応表。4テーマ9,800円（税別）、2027年1月31日お申し込み分まで4,900円（税別）。", kenshu))
+
     # ---- 個人情報・404 ----
     privacy = """<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 個人情報の取り扱い</div><h1>個人情報の取り扱い</h1><span class="en">Privacy</span></div></div>
 <section><div class="wrap prose" style="max-width:860px">
@@ -513,7 +588,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html"] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "kenshu/"] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
