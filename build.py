@@ -581,9 +581,10 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     def tool_card(t):
         shot = (f'<a class="tl-shot" href="{{{{pre}}}}tools/{esc(t["img"])}" target="_blank" rel="noopener"><img loading="lazy" src="{{{{pre}}}}tools/{esc(t["img"])}" alt="{esc(t["name"])}の見本画面"><span>見本画面を見る</span></a>'
                 if t.get("img") else '<div class="tl-shot none"><span>見本画面は近日掲載</span></div>')
-        return (f'<div class="tl-c rv">{shot}<div class="tl-b"><p class="tl-w">{esc(t.get("who") or t["for"])}</p><div class="tl-h"><i>{ICON.get(t["icon"], ICON["keiri"])}</i><h3>{esc(t["name"])}</h3></div>'
+        return (f'<div class="tl-c rv">{shot}<div class="tl-b"><p class="tl-w">{esc(t.get("who") or t["for"])}</p>' + (f'<p class="tl-paid">{esc(t["paid"])}</p>' if t.get("paid") else '') + f'<div class="tl-h"><i>{ICON.get(t["icon"], ICON["keiri"])}</i><h3>{esc(t["name"])}</h3></div>'
                 f'<p>{esc(t["desc"])}</p>'
-                f'<a class="tl-go" data-tool="{esc(t["name"])}" href="{line_msg(t["name"] + "を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}このツールを使いたい</a></div></div>')
+                + (f'<a class="tl-go tl-paid-go" href="{esc(t["url"])}" target="_blank" rel="noopener">くわしく見る</a></div></div>' if t.get("url") else
+                f'<a class="tl-go" data-tool="{esc(t["name"])}" href="{line_msg(t["name"] + "を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}このツールを使いたい</a></div></div>'))
     nt = sum(len(c["items"]) for c in TOOLS)
     cats = "".join(f'<section class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
     tools = f"""
@@ -619,7 +620,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 .tl-shot{display:block;position:relative;aspect-ratio:16/10;background:var(--bg2);overflow:hidden;text-decoration:none}.tl-shot img{width:100%;height:100%;object-fit:cover;object-position:top}.tl-shot span{position:absolute;right:10px;bottom:10px;background:rgba(18,28,48,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}.tl-shot.none{display:grid;place-items:center;aspect-ratio:16/4}.tl-shot.none span{position:static;background:none;color:var(--mute)}
 .tl-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.tl-h{display:flex;align-items:center;gap:10px}.tl-h i{width:34px;height:34px;flex:none;border-radius:9px;background:var(--accent2);display:grid;place-items:center}.tl-h svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7}.tl-h h3{margin:0;font-size:17px;line-height:1.4}
 .tl-w{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:3px 10px;margin:0 0 10px!important}.tl-b p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
-.tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}
+.tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}.tl-paid-go{color:#fff;background:var(--accent);border-color:var(--accent)}.tl-paid{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#121C30;border-radius:999px;padding:3px 10px;margin:0 0 10px!important}
 @media(max-width:700px){.tl-how{grid-template-columns:1fr}}
 .tl-m{display:none;position:fixed;inset:0;background:rgba(18,28,48,.55);z-index:999;align-items:center;justify-content:center;padding:16px}.tl-m.on{display:flex}
 .tl-mb{background:#fff;border-radius:16px;max-width:380px;width:100%;padding:26px 24px;text-align:center;position:relative}.tl-mb img{width:200px;height:200px;margin:8px auto 10px;display:block}

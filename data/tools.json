@@ -109,6 +109,16 @@
   "cat": "個人事業主の経理・申告",
   "items": [
    {
+    "name": "ひとり経理",
+    "icon": "keiri",
+    "for": "個人事業主・フリーランス",
+    "who": "個人事業主・フリーランス向け",
+    "desc": "通帳・カードの明細や領収書を送るだけで、毎月の帳簿づけをAIと担当者がまとめて行います。ここに並ぶソフトは「自分でやる方」向け、ひとり経理は「任せたい方」向けです。",
+    "img": "hitori-keiri.jpg",
+    "paid": "有料・月980円〜（税別）",
+    "url": "https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/?src=tools"
+   },
+   {
     "name": "申告ナビ",
     "icon": "keiri",
     "for": "個人事業主（青色・白色）",
