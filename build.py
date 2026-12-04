@@ -664,7 +664,7 @@ def stop_page(n, company, tools_url):
 <script>(function(){{var q=new URLSearchParams(location.search),k=q.get("k")||"",s=q.get("s")||"";
 if(!k||!/^[0-9a-f]{{10}}$/.test(s)){{document.getElementById("e").style.display="block";document.getElementById("stop").style.display="none";return;}}
 document.getElementById("k").textContent="対象："+k;
-document.getElementById("stop").onclick=function(){{location.href="{STOP_GAS}?n={n}&k="+encodeURIComponent(k)+"&s="+s;}};}})();</script>
+document.getElementById("stop").onclick=function(){{location.href="{STOP_GAS}?n={n}&k="+encodeURIComponent(k).replace(/%40/g,"@")+"&s="+s;}};}})();</script>
 </body></html>"""
 
 def write(rel, s):

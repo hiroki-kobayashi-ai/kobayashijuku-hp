@@ -14,5 +14,5 @@
 <script>(function(){var q=new URLSearchParams(location.search),k=q.get("k")||"",s=q.get("s")||"";
 if(!k||!/^[0-9a-f]{10}$/.test(s)){document.getElementById("e").style.display="block";document.getElementById("stop").style.display="none";return;}
 document.getElementById("k").textContent="対象："+k;
-document.getElementById("stop").onclick=function(){location.href="https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec?n=kj&k="+encodeURIComponent(k)+"&s="+s;};})();</script>
+document.getElementById("stop").onclick=function(){location.href="https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec?n=kj&k="+encodeURIComponent(k).replace(/%40/g,"@")+"&s="+s;};})();</script>
 </body></html>
