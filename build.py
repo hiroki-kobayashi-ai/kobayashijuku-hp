@@ -17,6 +17,9 @@ SITE = json.load(open(D("data/site.json"), encoding="utf-8"))
 NEWS = json.load(open(D("data/news.json"), encoding="utf-8"))
 VIDEOS = json.load(open(D("data/videos.json"), encoding="utf-8"))
 WORKS = json.load(open(D("data/works.json"), encoding="utf-8"))
+TOOLS = json.load(open(D("data/tools.json"), encoding="utf-8"))
+# 配信停止の受付（Google Apps Script「配信停止ワンクリック受付」）。停止ページのボタンからここへ渡す
+STOP_GAS = "https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec"
 BASE = SITE["url"].rstrip("/") + "/"
 DRAMA = "https://drama.lasalle2023.com/"
 EIGYO = "https://eigyo.kobayashijuku.co.jp/"
@@ -144,7 +147,7 @@ SNSI = {
 }
 
 NAV = [("index.html", "トップ"), ("services.html", "サービス"), ("works.html", "制作実績"),
-       ("price.html", "料金"), ("column/index.html", "コラム"), ("company.html", "会社概要")]
+       ("price.html", "料金"), ("column/index.html", "コラム"), ("tools/", "無料ツール集"), ("company.html", "会社概要")]
 
 def ga_tag():
     gid = SITE.get("ga_id", "")
@@ -209,7 +212,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
       〒064-0811 北海道札幌市中央区南11条西21丁目2番2号<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
     <div><h4>SITE</h4><a href="{pre}services.html">サービス</a><a href="{pre}works.html">制作実績</a><a href="{pre}price.html">料金</a><a href="{pre}column/index.html">コラム</a><a href="{pre}news.html">お知らせ</a></div>
     <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a></div>
-    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a></div>
+    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a><a href="{pre}tools/">無料ツール集</a></div>
     <div><h4>GROUP｜保険・資金繰り</h4><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ（会社HP）</a><a href="{LASALLE_HOKEN}" target="_blank" rel="noopener">あらゆる保険の相談（個人向け）</a><a href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener">個人事業主・法人のリスク対策</a><a href="{LASALLE}" target="_blank" rel="noopener">資金繰り・銀行融資・資金調達</a></div>
   </div>
   <div class="cp"><span>© 有限会社小林塾 All Rights Reserved.</span><span>表示の料金はすべて税別です。</span></div>
@@ -571,6 +574,55 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     write("kenshu/index.html", page("kenshu/index.html", "障害福祉の法定研修動画パック｜有限会社小林塾",
         "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画4本（各約5分）と、スマホの確認テスト・自動の受講記録・法定要件の対応表。4テーマ9,800円（税別）、2027年1月31日お申し込み分まで4,900円（税別）。", kenshu))
 
+    # ---- 無料ツール集（2026-12-04）：見本画面は誰でも見られる。使うのはLINEで友だち登録→使いたいツールを送ってもらってから ----
+    LINE_ID = "@946zxquu"
+    def line_msg(t):
+        return "https://line.me/R/oaMessage/" + urllib.request.quote(LINE_ID) + "/?" + urllib.request.quote(t)
+    def tool_card(t):
+        shot = (f'<a class="tl-shot" href="{{{{pre}}}}tools/{esc(t["img"])}" target="_blank" rel="noopener"><img loading="lazy" src="{{{{pre}}}}tools/{esc(t["img"])}" alt="{esc(t["name"])}の見本画面"><span>見本画面を見る</span></a>'
+                if t.get("img") else '<div class="tl-shot none"><span>見本画面は近日掲載</span></div>')
+        return (f'<div class="tl-c rv">{shot}<div class="tl-b"><div class="tl-h"><i>{ICON.get(t["icon"], ICON["keiri"])}</i><h3>{esc(t["name"])}</h3></div>'
+                f'<p class="tl-f">{esc(t["for"])}</p><p>{esc(t["desc"])}</p>'
+                f'<a class="tl-go" href="{line_msg(t["name"] + "を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}このツールを使いたい</a></div></div>')
+    nt = sum(len(c["items"]) for c in TOOLS)
+    cats = "".join(f'<section class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
+    tools = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 無料ツール集</div>{label("無料でお使いいただけます","Free tools")}
+<h1>経理も、集客も、書類づくりも。<br>{nt}本の無料ツール集</h1>
+<p>集客・経理・申告・給与・建設業・補助金・保険・相続まで。有料ソフトと同じ水準を目指して作った、当社の業務ツールです。見本画面はどなたでもご覧いただけます。</p>
+<div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>使いたいツールの名前を送る</div><div><b>3</b>使い方とファイルをお送りします</div></div>
+<div class="cta" style="margin-top:26px"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「このツールを使いたい」を押すと、ツール名入りのメッセージが開きます</span></div>
+<span class="en">Tools</span></div></div>
+{cats}
+<section><div class="wrap"><h2 class="t tl-cat">研修動画<small>見本のみ</small></h2>
+<div class="split"><div class="rv"><p>障害福祉事業所向けの法定研修（虐待防止・身体拘束等の適正化・感染症・BCP）の動画です。ここでは見本（約60秒）だけご覧いただけます。本編は有料（4テーマ4,900円（税別）・2027年1月31日お申し込み分まで）です。</p><a class="more" href="{{{{pre}}}}kenshu/">研修動画パックのくわしい内容</a></div>
+<div class="rv d1" style="max-width:300px"><button class="vd" data-id="aIK2_FNcEIM"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/aIK2_FNcEIM/oardefault.jpg" alt="虐待防止研修の見本"><span class="tg">見本・約60秒</span><span class="pl"></span></div><div class="tt">虐待防止研修（見本）</div></button></div></div>
+</div></section>
+<section class="bg2"><div class="wrap"><div class="cta-b rv">
+  <div><div class="label" style="color:#F4B48E"><span class="en">LINE</span>ご利用の申し込み</div>
+  <h2 style="margin-top:14px">使いたいツールがあったら、<br>LINEで教えてください。</h2>
+  <p>友だち登録のあと、使いたいツールの名前を送ってください。使い方とあわせてご案内します。「どれが合うか分からない」というご相談も歓迎です。</p></div>
+  <div class="bt"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><a class="tel" href="https://kobayashijuku.co.jp/">有限会社小林塾<small>kobayashijuku.co.jp</small></a></div>
+</div>
+<p class="note" style="margin-top:22px">各ツールは、ご本人が作業するための補助ツールです。税金・法律などの個別の判断は、専門家・行政機関にご確認ください。</p></div></section>"""
+    tstyle = """<style>
+.tl-how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:760px}.tl-how div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}.tl-how b{display:block;color:#F4B48E;font-size:20px}
+.tl-cat{display:flex;align-items:baseline;gap:12px;margin-bottom:26px}.tl-cat small{font-size:14px;color:var(--mute);font-weight:500}
+.tl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.tl-c{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.tl-shot{display:block;position:relative;aspect-ratio:16/10;background:var(--bg2);overflow:hidden;text-decoration:none}.tl-shot img{width:100%;height:100%;object-fit:cover;object-position:top}.tl-shot span{position:absolute;right:10px;bottom:10px;background:rgba(18,28,48,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}.tl-shot.none{display:grid;place-items:center;aspect-ratio:16/4}.tl-shot.none span{position:static;background:none;color:var(--mute)}
+.tl-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.tl-h{display:flex;align-items:center;gap:10px}.tl-h i{width:34px;height:34px;flex:none;border-radius:9px;background:var(--accent2);display:grid;place-items:center}.tl-h svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7}.tl-h h3{margin:0;font-size:17px;line-height:1.4}
+.tl-f{font-size:12px;color:var(--accent);margin:8px 0 4px;font-weight:700}.tl-b p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
+.tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}
+@media(max-width:700px){.tl-how{grid-template-columns:1fr}}
+</style>
+"""
+    write("tools/index.html", page("tools/", f"無料ツール集（{nt}本）｜有限会社小林塾",
+        "集客・経理・申告・給与・建設業・補助金・保険・相続の無料ツール集。見本画面はどなたでも見られます。ご利用はLINEの友だち登録から。", tools, "tools/", extra_head=tstyle))
+
+    # ---- 配信停止の確認ページ（2026-12-04）：メール・フォームの短いリンクの行き先。上＝無料ツール集、下＝配信停止 ----
+    write("stop/index.html", stop_page("kj", "有限会社小林塾", "../tools/?src=stop"))
+
     # ---- 個人情報・404 ----
     privacy = """<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 個人情報の取り扱い</div><h1>個人情報の取り扱い</h1><span class="en">Privacy</span></div></div>
 <section><div class="wrap prose" style="max-width:860px">
@@ -588,10 +640,32 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "kenshu/"] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "kenshu/", "tools/"] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+
+def stop_page(n, company, tools_url):
+    """配信停止の確認ページ（小林塾・ラサール共通の形）。?k=停止キー&s=署名 を受け取り、
+    「配信を停止する」を押したときだけ受付（Apps Script）へ n・k・s をそのまま渡す。自動で開かれただけでは止まらない。"""
+    return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>配信停止の確認｜{company}</title>{ga_tag() if n == "kj" else ""}
+<style>body{{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;background:#F6F4EF;color:#121C30;line-height:1.8}}
+.b{{max-width:460px;margin:48px auto;padding:0 18px}}.c{{background:#fff;border:1px solid #E4E6EB;border-radius:16px;padding:28px 24px}}
+.co{{font-size:13px;color:#6B7485;margin:0}}h1{{font-size:20px;margin:4px 0 6px}}.k{{font-size:14px;color:#6B7485;margin:0 0 22px;word-break:break-all}}
+.o{{display:block;text-decoration:none;border-radius:12px;padding:16px 18px;margin-bottom:12px;color:inherit;border:1.5px solid #E4E6EB;background:#fff;width:100%;box-sizing:border-box;text-align:left;font:inherit;cursor:pointer}}
+.o b{{display:block;font-size:16px}}.o span{{font-size:13px;color:#6B7485}}.o1{{border-color:#D2582E;background:#FDF3EC}}.o1 b{{color:#D2582E}}
+.n{{font-size:12px;color:#6B7485;margin:14px 0 0}}.e{{display:none;color:#A32D2D;font-size:14px}}</style></head><body>
+<div class="b"><div class="c"><p class="co">{company}</p><h1>どちらにしますか？</h1><p class="k" id="k"></p>
+<a class="o o1" href="{tools_url}"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など{sum(len(c['items']) for c in TOOLS)}本。見本画面をご覧いただけます</span></a>
+<button class="o" id="stop" type="button"><b>② 今後のご案内を停止する</b><span>押すと配信停止の受付が完了します</span></button>
+<p class="e" id="e">リンクが正しくありません。お手数ですが、このメールに「配信停止」とご返信ください。</p>
+<p class="n">配信停止は②を1回押すだけで完了します。</p></div></div>
+<script>(function(){{var q=new URLSearchParams(location.search),k=q.get("k")||"",s=q.get("s")||"";
+if(!k||!/^[0-9a-f]{{10}}$/.test(s)){{document.getElementById("e").style.display="block";document.getElementById("stop").style.display="none";return;}}
+document.getElementById("k").textContent="対象："+k;
+document.getElementById("stop").onclick=function(){{location.href="{STOP_GAS}?n={n}&k="+encodeURIComponent(k)+"&s="+s;}};}})();</script>
+</body></html>"""
 
 def write(rel, s):
     p = D(rel)
