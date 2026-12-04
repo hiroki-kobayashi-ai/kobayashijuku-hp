@@ -598,6 +598,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <h1>経理も、集客も、書類づくりも。<br>約30本の無料ツール集</h1>
 <p>集客・経理・申告・給与・建設業・補助金・保険・相続まで。有料ソフトと同じ水準を目指して作った、当社の業務ツールです。見本画面はどなたでもご覧いただけます。</p>
 <div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>使いたいツールの名前を送る</div><div><b>3</b>使い方とファイルをお送りします</div></div>
+<p class="tl-limit rv">いまはお好きな<b>1本</b>をお選びください（<b>お一人さま1本限定</b>）</p>
 <div class="cta" style="margin-top:26px"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「このツールを使いたい」を押すと、ツール名入りのメッセージが開きます</span></div>
 <span class="en">Tools</span></div></div>
 {cats}
@@ -608,12 +609,12 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <section class="bg2"><div class="wrap"><div class="cta-b rv">
   <div><div class="label" style="color:#F4B48E"><span class="en">LINE</span>ご利用の申し込み</div>
   <h2 style="margin-top:14px">使いたいツールがあったら、<br>LINEで教えてください。</h2>
-  <p>友だち登録のあと、使いたいツールの名前を送ってください。使い方とあわせてご案内します。「どれが合うか分からない」というご相談も歓迎です。</p></div>
+  <p>友だち登録のあと、使いたいツールの名前を送ってください（いまはお一人さま1本限定です）。使い方とあわせてご案内します。「どれが合うか分からない」というご相談も歓迎です。</p></div>
   <div class="bt"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><a class="tel" href="https://kobayashijuku.co.jp/">有限会社小林塾<small>kobayashijuku.co.jp</small></a></div>
 </div>
 <p class="note" style="margin-top:22px">各ツールは、ご本人が作業するための補助ツールです。税金・法律などの個別の判断は、専門家・行政機関にご確認ください。</p></div></section>
 <div class="tl-m" id="tlm"><div class="tl-mb"><button class="tl-x" type="button" aria-label="閉じる">×</button><h3>スマホのLINEで読み取ってください</h3>
-<img src="line-qr.png" alt="小林塾のLINE友だち登録QRコード"><p>友だち登録のあと、<br><b id="tlmt">「ツール名を使いたい」</b><br>と送ってください。使い方とファイルをお送りします。</p><p style="font-size:12px;color:var(--mute)">LINE ID：@946zxquu</p></div></div>
+<img src="line-qr.png" alt="小林塾のLINE友だち登録QRコード"><p>友だち登録のあと、<br><b id="tlmt">「ツール名を使いたい」</b><br>と送ってください。使い方とファイルをお送りします。<br><small>（いまはお一人さま1本限定です）</small></p><p style="font-size:12px;color:var(--mute)">LINE ID：@946zxquu</p></div></div>
 <script>(function(){{function ev(n,p){{try{{if(window.gtag)gtag("event",n,Object.assign({{transport_type:"beacon"}},p||{{}}))}}catch(e){{}}}}
 document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(){{var t=a.getAttribute("data-tool")||(a.closest(".tl-c")&&a.closest(".tl-c").querySelector("h3").textContent)||"";ev(a.classList.contains("tl-paid-go")?"tool_paid_click":"tool_want_click",{{tool:t}});}});}});
 document.querySelectorAll("a.tl-shot").forEach(function(a){{a.addEventListener("click",function(){{var c=a.closest(".tl-c");ev("tool_sample_view",{{tool:c?c.querySelector("h3").textContent:""}});}});}});
@@ -633,6 +634,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 .tl-w{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:3px 10px;margin:0 0 10px!important}.tl-b p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
 .tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}.tl-paid-go{color:#fff;background:var(--accent);border-color:var(--accent)}.tl-paid{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#121C30;border-radius:999px;padding:3px 10px;margin:0 0 10px!important}
 @media(max-width:700px){.tl-how{grid-template-columns:1fr}}
+.tl-limit{display:inline-block;margin:16px 0 0!important;background:#F4B48E;color:#121C30!important;opacity:1!important;font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px}.tl-limit b{font-size:17px;color:#121C30!important}
 .tl-m{display:none;position:fixed;inset:0;background:rgba(18,28,48,.55);z-index:999;align-items:center;justify-content:center;padding:16px}.tl-m.on{display:flex}
 .tl-mb{background:#fff;border-radius:16px;max-width:380px;width:100%;padding:26px 24px;text-align:center;position:relative}.tl-mb img{width:200px;height:200px;margin:8px auto 10px;display:block}
 .tl-mb h3{font-size:18px;margin:0 0 6px}.tl-mb p{font-size:14px;line-height:1.7;margin:0 0 8px;color:var(--ink2)}.tl-mb b{color:#06C755}.tl-x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#888}
