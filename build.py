@@ -608,6 +608,11 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p class="note" style="margin-top:22px">各ツールは、ご本人が作業するための補助ツールです。税金・法律などの個別の判断は、専門家・行政機関にご確認ください。</p></div></section>
 <div class="tl-m" id="tlm"><div class="tl-mb"><button class="tl-x" type="button" aria-label="閉じる">×</button><h3>スマホのLINEで読み取ってください</h3>
 <img src="line-qr.png" alt="小林塾のLINE友だち登録QRコード"><p>友だち登録のあと、<br><b id="tlmt">「ツール名を使いたい」</b><br>と送ってください。使い方とファイルをお送りします。</p><p style="font-size:12px;color:var(--mute)">LINE ID：@946zxquu</p></div></div>
+<script>(function(){{function ev(n,p){{try{{if(window.gtag)gtag("event",n,Object.assign({{transport_type:"beacon"}},p||{{}}))}}catch(e){{}}}}
+document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(){{var t=a.getAttribute("data-tool")||(a.closest(".tl-c")&&a.closest(".tl-c").querySelector("h3").textContent)||"";ev(a.classList.contains("tl-paid-go")?"tool_paid_click":"tool_want_click",{{tool:t}});}});}});
+document.querySelectorAll("a.tl-shot").forEach(function(a){{a.addEventListener("click",function(){{var c=a.closest(".tl-c");ev("tool_sample_view",{{tool:c?c.querySelector("h3").textContent:""}});}});}});
+document.querySelectorAll('a[href*="line.me/R/ti/p/"]').forEach(function(a){{a.addEventListener("click",function(){{ev("tools_line_add_click");}});}});
+}})();</script>
 <script>(function(){{var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
 function show(t){{document.getElementById("tlmt").textContent=t?"「"+t+"を使いたい」":"「使いたいツールの名前」";m.classList.add("on");}}
 document.querySelectorAll('a.tl-go, a[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();show(a.getAttribute("data-tool"));}});}});
@@ -667,14 +672,14 @@ def stop_page(n, company, tools_url):
 .o b{{display:block;font-size:16px}}.o span{{font-size:13px;color:#6B7485}}.o1{{border-color:#D2582E;background:#FDF3EC}}.o1 b{{color:#D2582E}}
 .n{{font-size:12px;color:#6B7485;margin:14px 0 0}}.e{{display:none;color:#A32D2D;font-size:14px}}</style></head><body>
 <div class="b"><div class="c"><p class="co">{company}</p><h1>どちらにしますか？</h1><p class="k" id="k"></p>
-<a class="o o1" href="{tools_url}"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など約30本。見本画面をご覧いただけます</span></a>
+<a class="o o1" href="{tools_url}" onclick="try{{if(window.gtag)gtag('event','stop_choose_tools',{{transport_type:'beacon'}})}}catch(e){{}}"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など約30本。見本画面をご覧いただけます</span></a>
 <button class="o" id="stop" type="button"><b>② 今後のご案内を停止する</b><span>押すと配信停止の受付が完了します</span></button>
 <p class="e" id="e">リンクが正しくありません。お手数ですが、このメールに「配信停止」とご返信ください。</p>
 <p class="n">配信停止は②を1回押すだけで完了します。</p></div></div>
 <script>(function(){{var q=new URLSearchParams(location.search),k=q.get("k")||"",s=q.get("s")||"";
 if(!k||!/^[0-9a-f]{{10}}$/.test(s)){{document.getElementById("e").style.display="block";document.getElementById("stop").style.display="none";return;}}
 document.getElementById("k").textContent="対象："+k;
-document.getElementById("stop").onclick=function(){{location.href="{STOP_GAS}?n={n}&k="+encodeURIComponent(k).replace(/%40/g,"@")+"&s="+s;}};}})();</script>
+document.getElementById("stop").onclick=function(){{try{{if(window.gtag)gtag("event","stop_choose_stop",{{transport_type:"beacon"}})}}catch(e){{}}location.href="{STOP_GAS}?n={n}&k="+encodeURIComponent(k).replace(/%40/g,"@")+"&s="+s;}};}})();</script>
 </body></html>"""
 
 def write(rel, s):
