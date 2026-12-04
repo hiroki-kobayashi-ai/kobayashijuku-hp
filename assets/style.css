@@ -395,3 +395,5 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 @media(max-width:900px){.ents{grid-template-columns:1fr}.camp{grid-template-columns:1fr;padding:24px}}
 
 .col .ey{position:relative;overflow:hidden}.col .ey img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.col .ey b{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;letter-spacing:.05em;padding:2px 9px;border-radius:999px;font-family:"Noto Sans JP",sans-serif}
+
+.article .ey.ph{padding:0;overflow:hidden;background:#eee}.article .ey.ph img{width:100%;height:100%;object-fit:cover;display:block}

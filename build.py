@@ -124,7 +124,12 @@ def load_posts():
 
 TAGCLS = {"ホームページ": "t1", "動画": "t2", "営業": "t3", "経理": "t4"}
 def eycls(tag): return TAGCLS.get(tag, "t1")
-COLIMG = {"ホームページ": "web.svg", "動画": "video.svg", "営業": "eigyo.svg", "経理": "keiri.svg"}  # 2026-12-04 小林さん依頼：コラム一覧に分野の絵
+COLIMG = {"ホームページ": "2026-11-29-hp-hiyou.jpg", "動画": "2026-11-28-short-drama.jpg", "営業": "2026-11-27-form-eigyo.jpg", "経理": "2026-12-01-ryoshusho-seiri.jpg"}  # 2026-12-04 小林さん依頼：分野ごとの実写の写真（記事専用の写真が無いときに使う）
+def colimg(p):
+    """記事ごとの写真 assets/col/<slug>.jpg があればそれ、無ければ分野の写真"""
+    if os.path.exists(D(f"assets/col/{p['slug']}.jpg")):
+        return p["slug"] + ".jpg"
+    return COLIMG.get(p["tag"])
 
 # ---------------- アイコン ----------------
 ICON = {
@@ -263,7 +268,7 @@ def news_list(ns, n=None):
 def col_cards(ps, n=None):
     out = []
     for p in (ps[:n] if n else ps):
-        out.append(f'<a class="col" href="{{{{pre}}}}column/{p["slug"]}.html" data-tag="{esc(p["tag"])}"><div class="ey {eycls(p["tag"])}">{('<img loading="lazy" src="{{pre}}assets/col/' + COLIMG[p["tag"]] + '" alt="">' + '<b>' + esc(p["tag"]) + '</b>') if p["tag"] in COLIMG else esc(p["tag"])}</div><div><span class="tg">{esc(p["tag"])}</span><h3>{esc(p["title"])}</h3><time>{p["date"].replace("-", ".")}</time></div></a>')
+        out.append(f'<a class="col" href="{{{{pre}}}}column/{p["slug"]}.html" data-tag="{esc(p["tag"])}"><div class="ey {eycls(p["tag"])}">{('<img loading="lazy" src="{{pre}}assets/col/' + colimg(p) + '" alt="">' + '<b>' + esc(p["tag"]) + '</b>') if colimg(p) else esc(p["tag"])}</div><div><span class="tg">{esc(p["tag"])}</span><h3>{esc(p["title"])}</h3><time>{p["date"].replace("-", ".")}</time></div></a>')
     return '<div class="cols">' + "".join(out) + "</div>"
 
 SERVICES = [
@@ -491,7 +496,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         art = f"""<section style="padding-top:150px"><div class="wrap"><article class="article">
 <div class="crumb" style="color:var(--mute)"><a href="../index.html" style="color:var(--mute)">トップ</a> ／ <a href="index.html" style="color:var(--mute)">コラム</a></div>
 <div class="ah"><span class="tg">{esc(p['tag'])}</span><time>{p['date'].replace('-', '.')}</time><h1 class="serif" style="font-size:clamp(26px,3.4vw,38px);margin-top:12px">{esc(p['title'])}</h1></div>
-<div class="ey {eycls(p['tag'])}">{esc(p['title'])}</div>
+{(f'<div class="ey ph"><img src="../assets/col/{colimg(p)}" alt="{esc(p["title"])}" width="1200" height="670"></div>') if colimg(p) else f'<div class="ey {eycls(p["tag"])}">{esc(p["title"])}</div>'}
 <div class="prose">{p['html']}</div>
 <div class="share"><b style="font-size:13px">この記事をシェア</b><a href="https://x.com/intent/post?url={url}&text={urllib.request.quote(p['title'])}" target="_blank" rel="noopener">X</a><a href="https://social-plugins.line.me/lineit/share?url={url}" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u={url}" target="_blank" rel="noopener">Facebook</a></div>
 </article>
