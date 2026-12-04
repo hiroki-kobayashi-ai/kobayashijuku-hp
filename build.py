@@ -124,6 +124,7 @@ def load_posts():
 
 TAGCLS = {"ホームページ": "t1", "動画": "t2", "営業": "t3", "経理": "t4"}
 def eycls(tag): return TAGCLS.get(tag, "t1")
+COLIMG = {"ホームページ": "web.svg", "動画": "video.svg", "営業": "eigyo.svg", "経理": "keiri.svg"}  # 2026-12-04 小林さん依頼：コラム一覧に分野の絵
 
 # ---------------- アイコン ----------------
 ICON = {
@@ -262,7 +263,7 @@ def news_list(ns, n=None):
 def col_cards(ps, n=None):
     out = []
     for p in (ps[:n] if n else ps):
-        out.append(f'<a class="col" href="{{{{pre}}}}column/{p["slug"]}.html" data-tag="{esc(p["tag"])}"><div class="ey {eycls(p["tag"])}">{esc(p["tag"])}</div><div><span class="tg">{esc(p["tag"])}</span><h3>{esc(p["title"])}</h3><time>{p["date"].replace("-", ".")}</time></div></a>')
+        out.append(f'<a class="col" href="{{{{pre}}}}column/{p["slug"]}.html" data-tag="{esc(p["tag"])}"><div class="ey {eycls(p["tag"])}">{('<img loading="lazy" src="{{pre}}assets/col/' + COLIMG[p["tag"]] + '" alt="">' + '<b>' + esc(p["tag"]) + '</b>') if p["tag"] in COLIMG else esc(p["tag"])}</div><div><span class="tg">{esc(p["tag"])}</span><h3>{esc(p["title"])}</h3><time>{p["date"].replace("-", ".")}</time></div></a>')
     return '<div class="cols">' + "".join(out) + "</div>"
 
 SERVICES = [

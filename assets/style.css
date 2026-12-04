@@ -393,3 +393,5 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 .ents span{font-size:13.5px;color:var(--mute)}
 .sel{background:var(--accent2);color:var(--ink);font-weight:700;border-radius:12px;padding:14px 20px;margin-bottom:20px}
 @media(max-width:900px){.ents{grid-template-columns:1fr}.camp{grid-template-columns:1fr;padding:24px}}
+
+.col .ey{position:relative;overflow:hidden}.col .ey img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.col .ey b{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;letter-spacing:.05em;padding:2px 9px;border-radius:999px;font-family:"Noto Sans JP",sans-serif}
