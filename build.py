@@ -217,7 +217,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
     <div><a class="logo" href="{pre}index.html"><span class="mk">塾</span><span><b>有限会社小林塾</b><small>KOBAYASHIJUKU</small></span></a>
       〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号（平岸オフィス）<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
     <div><h4>SITE</h4><a href="{pre}services.html">サービス</a><a href="{pre}works.html">制作実績</a><a href="{pre}price.html">料金</a><a href="{pre}column/index.html">コラム</a><a href="{pre}news.html">お知らせ</a></div>
-    <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a></div>
+    <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a><a href="{pre}terms.html">ビジネスツール利用規約</a><a href="{pre}tokushoho.html">特定商取引法に基づく表記</a></div>
     <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}shachojuku/">AI社長塾（オンラインAI講座）</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a><a href="{pre}tools/">無料ツール集</a></div>
     <div><h4>GROUP｜保険・資金繰り</h4><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ（会社HP）</a><a href="{LASALLE_HOKEN}" target="_blank" rel="noopener">あらゆる保険の相談（個人向け）</a><a href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener">個人事業主・法人のリスク対策</a><a href="{LASALLE}" target="_blank" rel="noopener">資金繰り・銀行融資・資金調達</a></div>
   </div>
@@ -655,15 +655,49 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 <h2>3. 第三者への提供</h2><p>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。サービス提供のために業務を委託する場合は、委託先を適切に管理します。</p>
 <h2>4. アクセス解析</h2><p>当サイトでは、利用状況を把握するためにGoogleアナリティクスを使う場合があります。Cookieを使って匿名の情報を集めており、個人を特定するものではありません。Cookieはブラウザの設定で無効にできます。</p>
 <h2>5. 開示・訂正・削除</h2><p>ご本人から個人情報の開示・訂正・削除のご依頼があった場合は、ご本人であることを確認のうえ対応します。</p>
-<h2>6. お問い合わせ窓口</h2><p>有限会社小林塾　info@kobayashijuku.co.jp　050-3696-4531</p>
+<h2 id="business-tools">6. 小林塾 ビジネスツール（有料版）でのGoogleアカウント情報の取り扱い</h2>
+<p>有料版は、お客さまがGoogleアカウントでログインした場合に限り、次の情報を扱います。</p>
+<ul><li><b>ログインに使う情報：</b>Googleアカウントの名前・メールアドレス・アカウントID。ご本人の確認と、ご契約（無料期間・お支払い状況）の確認だけに使います。</li>
+<li><b>Googleドライブ（drive.file）：</b>有料版がお客さまのGoogleドライブに作成したファイルと、お客さまが選んだファイルだけを読み書きします。入力した内容をお客さまご自身のドライブに保存し、PCとスマホで同じデータを使うためです。ほかのファイルを見ることはありません。</li></ul>
+<p>入力した内容は、お客さまのブラウザとお客さまご自身のGoogleドライブにだけ保存され、当社のサーバーには保存しません。Googleから受け取った情報を広告に使うこと、販売すること、第三者に渡すことはありません。当社によるGoogle APIから受け取った情報の利用と他のアプリへの移転は、<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に従います。</p>
+<p>アクセスの許可は、Googleアカウントの「セキュリティ」→「サードパーティのアプリとサービス」からいつでも取り消せます。</p>
+<h2>7. お問い合わせ窓口</h2><p>有限会社小林塾　info@kobayashijuku.co.jp　050-3696-4531</p>
 </div></section>"""
     write("privacy.html", page("privacy.html", "個人情報の取り扱い｜有限会社小林塾", "有限会社小林塾の個人情報の取り扱いについて。", privacy))
+
+    # ---- ビジネスツール利用規約・特定商取引法に基づく表記（2026-12-05） ----
+    terms = """<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ ビジネスツール利用規約</div><h1>小林塾 ビジネスツール 利用規約</h1><span class="en">Terms</span></div></div>
+<section><div class="wrap prose" style="max-width:860px">
+<p>この規約は、有限会社小林塾（以下「当社」）が提供する「小林塾 ビジネスツール」の有料版（以下「本サービス」）の利用条件を定めるものです。お申し込みの時点で、この規約に同意したものとします。</p>
+<h2>1. 本サービスの内容</h2><p>本サービスは、補助金セルフチェックなど当社のソフトの有料版を、ブラウザで利用できるサービスです。Googleアカウントでログインすると、入力した内容をお客さまご自身のGoogleドライブに保存し、PCとスマホで同じデータを使えます。</p>
+<h2>2. 料金とお支払い</h2><ul><li>料金は年額9,800円（税別）、税込10,780円です。</li><li>お支払いはクレジットカードで、決済はStripe（ストライプ）を通じて行います。</li><li>お申し込みから7日間は無料でお試しいただけます。無料期間の終了日までに解約した場合、料金はかかりません。</li><li>無料期間が終わった日に初回の年額をお支払いいただき、以後は1年ごとに自動で更新します。</li></ul>
+<h2>3. 解約</h2><p>お申し込み後にお送りするメールのリンク（お客さま用の管理画面）から、いつでも解約できます。解約すると次回の更新日以降の請求は止まり、お支払い済みの期間の終わりまでご利用いただけます。お支払い済みの年額の日割りでの返金はいたしません。</p>
+<h2>4. アカウント</h2><p>本サービスは、お申し込みいただいたご本人（または契約者の会社）でご利用ください。ログイン情報の管理はお客さまご自身で行ってください。</p>
+<h2>5. データの保存</h2><p>入力した内容は、お客さまのブラウザとお客さまご自身のGoogleドライブに保存され、当社のサーバーには保存しません。大切なデータは「入力JSONを保存」などで控えをお取りください。</p>
+<h2>6. 禁止事項</h2><ul><li>本サービスの複製・転売・第三者への貸与</li><li>本サービスの運営を妨げる行為</li><li>法令または公序良俗に反する行為</li></ul>
+<h2>7. 内容の確認について</h2><p>本サービスが示す補助額・要件・締切などは目安です。申請の前に、最新の公募要領・公式ページで内容をご確認ください。</p>
+<h2>8. サービスの変更・停止</h2><p>当社は、内容の改善のため、本サービスを変更することがあります。保守や障害などやむを得ない場合は、一時的に停止することがあります。</p>
+<h2>9. 規約の変更</h2><p>この規約を変更する場合は、このページでお知らせします。変更後に本サービスを利用した場合、変更に同意したものとします。</p>
+<h2>10. 個人情報</h2><p>個人情報とGoogleアカウント情報の取り扱いは、<a href="privacy.html#business-tools">個人情報の取り扱い</a>のとおりです。</p>
+<h2>11. 準拠法・管轄</h2><p>この規約は日本法に従います。本サービスに関して争いが生じた場合は、札幌地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+<p style="color:var(--mute);font-size:14px">制定日：2026年12月5日</p>
+</div></section>"""
+    write("terms.html", page("terms.html", "小林塾 ビジネスツール 利用規約｜有限会社小林塾", "小林塾 ビジネスツール（有料版）の利用規約。料金・無料期間・解約について。", terms))
+    tk_rows = [("販売事業者","有限会社小林塾"),("代表者","代表　小林 弘毅"),("所在地","〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号（平岸オフィス）"),("電話番号","050-3696-4531（受付　平日10:00〜16:00）"),("メールアドレス","info@kobayashijuku.co.jp"),
+      ("販売価格","小林塾 ビジネスツール 有料版　年額9,800円（税別）／税込10,780円<br>ご利用には別途インターネット接続の通信料がかかります。"),
+      ("お支払い方法","クレジットカード（Stripe）"),("お支払いの時期","お申し込みから7日間は無料です。無料期間が終わった日に初回の年額を、以後1年ごとの更新日に年額をお支払いいただきます。"),
+      ("提供の時期","お申し込みの手続きが終わり次第、すぐにご利用いただけます。"),
+      ("解約・返金","無料期間の終了日までに解約した場合、料金はかかりません。解約はいつでもでき、次回更新日以降の請求が止まります。お支払い済みの年額の日割りでの返金はいたしません。"),
+      ("動作環境","Google Chrome・Microsoft Edge・Safariの最新版（PC・スマートフォン）")]
+    tk = """<div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 特定商取引法に基づく表記</div><h1>特定商取引法に基づく表記</h1><span class="en">Legal</span></div></div>
+<section><div class="wrap prose" style="max-width:860px"><table style="width:100%;border-collapse:collapse">""" + "".join(f'<tr><th style="text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid #E4E6EB;width:30%;white-space:nowrap">{a}</th><td style="padding:12px 0;border-bottom:1px solid #E4E6EB">{b}</td></tr>' for a,b in tk_rows) + """</table></div></section>"""
+    write("tokushoho.html", page("tokushoho.html", "特定商取引法に基づく表記｜有限会社小林塾", "有限会社小林塾 特定商取引法に基づく表記。", tk))
     nf = """<section style="padding:200px 0 140px;text-align:center"><div class="wrap"><div class="en" style="font-size:96px;color:var(--accent);line-height:1">404</div><h1 class="serif" style="margin:20px 0">ページが見つかりませんでした。</h1><p style="color:var(--mute)">移動または削除された可能性があります。</p><a class="btn arw" href="/" style="margin-top:20px">トップへ戻る</a></div></section>"""
     nfp = page("404.html", "ページが見つかりません｜有限会社小林塾", "", nf, light=True)
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "kenshu/", "shachojuku/", "tools/"] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kenshu/", "shachojuku/", "tools/"] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
