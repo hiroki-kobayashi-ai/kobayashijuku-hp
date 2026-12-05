@@ -170,8 +170,8 @@ def org_ld():
     return json.dumps({
         "@context": "https://schema.org", "@type": "Organization", "name": SITE["name"], "url": BASE,
         "logo": BASE + "assets/favicon.svg", "email": "info@kobayashijuku.co.jp", "telephone": "+81-50-3696-4531",
-        "address": {"@type": "PostalAddress", "postalCode": "064-0811", "addressRegion": "北海道",
-                    "addressLocality": "札幌市中央区", "streetAddress": "南11条西21丁目2番2号", "addressCountry": "JP"},
+        "address": {"@type": "PostalAddress", "postalCode": "062-0932", "addressRegion": "北海道",
+                    "addressLocality": "札幌市豊平区", "streetAddress": "平岸2条5丁目2番19号", "addressCountry": "JP"},
         "sameAs": [s["url"] for s in SITE["sns"]]}, ensure_ascii=False)
 
 def page(path, title, desc, body, active="", light=False, extra_head=""):
@@ -215,7 +215,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
 <footer class="ft"><div class="wrap">
   <div class="g">
     <div><a class="logo" href="{pre}index.html"><span class="mk">塾</span><span><b>有限会社小林塾</b><small>KOBAYASHIJUKU</small></span></a>
-      〒064-0811 北海道札幌市中央区南11条西21丁目2番2号<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
+      〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号（平岸オフィス）<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
     <div><h4>SITE</h4><a href="{pre}services.html">サービス</a><a href="{pre}works.html">制作実績</a><a href="{pre}price.html">料金</a><a href="{pre}column/index.html">コラム</a><a href="{pre}news.html">お知らせ</a></div>
     <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a></div>
     <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}shachojuku/">AI社長塾（オンラインAI講座）</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a><a href="{pre}tools/">無料ツール集</a></div>
@@ -449,7 +449,7 @@ def build(posts):
   <p>私たち自身も、少人数で動画・ホームページ・営業・経理を回しています。お客さまにお出しするのは、自社で使って確かめた仕組みです。</p><p class="sign">有限会社小林塾　代表　小林 弘毅</p></div>
 </div></section>
 <section class="bg2"><div class="wrap">{label("会社情報","Profile")}<h2 class="t" style="margin-bottom:40px">会社情報</h2>
-<dl class="dl rv"><dt>会社名</dt><dd>有限会社小林塾</dd><dt>代表者</dt><dd>小林 弘毅</dd><dt>所在地</dt><dd>〒064-0811　北海道札幌市中央区南11条西21丁目2番2号</dd><dt>平岸オフィス</dt><dd>〒062-0932　北海道札幌市豊平区平岸2条5丁目2番19号</dd><dt>電話</dt><dd>050-3696-4531</dd><dt>メール</dt><dd>info@kobayashijuku.co.jp</dd><dt>事業内容</dt><dd>AIショートドラマ・動画制作／ホームページ・LP制作、保守／Instagram投稿代行／採用支援／フォーム営業代行／ひとり経理（個人事業主向け経理整理）／教育事業（BEAT）</dd><dt>グループ会社</dt><dd><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ株式会社</a>（保険代理店）</dd></dl>
+<dl class="dl rv"><dt>会社名</dt><dd>有限会社小林塾</dd><dt>代表者</dt><dd>小林 弘毅</dd><dt>所在地</dt><dd>〒062-0932　北海道札幌市豊平区平岸2条5丁目2番19号（平岸オフィス）</dd><dt>電話</dt><dd>050-3696-4531</dd><dt>メール</dt><dd>info@kobayashijuku.co.jp</dd><dt>事業内容</dt><dd>AIショートドラマ・動画制作／ホームページ・LP制作、保守／Instagram投稿代行／採用支援／フォーム営業代行／ひとり経理（個人事業主向け経理整理）／教育事業（BEAT）</dd><dt>グループ会社</dt><dd><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ株式会社</a>（保険代理店）</dd></dl>
 </div></section>{cta()}"""
     write("company.html", page("company.html", "会社概要｜有限会社小林塾", "有限会社小林塾の会社概要。北海道札幌市中央区。", company, "company.html"))
 
