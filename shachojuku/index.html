@@ -218,6 +218,9 @@ h2.t{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(26px,3.4v
 .alt{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;color:var(--ink2)}
 .alt a{color:var(--ink);font-weight:500}
 
+.fm.gf{padding:20px}
+.gf iframe{width:100%;height:2400px;border:0;display:block}
+@media (max-width:640px){.gf iframe{height:2800px}}
 /* final */
 .final{background:var(--navy);color:#fff;text-align:center;padding:110px 0}
 .final h2{font-family:"Noto Serif JP",serif;font-size:clamp(26px,3.6vw,40px);line-height:1.6;font-weight:600}
@@ -497,80 +500,13 @@ h2.t{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(26px,3.4v
     <h2 class="t">まずは、御社のことを<br>お聞かせください。</h2>
     <p class="lead">いただいた内容をもとに、無料面談（30分・オンライン）の日程と、御社向けのカリキュラムの案をメールでお送りします。</p>
 
-    <form class="fm" id="fm" novalidate>
-      <div class="row">
-        <label class="f" data-req><span class="q">会社名・屋号<span class="rq">必須</span></span><input type="text" name="会社名" autocomplete="organization"><span class="err">会社名・屋号を入力してください</span></label>
-        <label class="f" data-req><span class="q">お名前<span class="rq">必須</span></span><input type="text" name="お名前" autocomplete="name"><span class="err">お名前を入力してください</span></label>
+    <div class="fm gf">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfdxfYal2bmR7aO01J6x0iC-tHA45MJKCYN4LxchLzSGyJMDQ/viewform?embedded=true" title="AI社長塾 無料アンケート" loading="lazy">読み込んでいます…</iframe>
+      <div class="send" style="margin-top:18px">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfdxfYal2bmR7aO01J6x0iC-tHA45MJKCYN4LxchLzSGyJMDQ/viewform" target="_blank" rel="noopener" data-cta="form_newtab">アンケートを別の画面で開く<span class="ar">→</span></a>
+        <div class="easy" style="color:var(--ink2)"><span>Googleフォームで約3分</span><span>送信後、メールで面談のご案内をお送りします</span></div>
       </div>
-      <div class="row">
-        <label class="f"><span class="q">役職<span class="op">任意</span></span><input type="text" name="役職" placeholder="代表取締役"></label>
-        <label class="f"><span class="q">業種<span class="op">任意</span></span><input type="text" name="業種" placeholder="建設業"></label>
-      </div>
-      <div class="row">
-        <label class="f" data-req data-mail><span class="q">メールアドレス<span class="rq">必須</span></span><input type="email" name="メール" autocomplete="email"><span class="err">メールアドレスを正しく入力してください</span></label>
-        <label class="f"><span class="q">電話番号<span class="op">任意</span></span><input type="tel" name="電話" autocomplete="tel"></label>
-      </div>
-
-      <fieldset><span class="q">受講の形</span>
-        <div class="opts">
-          <label><input type="radio" name="受講の形" value="1人で受講" checked>1人で受講</label>
-          <label><input type="radio" name="受講の形" value="社内の複数名で受講（1社貸切）">社内の複数名で（1社貸切）</label>
-        </div>
-        <label class="f" style="margin:12px 0 0"><span class="q" style="font-weight:400;font-size:13.5px">複数名の場合の人数</span><input type="text" name="人数" placeholder="3名" style="max-width:200px"></label>
-      </fieldset>
-
-      <fieldset><span class="q">使いたいAI</span>
-        <div class="opts">
-          <label><input type="radio" name="使いたいAI" value="ChatGPT">ChatGPT</label>
-          <label><input type="radio" name="使いたいAI" value="Claude">Claude</label>
-          <label><input type="radio" name="使いたいAI" value="Codex">Codex</label>
-          <label><input type="radio" name="使いたいAI" value="Claude Code">Claude Code</label>
-          <label><input type="radio" name="使いたいAI" value="面談で相談したい" checked>面談で相談したい</label>
-        </div>
-      </fieldset>
-
-      <fieldset><span class="q">今のAIの使い方</span>
-        <div class="opts">
-          <label><input type="radio" name="今の使い方" value="ほとんど使ったことがない">ほとんど使ったことがない</label>
-          <label><input type="radio" name="今の使い方" value="ときどき使う">ときどき使う</label>
-          <label><input type="radio" name="今の使い方" value="毎日使っている">毎日使っている</label>
-        </div>
-      </fieldset>
-
-      <fieldset><span class="q">AIの有料プラン</span>
-        <div class="opts">
-          <label><input type="radio" name="有料プラン" value="契約している">契約している</label>
-          <label><input type="radio" name="有料プラン" value="これから契約する">これから契約する</label>
-        </div>
-      </fieldset>
-
-      <label class="f" data-req><span class="q">4回でできるようになりたいこと<span class="rq">必須</span></span><textarea name="できるようになりたいこと" placeholder="見積書と請求書づくりをAIに任せたい／社員がAIで日報をまとめられるようにしたい"></textarea><span class="err">できるようになりたいことを入力してください</span></label>
-      <label class="f"><span class="q">最初に取り組みたい仕事・困っていること<span class="op">任意</span></span><textarea name="最初に取り組みたい仕事" placeholder="毎月の集計に時間がかかっている、など"></textarea></label>
-
-      <fieldset><span class="q">ご希望の回数</span>
-        <div class="opts">
-          <label><input type="radio" name="希望の回数" value="4回（基本）" checked>4回（基本）</label>
-          <label><input type="radio" name="希望の回数" value="5回">5回</label>
-          <label><input type="radio" name="希望の回数" value="6回">6回</label>
-          <label><input type="radio" name="希望の回数" value="10回">10回</label>
-          <label><input type="radio" name="希望の回数" value="面談で相談したい">面談で相談したい</label>
-        </div>
-      </fieldset>
-
-      <label class="f"><span class="q">無料面談のご希望日時<span class="op">任意</span></span><input type="text" name="面談の希望日時" placeholder="平日の午後、12月10日以降など"><span class="hint">面談はGoogle Meet（オンライン）で30分ほどです。</span></label>
-
-      <div class="send">
-        <button class="btn" type="submit">アンケートを送る<span class="ar">→</span></button>
-        <div class="easy" style="color:var(--ink2)"><span>送信後、メールで面談のご案内をお送りします</span></div>
-      </div>
-
-      <div class="done" id="done" role="status">
-        <h3>メールの作成画面を開きました</h3>
-        <p style="font-size:14.5px;color:var(--ink2)">内容をご確認のうえ、そのまま送信してください。メールの画面が開かない場合は、下の内容をコピーして <b>info@kobayashijuku.co.jp</b> へお送りください。</p>
-        <textarea id="out" readonly aria-label="送信内容"></textarea>
-        <div class="bt2"><button type="button" class="bt-o" id="cp">内容をコピー</button><a class="bt-o" id="ml" href="mailto:info@kobayashijuku.co.jp">メールを開き直す</a></div>
-      </div>
-    </form>
+    </div>
 
     <div class="alt">
       <span>メールで直接：<a href="mailto:info@kobayashijuku.co.jp?subject=%E3%80%90AI%E7%A4%BE%E9%95%B7%E5%A1%BE%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">info@kobayashijuku.co.jp</a></span>
@@ -619,21 +555,6 @@ h2.t{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(26px,3.4v
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','cta_click',{cta:a.getAttribute('data-cta'),page:'shachojuku'});})});
 
-  var fm=document.getElementById('fm'),done=document.getElementById('done'),out=document.getElementById('out'),ml=document.getElementById('ml');
-  fm.querySelectorAll('[data-req] input,[data-req] textarea').forEach(function(el){el.addEventListener('input',function(){el.closest('[data-req]').classList.remove('bad')})});
-  fm.addEventListener('submit',function(e){
-    e.preventDefault();var ok=true,first=null;
-    fm.querySelectorAll('[data-req]').forEach(function(w){var el=w.querySelector('input,textarea'),v=el.value.trim(),bad=!v||(w.hasAttribute('data-mail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));w.classList.toggle('bad',bad);if(bad){ok=false;if(!first)first=el;}});
-    if(!ok){first.focus();return;}
-    var fd=new FormData(fm),lines=['AI社長塾 無料アンケート',''];
-    fd.forEach(function(v,k){v=String(v).trim();if(v)lines.push('■'+k+'\n'+v+'\n');});
-    var body=lines.join('\n'),co=(fd.get('会社名')||'').toString().trim();
-    var href='mailto:info@kobayashijuku.co.jp?subject='+encodeURIComponent('【AI社長塾】無料アンケート（'+co+'）')+'&body='+encodeURIComponent(body);
-    out.value=body;ml.href=href;done.classList.add('on');
-    if(window.gtag)gtag('event','generate_lead',{page:'shachojuku',ai:fd.get('使いたいAI')});
-    window.location.href=href;
-  });
-  document.getElementById('cp').addEventListener('click',function(){out.select();try{navigator.clipboard.writeText(out.value)}catch(e){document.execCommand('copy')}this.textContent='コピーしました';});
 })();
 </script>
 </body>
