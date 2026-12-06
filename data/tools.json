@@ -412,6 +412,11 @@
     "for": "小さな会社・個人事業主",
     "desc": "会社の状況とやりたいことを選ぶと、当てはまる可能性がある制度と準備するものが一覧で出ます。",
     "img": "hojokin.jpg",
+    "pro": {
+     "price": "年額9,800円（税別）",
+     "yen": 9800,
+     "url": "https://app.kobayashijuku.co.jp/?app=hojokin"
+    },
     "who": "小さな会社・個人事業主向け",
     "slug": "hojokin",
     "keyword": "補助金・助成金の条件チェック",
