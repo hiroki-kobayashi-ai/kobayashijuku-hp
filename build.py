@@ -282,8 +282,19 @@ SERVICES = [
 
 # 公開カタログ。業種内の並びは入口で案内する順。
 PACKS = {
+    "professionals": ("税理士・司法書士・行政書士", "事務所の集客・相続の準備・請求", ["ai-kensaku", "sozokuzei", "gijiroku", "mitsumori-seikyu"]),
+    "dental": ("歯科医院", "口コミ・スタッフの勤務と給与・動画づくり", ["kuchikomi", "ai-kensaku", "kintai", "kyuyo", "short-kojo"]),
+    "medical": ("病院・クリニック・薬局", "口コミの返信・シフト・給与・補助金", ["kuchikomi", "kintai", "kyuyo", "hojokin"]),
+    "care": ("介護・障害福祉", "勤務管理・給与・事業所内の情報共有", ["kintai", "kyuyo", "gyomu-portal", "hojokin"]),
+    "agriculture": ("農業・酪農", "農業の確定申告・補助金・季節の資金繰り", ["shinkoku", "hojokin", "kyuyo", "shikinguri"]),
+    "business-services": ("IT・Web・人材・営業の会社", "集客・動画の発信・請求と帳簿", ["ai-kensaku", "short-kojo", "mitsumori-seikyu", "hojin-keiri"]),
+    "shops": ("飲食店・小売店", "お店の集客・スタッフの勤務と給与・申告", ["ai-kensaku", "kuchikomi", "short-kojo", "kintai", "kyuyo", "shinkoku"]),
+    "clinic": ("整骨院・接骨院", "療養費の入金照合・口コミ・受付の経理", ["ryoyohi", "kuchikomi", "ai-kensaku", "shinkoku", "kintai", "hitori-keiri"]),
     "construction": ("建設業", "工事台帳・現場写真・許可の準備", ["kensetsu", "koji-shashin", "kensetsu-kyoka", "hojokin", "mitsumori-seikyu"]),
-    "clinic": ("整骨院・接骨院", "療養費の入金照合・受付・経理", ["ryoyohi", "shinkoku", "kuchikomi", "kintai", "hitori-keiri"]),
+    "real-estate": ("不動産会社", "物件の掲載文・地域での集客・帳簿", ["bukken", "ai-kensaku", "kuchikomi", "hojin-keiri"]),
+    "used-cars": ("中古車販売店", "車両の掲載文・口コミ・動画・帳簿", ["chukosha", "kuchikomi", "short-kojo", "hojin-keiri"]),
+    "online-shops": ("ネットショップ", "出品文・商品の紹介動画・資金繰りと申告", ["shuppin", "short-kojo", "shikinguri", "shinkoku"]),
+    "small-business": ("小さな会社・個人事業主", "日々の帳簿・申告・給与・資金繰りと補助金", ["hojin-keiri", "hojin-shinkoku", "shinkoku", "kyuyo", "shikinguri", "hojokin"]),
     "sole-proprietor": ("個人事業主", "日々の帳簿・確定申告・資金繰り", ["shinkoku", "tenokori", "sakidori", "mitsumori-seikyu", "shikinguri", "denshi-chobo", "hitori-keiri"]),
     "small-company": ("小さな会社", "法人決算・給与・社内の手続き", ["hojin-keiri", "hojin-shinkoku", "kyuyo", "shokyaku", "kintai", "gijiroku", "shikinguri", "gyomu-portal"]),
 }
@@ -302,14 +313,90 @@ SEASONS = {
 }
 
 
+def build_tools_all():
+    """指示書Rの分類別一覧。表示と申込導線を保ったまま /tools/all/ に生成する。"""
+    LINE_ID = "@946zxquu"
+    def line_msg(t):
+        return "https://line.me/R/oaMessage/" + urllib.request.quote(LINE_ID) + "/?" + urllib.request.quote(t)
+    def pro_box(t):
+        pr = t["pro"]
+        return (f'<div class="tl-pro"><p class="tl-pro-h">{esc(pr.get("head") or "有料版なら、申請書づくりまで")}<span>{esc(pr["price"])}</span></p><ul>'
+                + "".join(f'<li>{esc(x)}</li>' for x in pr["points"]) + '</ul></div>')
+    def tool_card(t):
+        shot = (f'<a class="tl-shot" href="{{{{pre}}}}tools/{esc(t["img"])}" target="_blank" rel="noopener"><img loading="lazy" src="{{{{pre}}}}tools/{esc(t["img"])}" alt="{esc(t["name"])}の見本画面"><span>見本画面を見る</span></a>'
+                if t.get("img") else '<div class="tl-shot none"><span>見本画面は近日掲載</span></div>')
+        head = (f'<div class="tl-c rv">{shot}<div class="tl-b"><p class="tl-w">{esc(t.get("who") or t["for"])}</p>' + (f'<p class="tl-paid">{esc(t["paid"])}</p>' if t.get("paid") else '') + f'<div class="tl-h"><i>{ICON.get(t["icon"], ICON["keiri"])}</i><h3>{esc(t["name"])}</h3></div>'
+                f'<p>{esc(t["desc"])}</p>')
+        want = f'<a class="tl-go" data-tool="{esc(t["name"])}" href="{line_msg(t["name"] + "を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}'
+        if t.get("url"):
+            return head + f'<a class="tl-go tl-paid-go" href="{esc(t["url"])}" target="_blank" rel="noopener">くわしく見る</a></div></div>'
+        if t.get("pro"):
+            return (head + pro_box(t) + '<div class="tl-btns">' + want + '無料版を使いたい</a>'
+                    f'<a class="tl-pro-go" data-tool="{esc(t["name"])}" href="{esc(t["pro"]["url"])}" target="_blank" rel="noopener">有料版を申し込む</a></div></div></div>')
+        return head + want + 'このツールを使いたい</a></div></div>'
+    cats = "".join(f'<section id="{esc(c['id'])}" class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
+    tools = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="{{{{pre}}}}index.html">トップ</a> ／ 無料ツール集</div>{label("無料でお使いいただけます","Free tools")}
+<h1>経理も、集客も、書類づくりも。<br>約30本の無料ツール集</h1>
+<p>集客・経理・申告・給与・建設業・補助金・保険・相続まで。有料ソフトと同じ水準を目指して作った、当社の業務ツールです。見本画面はどなたでもご覧いただけます。</p>
+<div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>使いたいツールの名前を送る</div><div><b>3</b>使い方とファイルをお送りします</div></div>
+<p class="tl-limit rv">いまはお好きな<b>1本</b>をお選びください（<b>お一人さま1本限定</b>）</p>
+<div class="cta" style="margin-top:26px"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「このツールを使いたい」を押すと、ツール名入りのメッセージが開きます</span></div>
+<span class="en">Tools</span></div></div>
+{cats}
+<section><div class="wrap"><h2 class="t tl-cat">研修動画<small>見本のみ</small></h2>
+<div class="split"><div class="rv"><p>障害福祉事業所向けの法定研修（虐待防止・身体拘束等の適正化・感染症・BCP）の動画です。ここでは見本（約60秒）だけご覧いただけます。本編は有料（4テーマ4,900円（税別）・2027年1月31日お申し込み分まで）です。</p><a class="more" href="{{{{pre}}}}kenshu/">研修動画パックのくわしい内容</a></div>
+<div class="rv d1" style="max-width:300px"><button class="vd" data-id="aIK2_FNcEIM"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/aIK2_FNcEIM/oardefault.jpg" alt="虐待防止研修の見本"><span class="tg">見本・約60秒</span><span class="pl"></span></div><div class="tt">虐待防止研修（見本）</div></button></div></div>
+</div></section>
+<section class="bg2"><div class="wrap"><div class="cta-b rv">
+  <div><div class="label" style="color:#F4B48E"><span class="en">LINE</span>ご利用の申し込み</div>
+  <h2 style="margin-top:14px">使いたいツールがあったら、<br>LINEで教えてください。</h2>
+  <p>友だち登録のあと、使いたいツールの名前を送ってください（いまはお一人さま1本限定です）。使い方とあわせてご案内します。「どれが合うか分からない」というご相談も歓迎です。</p></div>
+  <div class="bt"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><a class="tel" href="https://kobayashijuku.co.jp/">有限会社小林塾<small>kobayashijuku.co.jp</small></a></div>
+</div>
+<p class="note" style="margin-top:22px">各ツールは、ご本人が作業するための補助ツールです。税金・法律などの個別の判断は、専門家・行政機関にご確認ください。</p></div></section>
+<div class="tl-m" id="tlm"><div class="tl-mb"><button class="tl-x" type="button" aria-label="閉じる">×</button><h3>スマホのLINEで読み取ってください</h3>
+<img src="{{{{pre}}}}tools/line-qr.png" alt="小林塾のLINE友だち登録QRコード"><p>友だち登録のあと、<br><b id="tlmt">「ツール名を使いたい」</b><br>と送ってください。使い方とファイルをお送りします。<br><small>（いまはお一人さま1本限定です）</small></p><p style="font-size:12px;color:var(--mute)">LINE ID：@946zxquu</p></div></div>
+<script>(function(){{function ev(n,p){{try{{if(window.gtag)gtag("event",n,Object.assign({{transport_type:"beacon"}},p||{{}}))}}catch(e){{}}}}
+document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(){{var t=a.getAttribute("data-tool")||(a.closest(".tl-c")&&a.closest(".tl-c").querySelector("h3").textContent)||"";ev(a.classList.contains("tl-paid-go")?"tool_paid_click":"tool_want_click",{{tool:t}});}});}});
+document.querySelectorAll("a.tl-pro-go").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_pro_click",{{tool:a.getAttribute("data-tool")||""}});}});}});
+document.querySelectorAll("a.tl-shot").forEach(function(a){{a.addEventListener("click",function(){{var c=a.closest(".tl-c");ev("tool_sample_view",{{tool:c?c.querySelector("h3").textContent:""}});}});}});
+document.querySelectorAll('a[href*="line.me/R/ti/p/"]').forEach(function(a){{a.addEventListener("click",function(){{ev("tools_line_add_click");}});}});
+}})();</script>
+<script>(function(){{var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
+function show(t){{document.getElementById("tlmt").textContent=t?"「"+t+"を使いたい」":"「使いたいツールの名前」";m.classList.add("on");}}
+document.querySelectorAll('a.tl-go, a[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();show(a.getAttribute("data-tool"));}});}});
+m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");}});}})();</script>"""
+    tstyle = """<style>
+.tl-how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:760px}.tl-how div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}.tl-how b{display:block;color:#F4B48E;font-size:20px}
+.tl-cat{display:flex;align-items:baseline;gap:12px;margin-bottom:26px}.tl-cat small{font-size:14px;color:var(--mute);font-weight:500}
+.tl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.tl-c{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.tl-shot{display:block;position:relative;aspect-ratio:16/10;background:var(--bg2);overflow:hidden;text-decoration:none}.tl-shot img{width:100%;height:100%;object-fit:cover;object-position:top}.tl-shot span{position:absolute;right:10px;bottom:10px;background:rgba(18,28,48,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}.tl-shot.none{display:grid;place-items:center;aspect-ratio:16/4}.tl-shot.none span{position:static;background:none;color:var(--mute)}
+.tl-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.tl-h{display:flex;align-items:center;gap:10px}.tl-h i{width:34px;height:34px;flex:none;border-radius:9px;background:var(--accent2);display:grid;place-items:center}.tl-h svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7}.tl-h h3{margin:0;font-size:17px;line-height:1.4}
+.tl-w{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:3px 10px;margin:0 0 10px!important}.tl-b p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
+.tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}.tl-paid-go{color:#fff;background:var(--accent);border-color:var(--accent)}.tl-pro{background:#F6F2EC;border:1px solid #EADFD2;border-radius:12px;padding:12px 14px;margin:0 0 14px}.tl-pro .tl-pro-h{font-size:14px!important;font-weight:700;color:#121C30!important;margin:0 0 6px!important;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.tl-pro-h span{font-size:12px;font-weight:700;color:var(--accent)}.tl-pro ul{margin:0;padding-left:1.2em}.tl-pro li{font-size:13px;line-height:1.65;color:var(--ink2)}.tl-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.tl-btns .tl-go{margin-top:0}.tl-pro-go{display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none}.tl-paid{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#121C30;border-radius:999px;padding:3px 10px;margin:0 0 10px!important}
+@media(max-width:700px){.tl-how{grid-template-columns:1fr}}
+.tl-limit{display:inline-block;margin:16px 0 0!important;background:#F4B48E;color:#121C30!important;opacity:1!important;font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px}.tl-limit b{font-size:17px;color:#121C30!important}
+.tl-m{display:none;position:fixed;inset:0;background:rgba(18,28,48,.55);z-index:999;align-items:center;justify-content:center;padding:16px}.tl-m.on{display:flex}
+.tl-mb{background:#fff;border-radius:16px;max-width:380px;width:100%;padding:26px 24px;text-align:center;position:relative}.tl-mb img{width:200px;height:200px;margin:8px auto 10px;display:block}
+.tl-mb h3{font-size:18px;margin:0 0 6px}.tl-mb p{font-size:14px;line-height:1.7;margin:0 0 8px;color:var(--ink2)}.tl-mb b{color:#06C755}.tl-x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#888}
+</style>
+"""
+    write("tools/all/index.html", page("tools/all/", "無料ツール集（約30本）｜有限会社小林塾",
+        "集客・経理・申告・給与・建設業・補助金・保険・相続の無料ツール集。見本画面はどなたでも見られます。ご利用はLINEの友だち登録から。", tools, "tools/", extra_head=tstyle))
+
+
 def build_tools():
     items = {t["slug"]: t for cat in TOOLS for t in cat["items"]}
     paths = []
     common_head = '<link rel="stylesheet" href="/assets/tools.css"><script defer src="/assets/tools.js"></script>'
     notes = '<aside class="tc-note">各ツールは、ご自身で記録・確認するための補助ツールです。<br>税務・法律に関する個別の判断は、専門家や担当の行政機関にご確認ください。</aside>'
 
-    def emit(path, title, desc, body, ld=None):
+    def emit(path, title, desc, body, ld=None, stylesheet=None):
         extra = common_head
+        if stylesheet:
+            extra += f'<link rel="stylesheet" href="{esc(stylesheet)}">'
         if ld:
             extra += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + '</script>'
         write(path + "index.html", page(path, title, desc, '<div class="tc">' + body + '</div>', "tools/", light=True, extra_head=extra))
@@ -353,20 +440,82 @@ def build_tools():
     season_choices = {s: {"name": name(s), "copy": c, "url": tool_url(s)} for s, c in SEASONS.items()}
     season = f'''<a class="tc-season" data-choices="{esc(json.dumps(season_choices,ensure_ascii=False))}" href="{tool_url(seasonal_slug)}">
         <span class="tc-season-label">今月の1本</span><strong>{name(seasonal_slug)}</strong><span class="tc-season-copy">{SEASONS[seasonal_slug]}</span><b aria-hidden="true">→</b></a>'''
-    doors = ''.join(f'''<a class="tc-door tc-{key}" href="{pack_url(key)}"><span class="tc-door-icon" aria-hidden="true"></span>
-        <strong>{pack}の方</strong><small>{desc}</small><span class="tc-door-arrow" aria-hidden="true">→</span></a>'''
-        for key, (pack, desc, _) in PACKS.items())
-    sections = ''.join(f'<section class="tc-category"><h3>{esc(cat["cat"])}</h3>{card_grid([t["slug"] for t in cat["items"]])}</section>' for cat in TOOLS)
-    home = f'''<div class="tc-cover"><div class="wrap">{crumb()}{season}
-        <div class="tc-hero"><div><h1>業種から選ぶ<br><em>無料ツール集</em></h1>
-        <p class="tc-intro">小林塾の約30本から、毎日の仕事に使うツールを選べます。</p></div>
-        <div class="tc-previews" aria-hidden="true"><img src="/tools/kensetsu.jpg" alt=""><img src="/tools/shinkoku-navi.jpg" alt=""></div></div>
-        <nav class="tc-doors" aria-label="業種別の入口">{doors}</nav>
-        <a class="tc-all" href="#all">すべてのツールを見る <span aria-hidden="true">↓</span></a></div></div>
-        <div class="wrap tc-body" id="all"><h2>すべてのツール</h2>
-        <p>見本画面は各ツールのページでご覧いただけます。無料ソフトはお一人さま1本、LINEでお申し込みいただけます。</p>
-        {sections}<section class="tc-related"><h3>障害福祉の法定研修動画</h3><p>虐待防止など4テーマの研修パックと、約60秒の見本をご覧いただけます。</p><a href="/kenshu/">研修動画の見本・内容を見る →</a></section>{notes}</div>'''
-    emit("tools/", "業種から選ぶ無料ツール集（約30本）｜小林塾", "建設業・整骨院・接骨院・個人事業主・小さな会社向けに、毎日の仕事に役立つ無料ツールを業種別に紹介。見本画面と機能を確認できます。", home)
+    jobs = [
+        ("sales", "集める", "AI検索・口コミ・動画"),
+        ("keiri", "請求する", "見積書・請求書"),
+        ("web", "お金を回す", "資金繰り・帳簿"),
+        ("recruit", "人を雇う", "勤怠・給与・年末調整"),
+        ("keiri", "税金を出す", "個人・法人の申告"),
+        ("ai", "もらう／守る", "補助金・許可・相続"),
+    ]
+    tiles = ''.join(f'<li><i aria-hidden="true">{ICON[icon]}</i><div><strong>{task}</strong><small>{detail}</small></div></li>'
+                    for icon, task, detail in jobs)
+    features = [
+        ("ai-kensaku", "AIの回答に自社が出るか調べる"),
+        ("kuchikomi", "口コミの依頼文と返信を用意する"),
+        ("short-kojo", "台本・テロップ・投稿文をまとめる"),
+    ]
+    feature_links = ''.join(f'<a class="tf-feature tf-link" href="{tool_url(s)}"><strong>{name(s)}</strong><small>{copy}</small></a>'
+                            for s, copy in features)
+    listing_links = ''.join(f'<a href="{tool_url(s)}">{label}</a>'
+                            for s, label in [("bukken", "不動産"), ("chukosha", "中古車"), ("shuppin", "ネットショップ")])
+    concerns = [
+        ("集客", "お客さんを増やしたい", "#marketing"),
+        ("経理（個人・フリーランス）", "帳簿と確定申告を自分で", pack_url("sole-proprietor")),
+        ("経理（小さな会社）", "決算と法人税を社内で", pack_url("small-company")),
+        ("人を雇う", "シフトと給与を整えたい", "/tools/all/#employment"),
+        ("補助金・許可", "制度と申請の条件を調べたい", "/tools/all/#permits"),
+        ("家族・相続", "保険と相続に備えたい", "/tools/all/#family"),
+    ]
+    concern_links = ''.join(f'<a class="tf-concern tf-link" href="{url}"><small>{topic}</small><strong>{copy}</strong></a>'
+                            for topic, copy, url in concerns)
+    industries = ''.join(f'<a class="tf-industry tf-link" href="{pack_url(key)}">{pack}</a>'
+                         for key, (pack, _, _) in PACKS.items() if key not in ("sole-proprietor", "small-company"))
+    paid_links = ''.join(f'<a class="tf-apply" data-ev="tool_pro_click" data-tool="{name(key)}" href="{esc(items[key]["pro"]["url"])}" target="_blank" rel="noopener">{name(key)}を申し込む</a>'
+                         for key in ("shinkoku", "hojokin"))
+    all_link = 'すべてのツール一覧を見る'
+    home = f'''<div class="tf">
+      <section class="tf-hero"><div class="wrap tf-hero-grid">
+        <div><p class="tf-kicker">小林塾の無料ツール集 <span>／ 約30本</span></p>
+        <h1>会社の仕事、<br>まるごと<em>ここで。</em></h1>
+        <p class="tf-lead">集客から経理、申告まで。<br>いまの仕事に合うツールを、無料で使えます。</p>
+        <div class="tf-actions"><a class="tf-primary" href="#industry">業種から選ぶ</a><a class="tf-outline" href="/tools/all/">{all_link}</a></div></div>
+        <ul class="tf-jobs">{tiles}</ul></div>
+        <div class="tf-season-band"><div class="wrap">{season}</div></div>
+      </section>
+      <section class="tf-marketing" id="marketing"><div class="wrap tf-split">
+        <div><p class="tf-kicker">集客・売上アップ</p><h2>AIに聞かれたとき、<br>御社の名前は出ますか？</h2>
+        <p class="tf-copy">まずはAI検索での見え方を診断。口コミや動画、掲載文を整えて、お客さんに見つけてもらいましょう。</p></div>
+        <div class="tf-features">{feature_links}<div class="tf-feature"><strong>掲載文アシスト</strong><div class="tf-listings">{listing_links}</div></div></div>
+      </div></section>
+      <section class="tf-concerns"><div class="wrap"><h2>お悩みから選ぶ</h2><div class="tf-concern-grid">{concern_links}</div></div></section>
+      <section class="tf-industries" id="industry"><div class="wrap"><h2>業種から選ぶ</h2><div class="tf-industry-grid">{industries}</div></div></section>
+      <section class="tf-comparison"><div class="wrap tf-split">
+        <div><p class="tf-kicker">他社の有料ソフトとの比較</p><h2>3本だけで<br><em>年50万円以上</em><small>（税別）</small></h2></div>
+        <div><dl class="tf-ledger">
+          <div><dt>会計ソフト<small>法人スタンダード</small></dt><dd>年107,760円<small>（税別）</small></dd></div>
+          <div><dt>請求書ソフト<small>小規模事業者向けプラン</small></dt><dd>年53,760円<small>（税別）</small></dd></div>
+          <div><dt>AI検索対策ツール<small>月29,800円（税別）</small></dt><dd>年357,600円<small>（税別）</small></dd></div>
+          <div class="tf-total"><dt>合計</dt><dd>年519,120円<small>（税別）</small></dd></div>
+          <div class="tf-zero"><dt>小林塾の無料版</dt><dd>0円<small>（税別）</small></dd></div>
+        </dl><p class="tf-source">当社調べ（2026年12月時点の各社公表の料金）</p></div></div></section>
+      <section class="tf-plans"><div class="wrap"><h2>無料版・有料版・全部入り</h2>
+        <div class="tf-plan-grid"><article class="tf-plan"><h3>無料版</h3><p class="tf-price">0円<small>（税別）</small></p><p>使いたいツールを1本選び、LINEで受け取れます。</p></article>
+        <article class="tf-plan tf-paid"><h3>有料版</h3><p class="tf-price">年額9,800円〜<small>（税別）</small></p><div class="tf-paid-links">{paid_links}</div></article></div>
+        <article class="tf-bundle"><div><h3>全部入りプラン</h3><p>約30本の有料版を、まとめてひとつの料金で。</p><small>今後公開する有料版も追加料金なし</small></div>
+        <div><strong>[料金は単品の価格決定後]</strong><button type="button" disabled>全部入りプランを申し込む（準備中）</button></div></article>
+      </div></section>
+      <section class="tf-start"><div class="wrap"><h2>始め方は3ステップ</h2>
+        <ol class="tf-steps"><li>ツールを選ぶ</li><li>LINEで友だち追加し、<br>ツール名を送る</li><li>使い方とツールが届く</li></ol>
+        <a class="tf-line" href="{LINE_URL}" data-ev="tools_line_add_click" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち追加する</a>
+        <a class="tf-last" id="all" href="/tools/all/">{all_link} <span aria-hidden="true">→</span></a></div></section>
+    </div>'''
+    emit("tools/", "会社の仕事、まるごとここで。無料ツール集（約30本）｜小林塾",
+         "集客・経理・雇用・申告を助ける約30本の無料ツール。お悩みや業種から選んで、LINEで受け取れます。", home,
+         stylesheet="/assets/tools-front.css")
+    build_tools_all()
+    paths.append("tools/all/")
+
 
     for key, (pack, desc, slugs) in PACKS.items():
         flows = []
@@ -376,11 +525,11 @@ def build_tools():
         diagram = ''
         if flows:
             diagram = '<figure class="tc-flow"><figcaption>つなげて使うとこうなる</figcaption><p>CSVで受け渡せる記録</p><ul>' + ''.join(flows) + '</ul></figure>'
-        list_title = "建設業で使う5本" if key == "construction" else pack + "で使うツール・サービス"
+        list_title = "建設業で使う5本" if key == "construction" else "おすすめのツール・サービス"
         body = f'''<div class="tc-cover tc-pack tc-{key}"><div class="wrap">{crumb(pack + 'の方')}
             <h1>{pack}の方へ</h1><p class="tc-intro">{desc}に役立つツールを選べます。</p></div></div>
             <div class="wrap tc-body">{diagram}<h2>{list_title}</h2>{card_grid(slugs)}
-            <nav class="tc-back"><a href="/tools/">← 業種別の入口へ</a><a href="/tools/#all">すべてのツールを見る</a></nav>{notes}</div>'''
+            <nav class="tc-back"><a href="/tools/#industry">← 業種別の入口へ</a><a href="/tools/all/">すべてのツールを見る</a></nav>{notes}</div>'''
         emit(pack_url(key).lstrip("/"), pack + "向けの無料ツール集｜小林塾", desc + "に使える無料ソフトと見本画面をご紹介します。", body)
 
     for slug, t in items.items():
@@ -415,7 +564,7 @@ def build_tools():
             <h1>{esc(title_lead)}<span>｜{esc(who)} {name(slug)}｜小林塾</span></h1></div></div>
             <div class="wrap tc-body"><div class="tc-detail-grid"><div><p class="tc-desc">{esc(t["desc"])}</p>{info}
             {action(t)}{signup}</div>{photo}</div>{paid}
-            <nav class="tc-back" aria-label="一覧に戻る">{back}<a href="/tools/#all">すべてのツールを見る</a></nav>{notes}</div>'''
+            <nav class="tc-back" aria-label="一覧に戻る">{back}<a href="/tools/all/">すべてのツールを見る</a></nav>{notes}</div>'''
         emit(tool_url(slug).lstrip("/"), title, t["desc"], body, ld)
     return paths
 

@@ -56,7 +56,7 @@
 .tc-card-link { display: flex; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e6e1; font-size: 13px; font-weight: 700; color: var(--forest); }
 .tc-related, .tc section.tc-paid { margin-top: 32px; border: 1px solid #cfdbd2; background: #f1f5f0; padding: clamp(18px,3vw,32px); border-radius: 7px; }
 .tc-note { margin: 34px 0 0; border-top: 1px solid #dce0d9; padding-top: 16px; color: var(--subtle); font-size: 12px; }
-.tc-pack { background: var(--wash); border-bottom: 3px solid var(--tone); }
+.tc-pack { background: var(--wash, var(--bg2)); border-bottom: 3px solid var(--tone, var(--accent)); }
 .tc-pack h1,.tc-detail h1 { font-size: clamp(29px,4.1vw,52px); }
 .tc-flow { background: #f4f6f1; border: 1px solid #d1dbd2; padding: clamp(14px,2.6vw,30px); border-radius: 8px; margin: 0 0 36px; }
 .tc-flow figcaption { font-size: clamp(21px,2.3vw,27px); }
