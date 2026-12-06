@@ -18,6 +18,7 @@ NEWS = json.load(open(D("data/news.json"), encoding="utf-8"))
 VIDEOS = json.load(open(D("data/videos.json"), encoding="utf-8"))
 WORKS = json.load(open(D("data/works.json"), encoding="utf-8"))
 TOOLS = json.load(open(D("data/tools.json"), encoding="utf-8"))
+TOOL_PAGES = json.load(open(D("data/tool_pages.json"), encoding="utf-8"))
 # 配信停止の受付（Google Apps Script「配信停止ワンクリック受付」）。停止ページのボタンからここへ渡す
 STOP_GAS = "https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec"
 BASE = SITE["url"].rstrip("/") + "/"
@@ -588,6 +589,8 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         pr = t["pro"]
         return (f'<div class="tl-pro"><p class="tl-pro-h">{esc(pr.get("head") or "有料版なら、申請書づくりまで")}<span>{esc(pr["price"])}</span></p><ul>'
                 + "".join(f'<li>{esc(x)}</li>' for x in pr["points"]) + '</ul></div>')
+    def tslug(t):
+        return t["img"].rsplit(".", 1)[0]
     def tool_card(t):
         shot = (f'<a class="tl-shot" href="{{{{pre}}}}tools/{esc(t["img"])}" target="_blank" rel="noopener"><img loading="lazy" src="{{{{pre}}}}tools/{esc(t["img"])}" alt="{esc(t["name"])}の見本画面"><span>見本画面を見る</span></a>'
                 if t.get("img") else '<div class="tl-shot none"><span>見本画面は近日掲載</span></div>')
@@ -596,10 +599,11 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         want = f'<a class="tl-go" data-tool="{esc(t["name"])}" href="{line_msg(t["name"] + "を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}'
         if t.get("url"):
             return head + f'<a class="tl-go tl-paid-go" href="{esc(t["url"])}" target="_blank" rel="noopener">くわしく見る</a></div></div>'
+        more = (f'<a class="tl-more" data-tool="{esc(t["name"])}" href="{{{{pre}}}}tools/{tslug(t)}/">くわしく見る</a>' if t["name"] in TOOL_PAGES else '')
         if t.get("pro"):
-            return (head + pro_box(t) + '<div class="tl-btns">' + want + '無料版を使いたい</a>'
+            return (head + pro_box(t) + '<div class="tl-btns">' + more + want + '無料版を使いたい</a>'
                     f'<a class="tl-pro-go" data-tool="{esc(t["name"])}" href="{esc(t["pro"]["url"])}" target="_blank" rel="noopener">有料版を申し込む</a></div></div></div>')
-        return head + want + 'このツールを使いたい</a></div></div>'
+        return head + '<div class="tl-btns">' + more + want + 'このツールを使いたい</a></div></div></div>'
     nt = sum(len(c["items"]) for c in TOOLS)
     cats = "".join(f'<section class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
     tools = f"""
@@ -627,6 +631,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <script>(function(){{function ev(n,p){{try{{if(window.gtag)gtag("event",n,Object.assign({{transport_type:"beacon"}},p||{{}}))}}catch(e){{}}}}
 document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(){{var t=a.getAttribute("data-tool")||(a.closest(".tl-c")&&a.closest(".tl-c").querySelector("h3").textContent)||"";ev(a.classList.contains("tl-paid-go")?"tool_paid_click":"tool_want_click",{{tool:t}});}});}});
 document.querySelectorAll("a.tl-pro-go").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_pro_click",{{tool:a.getAttribute("data-tool")||""}});}});}});
+document.querySelectorAll("a.tl-more").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_detail_click",{{tool:a.getAttribute("data-tool")||""}});}});}});
 document.querySelectorAll("a.tl-shot").forEach(function(a){{a.addEventListener("click",function(){{var c=a.closest(".tl-c");ev("tool_sample_view",{{tool:c?c.querySelector("h3").textContent:""}});}});}});
 document.querySelectorAll('a[href*="line.me/R/ti/p/"]').forEach(function(a){{a.addEventListener("click",function(){{ev("tools_line_add_click");}});}});
 }})();</script>
@@ -642,7 +647,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 .tl-shot{display:block;position:relative;aspect-ratio:16/10;background:var(--bg2);overflow:hidden;text-decoration:none}.tl-shot img{width:100%;height:100%;object-fit:cover;object-position:top}.tl-shot span{position:absolute;right:10px;bottom:10px;background:rgba(18,28,48,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}.tl-shot.none{display:grid;place-items:center;aspect-ratio:16/4}.tl-shot.none span{position:static;background:none;color:var(--mute)}
 .tl-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.tl-h{display:flex;align-items:center;gap:10px}.tl-h i{width:34px;height:34px;flex:none;border-radius:9px;background:var(--accent2);display:grid;place-items:center}.tl-h svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7}.tl-h h3{margin:0;font-size:17px;line-height:1.4}
 .tl-w{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:3px 10px;margin:0 0 10px!important}.tl-b p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
-.tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}.tl-paid-go{color:#fff;background:var(--accent);border-color:var(--accent)}.tl-pro{background:#F6F2EC;border:1px solid #EADFD2;border-radius:12px;padding:12px 14px;margin:0 0 14px}.tl-pro .tl-pro-h{font-size:14px!important;font-weight:700;color:#121C30!important;margin:0 0 6px!important;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.tl-pro-h span{font-size:12px;font-weight:700;color:var(--accent)}.tl-pro ul{margin:0;padding-left:1.2em}.tl-pro li{font-size:13px;line-height:1.65;color:var(--ink2)}.tl-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.tl-btns .tl-go{margin-top:0}.tl-pro-go{display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none}.tl-paid{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#121C30;border-radius:999px;padding:3px 10px;margin:0 0 10px!important}
+.tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}.tl-paid-go{color:#fff;background:var(--accent);border-color:var(--accent)}.tl-pro{background:#F6F2EC;border:1px solid #EADFD2;border-radius:12px;padding:12px 14px;margin:0 0 14px}.tl-pro .tl-pro-h{font-size:14px!important;font-weight:700;color:#121C30!important;margin:0 0 6px!important;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.tl-pro-h span{font-size:12px;font-weight:700;color:var(--accent)}.tl-pro ul{margin:0;padding-left:1.2em}.tl-pro li{font-size:13px;line-height:1.65;color:var(--ink2)}.tl-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.tl-btns .tl-go{margin-top:0}.tl-pro-go{display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none}.tl-more{display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#121C30;background:#fff;border:1.5px solid #121C30;border-radius:999px;padding:7px 16px;text-decoration:none}.tl-more:after{content:\"→\";margin-left:6px}.tl-paid{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#121C30;border-radius:999px;padding:3px 10px;margin:0 0 10px!important}
 @media(max-width:700px){.tl-how{grid-template-columns:1fr}}
 .tl-limit{display:inline-block;margin:16px 0 0!important;background:#F4B48E;color:#121C30!important;opacity:1!important;font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px}.tl-limit b{font-size:17px;color:#121C30!important}
 .tl-m{display:none;position:fixed;inset:0;background:rgba(18,28,48,.55);z-index:999;align-items:center;justify-content:center;padding:16px}.tl-m.on{display:flex}
@@ -652,6 +657,87 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 """
     write("tools/index.html", page("tools/", "無料ツール集（約30本）｜有限会社小林塾",
         "集客・経理・申告・給与・建設業・補助金・保険・相続の無料ツール集。見本画面はどなたでも見られます。ご利用はLINEの友だち登録から。", tools, "tools/", extra_head=tstyle))
+
+
+    # ---- ツールごとの「くわしく見る」ページ（2026-12-06 小林さん指示：各ソフトのメリット・使い方のイメージが分かり、欲しくなる説明） ----
+    dstyle = tstyle + """<style>
+.td-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}.td-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.45;margin:14px 0 18px}.td-hero p.lead{font-size:16px;line-height:1.9;opacity:.92;margin:0}
+.td-who{display:inline-block;font-size:13px;font-weight:700;background:#F4B48E;color:#121C30;border-radius:999px;padding:4px 14px}
+.td-shot{border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);background:#fff}.td-shot img{display:block;width:100%}
+.td-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.td-cta a{font-size:15px;padding:12px 22px}
+.td-pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.td-pain div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 52px;position:relative;line-height:1.75;font-size:15px}.td-pain div:before{content:"？";position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--accent2);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:14px}
+.td-ans{margin-top:22px;font-size:17px;font-weight:700;text-align:center}.td-ans b{color:var(--accent)}
+.td-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.td-feat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.td-feat h3{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}.td-feat h3 i{font-style:normal;width:28px;height:28px;flex:none;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px}.td-feat p{margin:0;font-size:14px;line-height:1.8;color:var(--ink2)}
+.td-step{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}.td-step div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;font-size:15px;line-height:1.7;position:relative}.td-step div:before{counter-increment:s;content:"STEP " counter(s);display:block;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--accent);font-size:20px;margin-bottom:6px}
+.td-tb{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}.td-tb th,.td-tb td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}.td-tb thead th{background:#121C30;color:#fff}.td-tb thead th.pro{background:var(--accent)}.td-tb tr:last-child td{border-bottom:0}.td-tb td.c{text-align:center;font-weight:700;color:var(--accent);white-space:nowrap}.td-tb td.m{text-align:center;color:var(--mute)}
+.td-mk{background:#F6F2EC;border:1px solid #EADFD2;border-radius:14px;padding:22px 24px;font-size:15px;line-height:1.85}.td-mk b{color:var(--accent)}
+.td-note{font-size:12px;color:var(--mute);margin-top:18px;line-height:1.7}
+.td-nav{display:flex;flex-wrap:wrap;gap:8px}.td-nav a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink2);background:#fff}
+@media(max-width:900px){.td-hero{grid-template-columns:1fr}.td-pain{grid-template-columns:1fr}}
+</style>"""
+    all_tools = [t for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES]
+    for c in TOOLS:
+        for t in c["items"]:
+            pg = TOOL_PAGES.get(t["name"])
+            if not pg:
+                continue
+            slug = tslug(t)
+            pro = t.get("pro")
+            want_url = line_msg(t["name"] + "を使いたい")
+            def ctas(dark=True):
+                s = f'<a class="btn lnb tl-go" data-tool="{esc(t["name"])}" href="{want_url}" target="_blank" rel="noopener">{LINE_SVG}{"無料版を使いたい" if pro else "このツールを使いたい（無料）"}</a>'
+                if pro:
+                    s += f'<a class="btn arw tl-pro-go" data-tool="{esc(t["name"])}" href="{esc(pro["url"].replace("src=hp_tools", "src=hp_tool_" + slug))}" target="_blank" rel="noopener">有料版を申し込む</a>'
+                return f'<div class="td-cta">{s}</div>'
+            feats = "".join(f'<div class="rv"><h3><i>{i+1}</i>{esc(f["t"])}</h3><p>{esc(f["d"])}</p></div>' for i, f in enumerate(pg["features"]))
+            steps = "".join(f'<div class="rv">{esc(s)}</div>' for s in pg["steps"])
+            pains = "".join(f'<div class="rv">{esc(p)}</div>' for p in pg["pains"])
+            faq = "".join(f'<details><summary>{esc(q["q"])}</summary><p>{esc(q["a"])}</p></details>' for q in pg["faq"])
+            if pro:
+                rows = "".join(f'<tr><td>{esc(f["t"])}</td><td class="c">○</td><td class="c">○</td></tr>' for f in pg["features"])
+                rows += "".join(f'<tr><td>{esc(x)}</td><td class="m">―</td><td class="c">○</td></tr>' for x in pro["points"] if "無料版のすべて" not in x)
+                rows += f'<tr><td>料金</td><td class="c">無料</td><td class="c">{esc(pro["price"])}</td></tr>'
+                plan = (f'<section class="bg2"><div class="wrap">{label("無料版と有料版","Plans")}<h2 class="t" style="margin:12px 0 10px">まずは無料版で。手間を減らしたくなったら有料版へ。</h2>'
+                        f'<p style="margin:0 0 22px;color:var(--ink2)">{esc(pro.get("head") or "")}。PCとスマホで同じデータを使え、ご自身のGoogleドライブに保存されます。</p>'
+                        f'<div style="overflow-x:auto"><table class="td-tb"><thead><tr><th>できること</th><th>無料版</th><th class="pro">有料版</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                        f'{ctas()}<p class="td-note">無料版は、LINEで友だち登録のあと「{esc(t["name"])}を使いたい」と送っていただくと、使い方とファイルをお送りします（いまはお一人さま1本限定です）。有料版はブラウザで使え、お申し込み後すぐにご利用いただけます。</p></div></section>')
+            else:
+                plan = (f'<section class="bg2"><div class="wrap">{label("ご利用の方法","How to start")}<h2 class="t" style="margin:12px 0 10px">無料でお使いいただけます。</h2>'
+                        f'<p style="margin:0;color:var(--ink2)">LINEで友だち登録のあと「{esc(t["name"])}を使いたい」と送ってください。使い方とファイルをお送りします（いまはお一人さま1本限定です）。AI機能つきの有料版も準備しています。</p>{ctas()}</div></section>')
+            market = (f'<section><div class="wrap">{label("費用の目安","Price")}<h2 class="t" style="margin:12px 0 18px">同じ種類のソフト・サービスとくらべて</h2>'
+                      f'<div class="td-mk rv">{esc(pg["market"])}<br><b>{esc(t["name"])}は、' + (f'無料版から始められ、有料版でも{esc(pro["price"])}です。' if pro else '無料でお使いいただけます。') +
+                      '</b>当社の業務で実際に使うことを前提に、市販の有料ソフトと同じ水準の使いやすさを目指して作っています。</div></div></section>') if pg.get("market") else ""
+            others = "".join(f'<a href="../{tslug(o)}/">{esc(o["name"])}</a>' for o in all_tools if o["name"] != t["name"] and any(o in cc["items"] and t in cc["items"] for cc in TOOLS))
+            body = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="../../index.html">トップ</a> ／ <a href="../">無料ツール集</a> ／ {esc(t["name"])}</div>
+<div class="td-hero"><div><span class="td-who">{esc(t.get("who") or t["for"])}</span><h1>{esc(pg["catch"])}</h1><p class="lead">{esc(pg["sub"])}</p>{ctas()}</div>
+<div class="td-shot rv"><img src="../{esc(t["img"])}" alt="{esc(t["name"])}の画面"></div></div><span class="en">{esc(t["name"])}</span></div></div>
+<section><div class="wrap">{label("こんなお悩みはありませんか","Problems")}<div class="td-pain" style="margin-top:22px">{pains}</div>
+<p class="td-ans rv">その手間、<b>{esc(t["name"])}</b>で減らせます。</p></div></section>
+<section class="bg2"><div class="wrap">{label("できること","Features")}<h2 class="t" style="margin:12px 0 22px">{esc(t["name"])}でできること</h2><div class="td-feat">{feats}</div></div></section>
+<section><div class="wrap">{label("使い方のイメージ","How it works")}<h2 class="t" style="margin:12px 0 22px">使い方は、この流れだけ</h2><div class="td-step">{steps}</div>
+<div class="td-shot rv" style="max-width:760px;margin:30px auto 0;box-shadow:0 10px 30px rgba(0,0,0,.12)"><img loading="lazy" src="../{esc(t["img"])}" alt="{esc(t["name"])}の見本画面"></div></div></section>
+{plan}
+{market}
+<section class="bg2"><div class="wrap">{label("よくあるご質問","FAQ")}<div class="faq" style="margin-top:12px">{faq}</div></div></section>
+<section><div class="wrap"><div class="cta-b rv">
+  <div><div class="label" style="color:#F4B48E"><span class="en">Start</span>はじめる</div>
+  <h2 style="margin-top:14px">{esc(t["name"])}を、<br>今日から使ってみませんか。</h2>
+  <p>まずは無料版で、使い心地を確かめてください。「自分の会社に合うか分からない」というご相談も、LINEで歓迎です。</p></div>
+  <div class="bt">{ctas().replace('class="td-cta"', 'class="td-cta" style="margin-top:0;flex-direction:column;align-items:stretch"')}</div>
+</div>
+<h3 style="font-size:16px;margin:40px 0 12px">同じ分野のほかのツール</h3><div class="td-nav">{others}<a href="../">無料ツール集の一覧へ</a></div>
+<p class="td-note">本ツールは、ご本人が作業するための補助ツールです。税金・法律などの個別の判断は、専門家・行政機関にご確認ください。費用の目安は2026年12月に各社の公開情報を当社で確認したもので、変わることがあります。</p></div></section>
+<div class="tl-m" id="tlm"><div class="tl-mb"><button class="tl-x" type="button" aria-label="閉じる">×</button><h3>スマホのLINEで読み取ってください</h3>
+<img src="../line-qr.png" alt="小林塾のLINE友だち登録QRコード"><p>友だち登録のあと、<br><b id="tlmt">「ツール名を使いたい」</b><br>と送ってください。使い方とファイルをお送りします。<br><small>（いまはお一人さま1本限定です）</small></p><p style="font-size:12px;color:var(--mute)">LINE ID：@946zxquu</p></div></div>
+<script>(function(){{function ev(n,p){{try{{if(window.gtag)gtag("event",n,Object.assign({{transport_type:"beacon"}},p||{{}}))}}catch(e){{}}}}
+document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_want_click",{{tool:a.getAttribute("data-tool")||"",from:"detail"}});}});}});
+document.querySelectorAll("a.tl-pro-go").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_pro_click",{{tool:a.getAttribute("data-tool")||"",from:"detail"}});}});}});
+var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
+document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();document.getElementById("tlmt").textContent="「"+a.getAttribute("data-tool")+"を使いたい」";m.classList.add("on");}});}});
+m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");}});}})();</script>"""
+            write(f"tools/{slug}/index.html", page(f"tools/{slug}/index.html", f"{t['name']}｜{pg['catch'][:30]}｜有限会社小林塾",
+                  pg["sub"][:110], body, "tools/", extra_head=dstyle))
 
     # ---- 配信停止の確認ページ（2026-12-04）：メール・フォームの短いリンクの行き先。上＝無料ツール集、下＝配信停止 ----
     write("stop/index.html", stop_page("kj", "有限会社小林塾", "../tools/?src=stop"))
@@ -709,7 +795,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kenshu/", "shachojuku/", "tools/"] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kenshu/", "shachojuku/", "tools/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
