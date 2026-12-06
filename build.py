@@ -604,6 +604,50 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
             return (head + pro_box(t) + '<div class="tl-btns">' + more + want + '無料版を使いたい</a>'
                     f'<a class="tl-pro-go" data-tool="{esc(t["name"])}" href="{esc(t["pro"]["url"])}" target="_blank" rel="noopener">有料版を申し込む</a></div></div></div>')
         return head + '<div class="tl-btns">' + more + want + 'このツールを使いたい</a></div></div></div>'
+    # ---- 一覧の上に「集客の目玉」と「お悩み・業種から選ぶ」を足す（2026-12-06 小林さん承認。一覧はそのまま残す） ----
+    tbyname = {t["name"]: t for c in TOOLS for t in c["items"]}
+    def tlink(n):
+        t = tbyname[n]
+        href = t["url"] if t.get("url") else "{{pre}}tools/" + tslug(t) + "/"
+        tgt = ' target="_blank" rel="noopener"' if t.get("url") else ""
+        return (f'<a class="pk-t" href="{esc(href)}"{tgt} data-tool="{esc(n)}"><b>{esc(n)}</b><span>{esc(t["desc"][:46])}{"…" if len(t["desc"]) > 46 else ""}</span>'
+                + ('<em>有料版あり</em>' if t.get("pro") else '') + '</a>')
+    NEEDS = [
+        ("集客", "お客さんを増やしたい", ["AI検索診断", "口コミ集め・返信ノート", "ショート量産工場", "物件入稿アシスト", "中古車 掲載アシスト", "出品文アシスト"]),
+        ("経理（個人）", "帳簿と確定申告を自分で", ["申告ナビ", "手残り最大化ナビ", "見積書・請求書・領収書メーカー", "電子帳簿保存ノート", "先取りノート", "ひとり経理"]),
+        ("経理（会社）", "決算と法人税を社内で", ["法人ひとり経理", "法人申告ナビ", "見積書・請求書・領収書メーカー", "資金繰りノート", "電子帳簿保存ノート", "議事録メーカー"]),
+        ("人を雇う", "シフトと給与を整えたい", ["勤怠・シフトノート", "給与・年末調整ノート", "償却資産・給与支払報告書ノート", "業務ポータル"]),
+        ("補助金・許可", "制度と申請の条件を調べたい", ["補助金・助成金セルフチェック", "建設業許可 セルフチェック", "建設業ノート"]),
+        ("家族・相続", "保険と相続に備えたい", ["保険の見直しノート", "相続の準備ノート", "相続税申告ナビ（保険の比較つき）", "追証・不足金シミュレーター"]),
+    ]
+    INDS = [
+        ("税理士・司法書士・行政書士", ["議事録メーカー", "相続税申告ナビ（保険の比較つき）", "補助金・助成金セルフチェック", "建設業許可 セルフチェック", "AI検索診断", "電子帳簿保存ノート"]),
+        ("歯科医院", ["口コミ集め・返信ノート", "AI検索診断", "ショート量産工場", "勤怠・シフトノート", "給与・年末調整ノート", "資金繰りノート"]),
+        ("病院・クリニック・薬局", ["口コミ集め・返信ノート", "AI検索診断", "勤怠・シフトノート", "給与・年末調整ノート", "電子帳簿保存ノート", "補助金・助成金セルフチェック"]),
+        ("介護・障害福祉", ["勤怠・シフトノート", "給与・年末調整ノート", "業務ポータル", "補助金・助成金セルフチェック", "資金繰りノート"]),
+        ("農業・酪農", ["申告ナビ", "補助金・助成金セルフチェック", "資金繰りノート", "手残り最大化ナビ", "先取りノート"]),
+        ("IT・Web・人材・営業の会社", ["AI検索診断", "ショート量産工場", "見積書・請求書・領収書メーカー", "法人ひとり経理", "業務ポータル"]),
+        ("飲食店・小売店", ["口コミ集め・返信ノート", "AI検索診断", "ショート量産工場", "勤怠・シフトノート", "申告ナビ"]),
+        ("整骨院・接骨院", ["療養費 入金照合ノート", "口コミ集め・返信ノート", "AI検索診断", "申告ナビ", "勤怠・シフトノート"]),
+        ("建設業", ["建設業ノート", "工事写真台帳メーカー", "建設業許可 セルフチェック", "補助金・助成金セルフチェック", "見積書・請求書・領収書メーカー"]),
+        ("不動産会社", ["物件入稿アシスト", "AI検索診断", "口コミ集め・返信ノート", "見積書・請求書・領収書メーカー"]),
+        ("中古車販売店", ["中古車 掲載アシスト", "AI検索診断", "口コミ集め・返信ノート", "見積書・請求書・領収書メーカー"]),
+        ("ネットショップ", ["出品文アシスト", "ショート量産工場", "AI検索診断", "申告ナビ"]),
+        ("小さな会社・個人事業主", ["見積書・請求書・領収書メーカー", "資金繰りノート", "手残り最大化ナビ", "補助金・助成金セルフチェック", "電子帳簿保存ノート"]),
+    ]
+    chips_n = "".join(f'<button type="button" class="pk-c" data-k="n{i}"><b>{esc(a)}</b><small>{esc(b)}</small></button>' for i, (a, b, _) in enumerate(NEEDS))
+    chips_i = "".join(f'<button type="button" class="pk-c pk-i" data-k="i{i}">{esc(a)}</button>' for i, (a, _) in enumerate(INDS))
+    panels = "".join(f'<div class="pk-p" id="pk-n{i}"><p class="pk-h">「{esc(a)}」におすすめ</p><div class="pk-g">' + "".join(tlink(n) for n in ns) + '</div></div>' for i, (a, _, ns) in enumerate(NEEDS))
+    panels += "".join(f'<div class="pk-p" id="pk-i{i}"><p class="pk-h">{esc(a)}におすすめ</p><div class="pk-g">' + "".join(tlink(n) for n in ns) + '</div></div>' for i, (a, ns) in enumerate(INDS))
+    ai = tbyname["AI検索診断"]
+    feature = f"""<section style="padding-bottom:0"><div class="wrap"><div class="ft rv">
+<div class="ft-b"><span class="ft-tag">注目の集客ツール</span><h2>ChatGPTやGoogleのAIに<br>「おすすめの◯◯は？」と聞かれたとき、<br><span>御社の名前は出ますか？</span></h2>
+<p>AIで探して決めるお客さまが増えています。<b>AI検索診断</b>は、AIに紹介されるための材料がそろっているかを調べ、直す順番を一覧にします。</p>
+<div class="ft-btns"><a class="tl-more" href="{{{{pre}}}}tools/{tslug(ai)}/">くわしく見る</a><a class="tl-go" data-tool="AI検索診断" href="{line_msg("AI検索診断を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}無料版を使いたい</a><a class="tl-pro-go" data-tool="AI検索診断" href="{esc(ai["pro"]["url"].replace("src=hp_tools", "src=hp_tools_feature"))}" target="_blank" rel="noopener">有料版を申し込む</a></div></div>
+<a class="ft-s" href="{{{{pre}}}}tools/{tslug(ai)}/"><img loading="lazy" src="{{{{pre}}}}tools/{esc(ai["img"])}" alt="AI検索診断の画面"></a></div></div></section>
+<section style="padding-bottom:10px"><div class="wrap"><div class="pk rv"><h2 class="pk-tt">お悩みから選ぶ</h2><div class="pk-row">{chips_n}</div>
+<h2 class="pk-tt" style="margin-top:22px">業種から選ぶ</h2><div class="pk-row">{chips_i}</div>{panels}
+<p class="pk-all">すべてのツールは、この下の一覧からご覧いただけます。</p></div></div></section>"""
     nt = sum(len(c["items"]) for c in TOOLS)
     cats = "".join(f'<section class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
     tools = f"""
@@ -614,6 +658,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p class="tl-limit rv">いまはお好きな<b>1本</b>をお選びください（<b>お一人さま1本限定</b>）</p>
 <div class="cta" style="margin-top:26px"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「このツールを使いたい」を押すと、ツール名入りのメッセージが開きます</span></div>
 <span class="en">Tools</span></div></div>
+{feature}
 {cats}
 <section><div class="wrap"><h2 class="t tl-cat">研修動画<small>見本のみ</small></h2>
 <div class="split"><div class="rv"><p>障害福祉事業所向けの法定研修（虐待防止・身体拘束等の適正化・感染症・BCP）の動画です。ここでは見本（約60秒）だけご覧いただけます。本編は有料（4テーマ4,900円（税別）・2027年1月31日お申し込み分まで）です。</p><a class="more" href="{{{{pre}}}}kenshu/">研修動画パックのくわしい内容</a></div>
@@ -635,6 +680,8 @@ document.querySelectorAll("a.tl-more").forEach(function(a){{a.addEventListener("
 document.querySelectorAll("a.tl-shot").forEach(function(a){{a.addEventListener("click",function(){{var c=a.closest(".tl-c");ev("tool_sample_view",{{tool:c?c.querySelector("h3").textContent:""}});}});}});
 document.querySelectorAll('a[href*="line.me/R/ti/p/"]').forEach(function(a){{a.addEventListener("click",function(){{ev("tools_line_add_click");}});}});
 }})();</script>
+<script>(function(){{var cs=document.querySelectorAll(".pk-c");cs.forEach(function(c){{c.addEventListener("click",function(){{var k=c.getAttribute("data-k"),p=document.getElementById("pk-"+k),was=c.classList.contains("on");cs.forEach(function(x){{x.classList.remove("on")}});document.querySelectorAll(".pk-p").forEach(function(x){{x.classList.remove("on")}});if(!was){{c.classList.add("on");p.classList.add("on");try{{if(window.gtag)gtag("event","tool_pick",{{pick:c.textContent.trim().slice(0,30)}})}}catch(e){{}}}}}});}});
+document.querySelectorAll("a.pk-t").forEach(function(a){{a.addEventListener("click",function(){{try{{if(window.gtag)gtag("event","tool_detail_click",{{tool:a.getAttribute("data-tool")||"",from:"pick"}})}}catch(e){{}}}});}});}})();</script>
 <script>(function(){{var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
 function show(t){{document.getElementById("tlmt").textContent=t?"「"+t+"を使いたい」":"「使いたいツールの名前」";m.classList.add("on");}}
 document.querySelectorAll('a.tl-go:not(.tl-paid-go), a[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();show(a.getAttribute("data-tool"));}});}});
@@ -648,6 +695,10 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 .tl-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.tl-h{display:flex;align-items:center;gap:10px}.tl-h i{width:34px;height:34px;flex:none;border-radius:9px;background:var(--accent2);display:grid;place-items:center}.tl-h svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7}.tl-h h3{margin:0;font-size:17px;line-height:1.4}
 .tl-w{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:3px 10px;margin:0 0 10px!important}.tl-b p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
 .tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:700;color:#06C755;text-decoration:none;border:1.5px solid #06C755;border-radius:999px;padding:7px 16px}.tl-go svg{width:18px;height:18px}.tl-paid-go{color:#fff;background:var(--accent);border-color:var(--accent)}.tl-pro{background:#F6F2EC;border:1px solid #EADFD2;border-radius:12px;padding:12px 14px;margin:0 0 14px}.tl-pro .tl-pro-h{font-size:14px!important;font-weight:700;color:#121C30!important;margin:0 0 6px!important;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.tl-pro-h span{font-size:12px;font-weight:700;color:var(--accent)}.tl-pro ul{margin:0;padding-left:1.2em}.tl-pro li{font-size:13px;line-height:1.65;color:var(--ink2)}.tl-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.tl-btns .tl-go{margin-top:0}.tl-pro-go{display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none}.tl-more{display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#121C30;background:#fff;border:1.5px solid #121C30;border-radius:999px;padding:7px 16px;text-decoration:none}.tl-more:after{content:\"→\";margin-left:6px}.tl-paid{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#121C30;border-radius:999px;padding:3px 10px;margin:0 0 10px!important}
+.ft{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;background:linear-gradient(120deg,#16233B 0%,#0D1626 60%,#2A1A12 100%);color:#fff;border-radius:24px;padding:44px 48px}.ft h2{font-size:clamp(20px,2.1vw,27px);line-height:1.5;margin:12px 0 14px}.ft h2 span{color:#F4B48E}.ft p{font-size:15px;line-height:1.9;opacity:.92;margin:0}.ft-tag{display:inline-block;font-size:12px;font-weight:700;background:#F4B48E;color:#121C30;border-radius:999px;padding:4px 12px}.ft-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.ft-btns .tl-go{margin-top:0;background:#fff}.ft-s{display:block;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}.ft-s img{display:block;width:100%}
+.pk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px}.pk-tt{font-size:18px;margin:0 0 12px}.pk-row{display:flex;flex-wrap:wrap;gap:8px}.pk-c{cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;color:#121C30;text-align:left;font-family:inherit;line-height:1.4}.pk-c small{display:block;font-weight:500;font-size:12px;color:var(--mute)}.pk-c:hover{border-color:var(--accent)}.pk-c.on{border-color:var(--accent);background:var(--accent2)}.pk-i{border-radius:999px;padding:7px 16px}
+.pk-p{display:none;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}.pk-p.on{display:block}.pk-h{font-weight:700;margin:0 0 10px!important;color:var(--accent)}.pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.pk-t{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:#121C30;background:#FAFAF8}.pk-t:hover{border-color:var(--accent)}.pk-t b{display:block;font-size:15px}.pk-t span{display:block;font-size:12px;color:var(--ink2);line-height:1.6;margin-top:4px}.pk-t em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:1px 8px;margin-top:6px}.pk-all{font-size:13px;color:var(--mute);margin:18px 0 0!important}
+@media(max-width:900px){.ft{grid-template-columns:1fr;padding:30px 24px}.pk{padding:22px 18px}}
 @media(max-width:700px){.tl-how{grid-template-columns:1fr}}
 .tl-limit{display:inline-block;margin:16px 0 0!important;background:#F4B48E;color:#121C30!important;opacity:1!important;font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px}.tl-limit b{font-size:17px;color:#121C30!important}
 .tl-m{display:none;position:fixed;inset:0;background:rgba(18,28,48,.55);z-index:999;align-items:center;justify-content:center;padding:16px}.tl-m.on{display:flex}
