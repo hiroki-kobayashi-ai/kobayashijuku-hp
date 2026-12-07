@@ -585,6 +585,13 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     LINE_ID = "@946zxquu"
     def line_msg(t):
         return "https://line.me/R/oaMessage/" + urllib.request.quote(LINE_ID) + "/?" + urllib.request.quote(t)
+    # 無料版のWeb版（2026-12-07）：入口の /free/<ID>/ で開く（ログイン→小林塾LINEの合言葉→お一人さま1本）。PCアプリのショート量産工場はLINEのまま
+    FREE_WEB_IDS = {"aikensaku","bukken","chukosha","denshichobo","gijiroku","hojinkeiri","hojinshinkoku","hojokin","hoken","kensetsu","kensetsunote","kintai","kojishashin","kuchikomi","kyuyo","mitsumori","oishou","portal","ryoyohi","sakidori","shikinguri","shinkoku","shokyaku","shuppin","souzoku","souzokujunbi","tenokori"}
+    def free_url(t, src="hp_tools"):
+        m = re.search(r"[?&]app=([a-z0-9]+)", (t.get("pro") or {}).get("url", ""))
+        if m and m.group(1) in FREE_WEB_IDS:
+            return f"https://app.kobayashijuku.co.jp/free/{m.group(1)}/?src={src}"
+        return line_msg(t["name"] + "を使いたい")
     def pro_box(t):
         pr = t["pro"]
         return (f'<div class="tl-pro"><p class="tl-pro-h">{esc(pr.get("head") or "有料版なら、申請書づくりまで")}<span>{esc(pr["price"])}</span></p><ul>'
@@ -596,7 +603,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
                 if t.get("img") else '<div class="tl-shot none"><span>見本画面は近日掲載</span></div>')
         head = (f'<div class="tl-c rv">{shot}<div class="tl-b"><p class="tl-w">{esc(t.get("who") or t["for"])}</p>' + (f'<p class="tl-paid">{esc(t["paid"])}</p>' if t.get("paid") else '') + f'<div class="tl-h"><i>{ICON.get(t["icon"], ICON["keiri"])}</i><h3>{esc(t["name"])}</h3></div>'
                 f'<p>{esc(t["desc"])}</p>')
-        want = f'<a class="tl-go" data-tool="{esc(t["name"])}" href="{line_msg(t["name"] + "を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}'
+        want = f'<a class="tl-go" data-tool="{esc(t["name"])}" href="{free_url(t)}" target="_blank" rel="noopener">{LINE_SVG}'
         if t.get("url"):
             return head + f'<a class="tl-go tl-paid-go" href="{esc(t["url"])}" target="_blank" rel="noopener">くわしく見る</a></div></div>'
         more = (f'<a class="tl-more" data-tool="{esc(t["name"])}" href="{{{{pre}}}}tools/{tslug(t)}/">くわしく見る</a>' if t["name"] in TOOL_PAGES else '')
@@ -645,7 +652,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     feature = f"""<section style="padding-bottom:0"><div class="wrap"><div class="tfe rv">
 <div class="tfe-b"><span class="tfe-tag">注目の集客ツール</span><h2>ChatGPTやGoogleのAIに<br>「おすすめの◯◯は？」と聞かれたとき、<br><span>御社の名前は出ますか？</span></h2>
 <p>AIで探して決めるお客さまが増えています。<b>AI検索診断</b>は、AIに紹介されるための材料がそろっているかを調べ、直す順番を一覧にします。</p>
-<div class="tfe-btns"><a class="tl-more" href="{{{{pre}}}}tools/{tslug(ai)}/">くわしく見る</a><a class="tl-go" data-tool="AI検索診断" href="{line_msg("AI検索診断を使いたい")}" target="_blank" rel="noopener">{LINE_SVG}無料版を使いたい</a><a class="tl-pro-go" data-tool="AI検索診断" href="{esc(ai["pro"]["url"].replace("src=hp_tools", "src=hp_tools_feature"))}" target="_blank" rel="noopener">有料版を申し込む</a></div></div>
+<div class="tfe-btns"><a class="tl-more" href="{{{{pre}}}}tools/{tslug(ai)}/">くわしく見る</a><a class="tl-go" data-tool="AI検索診断" href="{free_url(ai, "hp_tools_feature")}" target="_blank" rel="noopener">{LINE_SVG}無料版を使いたい</a><a class="tl-pro-go" data-tool="AI検索診断" href="{esc(ai["pro"]["url"].replace("src=hp_tools", "src=hp_tools_feature"))}" target="_blank" rel="noopener">有料版を申し込む</a></div></div>
 <a class="tfe-s" href="{{{{pre}}}}tools/{tslug(ai)}/"><img loading="lazy" src="{{{{pre}}}}tools/{esc(ai["img"])}" alt="AI検索診断の画面"></a></div></div></section>
 <section style="padding-top:18px;padding-bottom:0"><div class="wrap"><div class="tap rv"><div class="tap-l"><span class="tap-tag">全部入りパス</span>
 <h2>有料版を1本ずつそろえると<br><span>年{ap_sum}円（税別）</span>。<br>全部入りパスなら年98,000円（税別）。</h2>
@@ -748,7 +755,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
                 continue
             slug = tslug(t)
             pro = t.get("pro")
-            want_url = line_msg(t["name"] + "を使いたい")
+            want_url = free_url(t, "hp_tool_" + slug)
             def ctas(dark=True):
                 s = f'<a class="btn lnb tl-go" data-tool="{esc(t["name"])}" href="{want_url}" target="_blank" rel="noopener">{LINE_SVG}{"無料版を使いたい" if pro else "このツールを使いたい（無料）"}</a>'
                 if pro:
