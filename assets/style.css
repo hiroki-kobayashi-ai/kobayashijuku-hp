@@ -400,3 +400,27 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 
 .biz .fig{border-radius:14px;background:var(--bg2);padding:16px 12px}
 .biz .fig svg{display:block;width:100%;height:auto;max-width:380px;margin:0 auto}
+/* 2026-12-08 トップ：AI社長塾→AI事務局の2ステップ */
+.two{padding-bottom:40px}
+.two-g{display:grid;grid-template-columns:1fr 60px 1fr;align-items:stretch;gap:0}
+.two-c{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 32px;box-shadow:0 10px 30px rgba(18,28,48,.06);transition:transform .3s,box-shadow .3s}
+.two-c:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,28,48,.12)}
+.two-c.hot{background:linear-gradient(135deg,#16233B,#0D1626);color:#fff;border-color:transparent}
+.two-n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--accent);letter-spacing:.06em}
+.two-c.hot .two-n{color:#F4B48E}
+.two-c h3{font-family:"Noto Serif JP",serif;font-size:clamp(30px,3.4vw,42px);font-weight:900;margin:6px 0 8px}
+.two-cp{font-weight:700;font-size:17px;margin:0 0 10px;color:var(--accent)}
+.two-c.hot .two-cp{color:#F4B48E}
+.two-c p{font-size:15px;line-height:1.8}
+.two-c.hot p{color:#C3CCDA}
+.two-pr{margin-top:auto;padding-top:18px;font-size:14px}.two-pr b{font-family:"Noto Serif JP",serif;font-size:28px}
+.two-c i{font-style:normal;font-weight:700;font-size:14px;margin-top:12px;color:var(--accent)}
+.two-c.hot i{color:#F4B48E}
+.two-ar{display:grid;place-items:center;font-size:34px;color:var(--accent);font-weight:900}
+.two-nt{margin-top:16px;font-size:13.5px;color:var(--mute);text-align:center}
+.aij2{padding-top:0}
+.aij2 .aij-in{background:linear-gradient(125deg,#0D1626 0%,#14325a 60%,#23497d 100%)}
+.aij2 .aij-in:before{content:"OFFICE";font-size:180px}
+.hero-v{align-self:center}.hero-v .vd{width:100%}.hero-v .vd.wide .th{aspect-ratio:16/9;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}.hero-v .tt{color:#DDE3EC}
+.vd.wide .th{aspect-ratio:16/9}
+@media(max-width:900px){.two-g{grid-template-columns:1fr}.two-ar{transform:rotate(90deg);height:40px}}

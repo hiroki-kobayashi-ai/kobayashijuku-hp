@@ -153,8 +153,27 @@ SNSI = {
  "x": '<svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7 4.2H5z"/></svg>',
 }
 
-NAV = [("index.html", "トップ"), ("services.html", "サービス"), ("works.html", "制作実績"),
+NAV = [("index.html", "トップ"), ("services.html", "サービス"), ("jimukyoku/", "AI事務局"), ("works.html", "制作実績"),
        ("price.html", "料金"), ("column/index.html", "コラム"), ("tools/", "無料ツール集"), ("company.html", "会社概要")]
+
+JIM_VIDS = {"long": "kxpZxA4MoQ0", "fuku": "-mX4iMBwkUU", "kaikei": "SWBoJpaORBY", "shika": "XZWy9LT-bA8"}
+JSTYLE = """<style>
+.vd.wide .th{aspect-ratio:16/9}
+.jmain{max-width:860px}.jmain .vd{width:100%}.jmain .tt{font-size:16px}
+.jex{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.jex .vd{width:100%}
+.jnums{grid-template-columns:repeat(3,1fr)}
+.jplans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.jp{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.jp.main{outline:3px solid var(--accent)}
+.jh{color:#fff;padding:20px 22px;position:relative}.jh small{font-size:12px;opacity:.85;font-weight:700}.jh h3{font-family:"Noto Serif JP",serif;font-size:26px;margin:2px 0 4px}.jh p{font-size:13.5px;color:#DCE4F0;margin:0}
+.jh .rib{position:absolute;right:16px;top:16px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px}
+.jp ul{list-style:none;padding:18px 22px;margin:0;flex:1;display:grid;gap:8px;align-content:start}
+.jp li{font-size:14.5px;padding-left:20px;position:relative;line-height:1.6}.jp li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+.jpr{border-top:1px solid var(--line);padding:16px 22px;font-size:14px}.jpr b{font-family:"Noto Serif JP",serif;font-size:26px}.jpr span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.jcustom{margin-top:22px;background:#FDF3EC;border:2px solid var(--accent);border-radius:var(--radius);padding:18px 22px;font-size:15px}.jcustom b{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 10px;margin-right:10px;font-size:13px}
+.jsafe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.jsafe>div{background:var(--bg2);border-radius:var(--radius);padding:22px}.jsafe b{font-size:16px}.jsafe p{font-size:14px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:900px){.jplans,.jex,.jsafe,.jnums{grid-template-columns:1fr}}
+</style>"""
 
 def ga_tag():
     gid = SITE.get("ga_id", "")
@@ -219,7 +238,7 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
       〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号（平岸オフィス）<br>TEL 050-3696-4531<br>info@kobayashijuku.co.jp<div class="soc">{soc}</div></div>
     <div><h4>SITE</h4><a href="{pre}services.html">サービス</a><a href="{pre}works.html">制作実績</a><a href="{pre}price.html">料金</a><a href="{pre}column/index.html">コラム</a><a href="{pre}news.html">お知らせ</a></div>
     <div><h4>COMPANY</h4><a href="{pre}company.html">会社概要</a><a href="{pre}contact.html">お問い合わせ</a><a href="{pre}privacy.html">個人情報の取り扱い</a><a href="{pre}terms.html">ビジネスツール利用規約</a><a href="{pre}tokushoho.html">特定商取引法に基づく表記</a></div>
-    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}shachojuku/">AI社長塾（オンラインAI講座）</a><a href="{pre}services.html#jimukyoku">AI事務局（御社専用AI）</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a><a href="{pre}tools/">無料ツール集</a></div>
+    <div><h4>SERVICE SITE</h4><a href="{DRAMA}{SRC}" target="_blank" rel="noopener">AIショートドラマ制作</a><a href="{EIGYO}{SRC}" target="_blank" rel="noopener">フォーム営業代行</a><a href="{KEIRI}{SRC}" target="_blank" rel="noopener">ひとり経理</a><a href="{pre}shachojuku/">AI社長塾（オンラインAI講座）</a><a href="{pre}jimukyoku/">AI事務局（御社専用AI）</a><a href="{pre}kenshu/">障害福祉の法定研修動画</a><a href="{pre}tools/">無料ツール集</a></div>
     <div><h4>GROUP｜保険・資金繰り</h4><a href="{LASALLE}" target="_blank" rel="noopener">ラサール＆パートナーズ（会社HP）</a><a href="{LASALLE_HOKEN}" target="_blank" rel="noopener">あらゆる保険の相談（個人向け）</a><a href="{LASALLE_CYBER_SRC}" target="_blank" rel="noopener">個人事業主・法人のリスク対策</a><a href="{LASALLE}" target="_blank" rel="noopener">資金繰り・銀行融資・資金調達</a></div>
   </div>
   <div class="cp"><span>© 有限会社小林塾 All Rights Reserved.</span><span>表示の料金はすべて税別です。</span></div>
@@ -328,17 +347,19 @@ def ec_pricing_section():
 def build(posts):
     sns_cards = "".join(f'<a class="sn {s["type"]} rv" href="{s["url"]}" target="_blank" rel="noopener"><span class="ic">{SNSI[s["type"]]}</span><span><b>{esc(s["label"])}　{esc(s["name"])}</b><small>{esc(s["note"])}</small></span></a>' for s in SITE["sns"])
     svc = "".join(f'<a class="sv rv d{i%3+1}" href="{u}"><span class="no">— 0{i+1}</span><span class="ic">{ICON[k]}</span><h3>{t}</h3><p>{d}</p><div class="pr">{p}<span class="tx">（税別）</span><i>詳しく →</i></div></a>' for i, (k, t, d, p, u) in enumerate(SERVICES))
-    marquee = "".join(f"<span>{w}</span>" for w in ["AI社長塾", "AI導入支援", "AIショートドラマ", "ホームページ制作", "LP制作", "Instagram運用", "採用支援", "フォーム営業代行", "ひとり経理"] * 2)
+    marquee = "".join(f"<span>{w}</span>" for w in ["AI社長塾", "AI事務局", "AI導入支援", "AIショートドラマ", "ホームページ制作", "LP制作", "Instagram運用", "採用支援", "フォーム営業代行", "ひとり経理"] * 2)
 
+    HERO_RIGHT = (f'<div class="hero-v rv d2"><button class="vd wide" data-id="{JIM_VIDS["long"]}"><div class="th"><img src="https://i.ytimg.com/vi/{JIM_VIDS["long"]}/hqdefault.jpg" alt="AI事務局でここまでできる"><span class="tg">AI事務局の紹介 約3分40秒</span><span class="pl"></span></div><div class="tt">AI事務局でここまでできる（ライト・スタンダード・フル伴走）</div></button></div>' if JIM_VIDS["long"] else "")
     index = f"""
 <section class="hero"><div class="wrap">
   <div>
     <span class="kick rv"><i></i>札幌から、全国の小さな会社へ</span>
     <h1 class="rv d1"><span class="nw">人手が足りない</span><span class="nw">会社に、</span><br><span class="ac nw">AIでまわる</span><span class="nw"><span class="ac">仕組み</span>を。</span></h1>
-    <p class="sub rv d2">動画・ホームページ・営業・経理。一つずつ外注すると高くつく仕事を、AIを使って少人数でも続けられる形にしてお届けします。</p>
-    <div class="cta rv d3"><a class="btn arw" href="services.html">サービスを見る</a><a class="btn line" href="contact.html">無料で相談する</a></div>
+    <p class="sub rv d2">まずは<b>AI社長塾</b>で、社長と社員がAIに仕事を任せられるように。次に<b>AI事務局</b>で、会社の事務がAIで回る仕組みに。人を増やさずに、会社を回します。</p>
+    <div class="cta rv d3"><a class="btn arw" href="jimukyoku/">AI事務局を見る</a><a class="btn line" href="shachojuku/">AI社長塾を見る</a></div>
   </div>
-  <div class="phones" aria-hidden="true">
+  {HERO_RIGHT}
+  <div class="phones" aria-hidden="true" style="{'display:none' if JIM_VIDS['long'] else ''}">
     <figure class="ph-v a"><video src="img/v2.mp4" poster="img/v2.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>紙芝居型｜工場の採用</figcaption></figure>
     <figure class="ph-v b"><video src="img/v1.mp4" poster="img/v1.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>ドラマ型｜学習塾の集客</figcaption></figure>
     <figure class="ph-v c"><video src="img/v3.mp4" poster="img/v3.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>ドラマ型｜葬儀社の集客</figcaption></figure>
@@ -346,15 +367,14 @@ def build(posts):
 </div><div class="scroll">SCROLL</div></section>
 <div class="mq"><div class="mq-in">{marquee}</div></div>
 
-<section><div class="wrap concept">
-  <div class="rv">{label("私たちについて","About")}<h2 style="margin-top:18px">作って終わり、<br>にしない。</h2></div>
-  <div class="rv d1"><p>動画を作ったら、置く場所（ホームページ・LP）をつくり、届ける（投稿・営業）。見た人数・押した人数まで数えて、次の一手につなげます。</p><p>私たち自身も少人数で、AIを使って動画・ホームページ・営業・経理を回しています。お客さまにお出しするのは、自社で使って確かめた仕組みです。</p>
-  <div class="nums"><div class="num"><b><span data-count="7">7</span><small>事業</small></b><em>AI研修・動画・Web・SNS・採用・営業・経理</em></div><div class="num"><b><span data-count="10000">10,000</span><small>件/日</small></b><em>フォーム営業の最大処理件数</em></div><div class="num hot"><b><span data-count="2000">2,000</span><small>円〜（税別）</small></b><em>30秒動画のお試し<br>12/31お申し込み分まで</em></div><div class="num"><b><span data-count="49800">49,800</span><small>円〜（税別）</small></b><em>ホームページ制作（5ページ程度）</em></div></div></div>
-</div></section>
-
-<section class="bg2"><div class="wrap">
-  <div class="sh rv"><div>{label("サービス","Services")}<h2 class="t">必要なところだけ、選べます。</h2></div><a class="more" href="services.html">サービス一覧</a></div>
-  <div class="svc">{svc}</div>
+<section class="two"><div class="wrap">
+  <div class="sh rv"><div>{label("AIで会社を回す、2つのステップ","2 Steps")}<h2 class="t">学んで、任せて、回す。</h2></div></div>
+  <div class="two-g">
+    <a class="two-c rv" href="shachojuku/"><span class="two-n">STEP 1</span><h3>AI社長塾</h3><p class="two-cp">社長と社員が、AIに仕事を任せられるように。</p><p>オンライン90分×4回。使うAIも内容も御社に合わせて組み立て、「AI社員」を1人つくります。</p><div class="two-pr"><b>49,800</b>円（税別）〜／1名</div><i>講座の詳細 →</i></a>
+    <div class="two-ar" aria-hidden="true">→</div>
+    <a class="two-c hot rv d1" href="jimukyoku/"><span class="two-n">STEP 2</span><h3>AI事務局</h3><p class="two-cp">会社の事務が、AIで回る仕組みに。</p><p>社員の質問にはAIが答え、請求書・入金・期限はAIが毎朝進める。社長は確認箱で承認するだけ。</p><div class="two-pr">導入 <b>198,000</b>円＋月額 <b>29,800</b>円（税別）〜</div><i>動画・料金を見る →</i></a>
+  </div>
+  <p class="two-nt rv">AI社長塾を受講した会社は、受講料をAI事務局の導入費から差し引きます。</p>
 </div></section>
 
 <section class="aij"><div class="wrap">
@@ -372,6 +392,34 @@ def build(posts):
       <a class="btn arw" href="shachojuku/">講座の詳細を見る</a><a class="btn line w" href="shachojuku/#apply">無料アンケートに答える</a>
     </div>
   </div>
+</div></section>
+
+<section class="aij aij2"><div class="wrap">
+  <div class="aij-in rv">
+    <div>
+      <div class="label" style="color:#F4B48E"><span class="en">AI Office</span>御社専用AIの導入・伴走</div>
+      <h2>AI事務局</h2>
+      <p class="cp"><span class="nw">人を増やさず、</span><span class="nw">事務局を持つ。</span></p>
+      <p>御社の規程・マニュアルや小林塾の業務ソフトとつないで、AIが働く事務局をつくります。窓口ひとつから始めて、会社全体まで広げられます。</p>
+      <ul class="aij-pt"><li><b>ライト</b>：AI相談窓口か、決まった事務3つから。約2週間で稼働</li><li><b>スタンダード</b>：小林塾のソフトとつながり、事務がまるごと回る（主力）</li><li><b>フル伴走</b>：御社のPCにAIエージェントが常駐し、他社ソフトも画面操作</li></ul>
+    </div>
+    <div class="aij-pr">
+      <span>ライト（導入費）</span><b>198,000<small>円（税別）〜</small></b>
+      <p><b style="color:#fff">＋月額29,800円（税別）〜</b><br>答え方は「AIがそのまま答える」「確認してから返す」の2通り。3分40秒の紹介動画をご覧ください。</p>
+      <a class="btn arw" href="jimukyoku/">動画と料金を見る</a><a class="btn line w" href="contact.html?s=AI%E4%BA%8B%E5%8B%99%E5%B1%80%E3%81%AE%E5%B0%8E%E5%85%A5%E3%81%AE%E7%9B%B8%E8%AB%87">導入の相談をする</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="bg2"><div class="wrap">
+  <div class="sh rv"><div>{label("サービス","Services")}<h2 class="t">動画・ホームページ・営業・経理も、<br>必要なところだけ選べます。</h2></div><a class="more" href="services.html">サービス一覧</a></div>
+  <div class="svc">{svc}</div>
+</div></section>
+
+<section><div class="wrap concept">
+  <div class="rv">{label("私たちについて","About")}<h2 style="margin-top:18px">作って終わり、<br>にしない。</h2></div>
+  <div class="rv d1"><p>動画を作ったら、置く場所（ホームページ・LP）をつくり、届ける（投稿・営業）。見た人数・押した人数まで数えて、次の一手につなげます。</p><p>私たち自身も少人数で、AIを使って動画・ホームページ・営業・経理を回しています。お客さまにお出しするのは、自社で使って確かめた仕組みです。</p>
+  <div class="nums"><div class="num"><b><span data-count="7">7</span><small>事業</small></b><em>AI研修・動画・Web・SNS・採用・営業・経理</em></div><div class="num"><b><span data-count="10000">10,000</span><small>件/日</small></b><em>フォーム営業の最大処理件数</em></div><div class="num hot"><b><span data-count="2000">2,000</span><small>円〜（税別）</small></b><em>30秒動画のお試し<br>12/31お申し込み分まで</em></div><div class="num"><b><span data-count="49800">49,800</span><small>円〜（税別）</small></b><em>ホームページ制作（5ページ程度）</em></div></div></div>
 </div></section>
 
 <section class="grp"><div class="wrap">
@@ -423,8 +471,8 @@ def build(posts):
 </div></section>
 {cta()}
 """
-    write("index.html", page("index.html", "有限会社小林塾｜AIショートドラマ・ホームページ制作・フォーム営業代行（札幌）",
-          "札幌の有限会社小林塾。AIショートドラマ（1本1万円〜・税別）、ホームページ制作（49,800円〜・税別）、Instagram投稿代行、採用支援、フォーム営業代行、ひとり経理。", index, "index.html"))
+    write("index.html", page("index.html", "有限会社小林塾｜AI社長塾・AI事務局・AIショートドラマ・ホームページ制作（札幌）",
+          "札幌の有限会社小林塾。AI研修「AI社長塾」、御社専用AIの導入・伴走「AI事務局」、AIショートドラマ（1本1万円〜・税別）、ホームページ制作（49,800円〜・税別）、Instagram投稿代行、採用支援、フォーム営業代行、ひとり経理。", index, "index.html"))
 
     # ---- サービス ----
     SVG_SHACHO = '<svg viewBox="0 0 330 560" role="img" aria-label="AI社長塾の進み方とゴールの図" xmlns="http://www.w3.org/2000/svg"><text x="165" y="18" font-size="14" font-weight="700" fill="#121C30" text-anchor="middle" dominant-baseline="central">AI社長塾の進み方（90分×4回）</text><rect x="15" y="36" width="300" height="48" rx="10" fill="#fff" stroke="#D9DCE2"/><text x="165" y="53" font-size="13" font-weight="700" fill="#121C30" text-anchor="middle" dominant-baseline="central">無料アンケート・無料面談30分</text><text x="165" y="71" font-size="11" font-weight="400" fill="#6B7485" text-anchor="middle" dominant-baseline="central">使うAIと、任せたい仕事を決める</text><path d="M165 86V96" stroke="#D2582E" stroke-width="2" fill="none"/><path d="M160 94L165 101L170 94" stroke="#D2582E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="104" width="300" height="50" rx="10" fill="#fff" stroke="#D9DCE2"/><circle cx="42" cy="129" r="15" fill="#D2582E"/><text x="42" y="129" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">1</text><text x="68" y="121" font-size="13" font-weight="700" fill="#121C30" text-anchor="start" dominant-baseline="central">任せる仕事を決める</text><text x="68" y="139" font-size="11" font-weight="400" fill="#6B7485" text-anchor="start" dominant-baseline="central">仕事の棚卸し・AIを自社で動かす</text><path d="M42 154V162" stroke="#D2582E" stroke-width="2"/><rect x="15" y="162" width="300" height="50" rx="10" fill="#fff" stroke="#D9DCE2"/><circle cx="42" cy="187" r="15" fill="#D2582E"/><text x="42" y="187" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">2</text><text x="68" y="179" font-size="13" font-weight="700" fill="#121C30" text-anchor="start" dominant-baseline="central">任せ方を身につける</text><text x="68" y="197" font-size="11" font-weight="400" fill="#6B7485" text-anchor="start" dominant-baseline="central">指示の型・資料や手本の渡し方</text><path d="M42 212V220" stroke="#D2582E" stroke-width="2"/><rect x="15" y="220" width="300" height="50" rx="10" fill="#fff" stroke="#D9DCE2"/><circle cx="42" cy="245" r="15" fill="#D2582E"/><text x="42" y="245" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">3</text><text x="68" y="237" font-size="13" font-weight="700" fill="#121C30" text-anchor="start" dominant-baseline="central">AI社員を1人つくる</text><text x="68" y="255" font-size="11" font-weight="400" fill="#6B7485" text-anchor="start" dominant-baseline="central">くり返す仕事をAIに任せる</text><path d="M42 270V278" stroke="#D2582E" stroke-width="2"/><rect x="15" y="278" width="300" height="50" rx="10" fill="#fff" stroke="#D9DCE2"/><circle cx="42" cy="303" r="15" fill="#D2582E"/><text x="42" y="303" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">4</text><text x="68" y="295" font-size="13" font-weight="700" fill="#121C30" text-anchor="start" dominant-baseline="central">会社の仕組みにする</text><text x="68" y="313" font-size="11" font-weight="400" fill="#6B7485" text-anchor="start" dominant-baseline="central">確かめ方・社内ルール・計画</text><path d="M165 330V342" stroke="#D2582E" stroke-width="2" fill="none"/><path d="M160 340L165 347L170 340" stroke="#D2582E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="350" width="300" height="122" rx="12" fill="#16233B"/><text x="165" y="370" font-size="12" font-weight="700" fill="#C49A4A" text-anchor="middle" dominant-baseline="central">4回のゴール</text><text x="165" y="396" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">社長と社員が、AIに仕事を任せられる</text><text x="165" y="420" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">AI社員が1人、社内で動き出す</text><text x="165" y="444" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">大きな投資の前に、AIの働きを確かめる</text><path d="M165 474V492" stroke="#D2582E" stroke-width="2" stroke-dasharray="4 3"/><rect x="15" y="494" width="300" height="58" rx="10" fill="#F6E6D9" stroke="#D2582E"/><text x="165" y="513" font-size="13" font-weight="700" fill="#8A3517" text-anchor="middle" dominant-baseline="central">次の一歩：AI事務局</text><text x="165" y="534" font-size="11" font-weight="400" fill="#8A3517" text-anchor="middle" dominant-baseline="central">会社全体の仕組みへ（受講料は導入費から差し引き）</text></svg>'
@@ -451,7 +499,7 @@ def build(posts):
 </div></section>
 <section style="padding-top:20px"><div class="wrap">
 {biz("ai","AI TRAINING / AI導入","AI社長塾（AI研修・AI導入のトライアル）",SVG_SHACHO,"社長はもちろん、社長が任せた幹部・社員の方も受講できます。業種は問いません。使うAIも、学ぶ内容も、始める場所も、アンケートと無料面談で御社に合わせて組み立てるオンライン講座です。初級は社員研修として、中級・上級は「AI社員」づくりや自社専用ツールづくりまで進むため、AI導入のトライアルとしてもお使いいただけます。私たち自身が、この仕組みで少人数の会社を回しています。",["<b>4回のゴール：</b>社長と社員が、AIに仕事を任せられるようになること。そして、くり返す仕事を任せる「AI社員」が1人、社内で動き出すこと","受講料：90分×4回 49,800円（税別）／同じ会社の2人目から29,800円（税別）","アンケートと無料面談（30分）で内容を決定。1回目から自社の仕事を題材に進めます","ChatGPT・Claude（初級・中級）、Codex・Claude Code（上級）から1つ選べます（各AIの有料プランのご契約が受講条件です）","1名から開講。1人の個別講座、または社内の皆さんで1社貸切","5回・6回・10回のプランもご用意しています","受講後は「AI事務局」で御社専用AIの導入へ進めます（受講料は導入費から差し引きます）"], b("shachojuku/","講座の詳細を見る")+b("shachojuku/#apply","無料アンケートに答える","btn line"))}
-{biz("jimukyoku","AI OFFICE / 導入・伴走","AI事務局（御社専用AIの導入・伴走）",SVG_JIM,"御社の規程・よくある質問・顧客台帳・業務の流れを、AIが読める形に整えます。そのうえで、社内の相談窓口や、請求書の取り込み・入金の確認・届出の期限などの事務を、AIが毎日自動で進める仕組みを作ります。AIが下書きした結果は「確認箱」に並び、社長や担当者は見て承認するだけ。承認した答えは蓄積され、使うほど御社に詳しくなります。人を増やさずに、御社専用の事務局を持てます。",["<b>導入後のゴール：</b>社長の事務は毎朝の確認だけに。請求・入金・期限の漏れをなくし、社員の質問にはAIがまず答える。人を増やさずに事務局を持つこと","ライト：導入198,000円（税別）＋月額29,800円（税別）　自動で回す事務3つ（請求書の取り込み・入金の確認・届出の期限）または社内相談窓口1つ。約2週間で稼働","スタンダード：導入498,000円（税別）＋月額79,800円（税別）　事務の自動化すべて＋社内相談窓口＋成約から入金までの流れ＋業績の見える化。月1回の定例と毎月の成果レポート。約1〜1.5か月で稼働","フル伴走：導入980,000円（税別）＋月額198,000円（税別）　部署ごとの確認箱と振り分け、会議後の自動記録、毎週の定例と社員研修（6か月）。約2〜3か月で稼働","規程・よくある質問・顧客台帳を、AIが読める形に整える作業は導入費に含みます","<b>答え方は2通り：</b>「AIがそのまま答える」（御社の規程・FAQ・承認済みの過去の回答をもとに、その場で根拠つきで回答）と、「確認してから返す」（AIの下書きを管理者が確認箱で承認してから回答）。質問の種類ごとに選べ、お金・人事・安全に関わる質問は自動で確認に回します","使う技術：社内の資料を探して答えるAI（RAG）、作業を自分で進めるAI（AIエージェント）、大事な所だけ人が確認する仕組み（ヒューマン・イン・ザ・ループ）。AIはClaudeを標準に、ChatGPTにも対応します","ふだんお使いのツールとつなぎます：Gmail・Googleドライブ、Slack・Chatwork・LINE WORKS・LINE公式アカウントなど（Microsoft Teamsはご相談ください）","AIに任せる範囲（自動・確認してから・AIは触らない）は、導入時に社長と一緒に決めます。メールの送信や帳簿への登録は、必ず承認のあとに実行します","AI社長塾を受講した会社は、受講料を導入費から差し引きます","月額にはAIの利用料を含みます"], b("contact.html?s=AI%E4%BA%8B%E5%8B%99%E5%B1%80%E3%81%AE%E5%B0%8E%E5%85%A5%E3%81%AE%E7%9B%B8%E8%AB%87","導入の相談をする")+b("shachojuku/","AI社長塾から始める","btn line"))}
+{biz("jimukyoku","AI OFFICE / 導入・伴走","AI事務局（御社専用AIの導入・伴走）",SVG_JIM,"御社の規程・よくある質問・顧客台帳・業務の流れを、AIが読める形に整えます。そのうえで、社内の相談窓口や、請求書の取り込み・入金の確認・届出の期限などの事務を、AIが毎日自動で進める仕組みを作ります。AIが下書きした結果は「確認箱」に並び、社長や担当者は見て承認するだけ。承認した答えは蓄積され、使うほど御社に詳しくなります。人を増やさずに、御社専用の事務局を持てます。",["<b>導入後のゴール：</b>社長の事務は毎朝の確認だけに。請求・入金・期限の漏れをなくし、社員の質問にはAIがまず答える。人を増やさずに事務局を持つこと","ライト：導入198,000円（税別）＋月額29,800円（税別）　自動で回す事務3つ（請求書の取り込み・入金の確認・届出の期限）または社内相談窓口1つ。約2週間で稼働","スタンダード：導入498,000円（税別）＋月額79,800円（税別）　小林塾のソフト（全部入りパス）込み。事務の自動化すべて＋社内相談窓口＋成約から入金までの流れ＋業績の見える化。月1回の定例と毎月の成果レポート。約1〜1.5か月で稼働","フル伴走：導入980,000円（税別）＋月額198,000円（税別）　御社のPCにAIエージェントが常駐し、今お使いの他社ソフト・Excelも画面操作で動かします。部署ごとの確認箱と振り分け、会議後の自動記録、毎週の定例と社員研修（6か月）。約2〜3か月で稼働","規程・よくある質問・顧客台帳を、AIが読める形に整える作業は導入費に含みます","<b>答え方は2通り：</b>「AIがそのまま答える」（御社の規程・FAQ・承認済みの過去の回答をもとに、その場で根拠つきで回答）と、「確認してから返す」（AIの下書きを管理者が確認箱で承認してから回答）。質問の種類ごとに選べ、お金・人事・安全に関わる質問は自動で確認に回します","使う技術：社内の資料を探して答えるAI（RAG）、作業を自分で進めるAI（AIエージェント）、大事な所だけ人が確認する仕組み（ヒューマン・イン・ザ・ループ）。AIはClaudeを標準に、ChatGPTにも対応します","ふだんお使いのツールとつなぎます：Gmail・Googleドライブ、Slack・Chatwork・LINE WORKS・LINE公式アカウントなど（Microsoft Teamsはご相談ください）","AIに任せる範囲（自動・確認してから・AIは触らない）は、導入時に社長と一緒に決めます。メールの送信や帳簿への登録は、必ず承認のあとに実行します","御社専用のアプリ・ソフトを作り、AIに動かしてもらう個別対応もできます（スタンダード以上・個別見積）","AI社長塾を受講した会社は、受講料を導入費から差し引きます","月額には、小林塾のソフトに組み込んだAI（読み取り等）の利用料を含みます。御社でお使いのAI（Claude・ChatGPT等）は御社でのご契約です"], b("contact.html?s=AI%E4%BA%8B%E5%8B%99%E5%B1%80%E3%81%AE%E5%B0%8E%E5%85%A5%E3%81%AE%E7%9B%B8%E8%AB%87","導入の相談をする")+b("jimukyoku/","くわしく見る（動画・料金）","btn line"))}
 {biz("drama","VIDEO","AIショートドラマ・動画制作","img/v1.jpg","お店・会社・スクールの広告や採用を、AIで作る30秒のショートドラマに。写真をつないで見せる「紙芝居型」と、人物が動いて話す「ドラマ型」があります。",["紙芝居型：1本1万円〜（税別）","ドラマ型：1本3万円〜（税別）","12月31日お申し込み分まで、初回1本80%OFF（紙芝居型2,000円・ドラマ型6,000円（税別））","飲食店さまは特別キャンペーンで、12月31日お申し込み分まで何本でも同じ料金（紙芝居型2,000円・ドラマ型6,000円（税別））。飲食店以外の方の割引は初回1本のみです","構成案（あらすじとセリフ）は無料でお送りします"], b(DRAMA+SRC,"見本と料金を見る")+b("works.html#movies","制作動画を見る","btn line"))}
 {biz("web","WEB","ホームページ・LP制作","img/works/drama.jpg","会社・お店の顔になるホームページと、動画の受け皿になる1枚のページ（LP）を作ります。スマホで見やすく、問い合わせボタンまで迷わない作りにします。",["ホームページ制作：49,800円〜（税別）　5ページ程度（トップ・サービス・料金・会社案内・問い合わせ）","LP制作（1ページ）：5万円〜（税別）　アクセス計測つき","独自ドメイン・SSL（鍵マーク）の設定もご相談ください","お知らせ・コラム・動画の自動更新にも対応（このサイトと同じ仕組み）"], b("contact.html?s=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%83%BBLP%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87","制作の相談をする")+b("works.html","制作実績を見る","btn line"))}
 {biz("sns","SNS","Instagram投稿代行・保守","",
@@ -480,7 +528,7 @@ def build(posts):
 <div class="ph"><div class="wrap"><div class="crumb"><a href="index.html">トップ</a> ／ 料金</div>{label("料金","Price")}<h1>料金</h1><p>主なサービスの料金です。表示はすべて税別です。内容に合わせて正式なお見積りをお出しします。</p><span class="en">Price</span></div></div>
 <section><div class="wrap">
 <h3 class="ptitle">AI社長塾（AI研修・AI導入のトライアル）</h3>{tbl([("受講料（1人目）","オンライン90分×4回・内容は御社に合わせて組み立て","49,800円（税別）"),("同じ会社の2人目から","1社貸切で一緒に受講","29,800円（税別）"),("回数を増やすプラン","5回／6回／10回","62,000円／74,000円／120,000円（税別）")])}
-<h3 class="ptitle">AI事務局（御社専用AIの導入・伴走）</h3>{tbl([("ライト","事務の自動化3つ、または社内相談窓口1つ・約2週間で稼働","導入198,000円＋月額29,800円（税別）"),("スタンダード","事務の自動化すべて・社内相談窓口・成約から入金までの流れ・月1回の定例・約1〜1.5か月で稼働","導入498,000円＋月額79,800円（税別）"),("フル伴走","部署ごとの確認箱・会議後の自動記録・毎週の定例と社員研修（6か月）・約2〜3か月で稼働","導入980,000円＋月額198,000円（税別）"),("AI社長塾の受講料","受講済みの会社は導入費から差し引き","差し引き")])}
+<h3 class="ptitle">AI事務局（御社専用AIの導入・伴走）</h3>{tbl([("ライト","事務の自動化3つ、または社内相談窓口1つ・約2週間で稼働","導入198,000円＋月額29,800円（税別）"),("スタンダード","小林塾のソフト（全部入りパス）込み・事務の自動化すべて・社内相談窓口・成約から入金までの流れ・月1回の定例・約1〜1.5か月で稼働","導入498,000円＋月額79,800円（税別）"),("フル伴走","御社のPCにAIエージェント常駐（他社ソフト・Excelも画面操作）・部署ごとの確認箱・会議後の自動記録・毎週の定例と社員研修（6か月）・約2〜3か月で稼働","導入980,000円＋月額198,000円（税別）"),("御社専用のアプリ・ソフト開発","スタンダード以上（ライトは軽微なものなら）","個別見積"),("AI社長塾の受講料","受講済みの会社は導入費から差し引き","差し引き")])}<p class="note" style="margin-top:10px">月額には小林塾のソフトに組み込んだAIの利用料を含みます。御社でお使いのAI（Claude・ChatGPT等）は御社でのご契約です。<a href="jimukyoku/">AI事務局のくわしい説明</a></p>
 <h3 class="ptitle">動画制作（30秒1本あたり）</h3>{tbl([("紙芝居型","写真をつないで見せる動画","1万円〜（税別）"),("ドラマ型","人物が動いて話す動画","3万円〜（税別）"),("初回1本80%OFF","飲食店以外の方・初回1本のみ。12月31日お申し込み分まで（早期終了あり）","2,000円〜（税別）"),("飲食店さま特別キャンペーン","何本でも同じ料金。12月31日お申し込み分まで","1本2,000円〜（税別）")])}
 <h3 class="ptitle">ホームページ・LP・SNS</h3>{tbl([("ホームページ制作","5ページ程度・スマホ対応・動画の埋め込み","49,800円〜（税別）"),("LP制作（1ページ）","動画・予約／問い合わせボタン・アクセス計測","5万円〜（税別）"),("保守・更新","小さな修正（月2回まで）・毎月のアクセス報告","月5,000円〜（税別）"),("Instagram投稿代行","月8本の投稿予約・キャプション・月1回のご報告（動画制作費は別）","月1万円〜（税別）")])}
 <h3 class="ptitle">採用まるごとスターターセット</h3>{tbl([("紙芝居型コース","採用ページ・動画・投稿代行・保守","初月4.98万円／2か月目から月2.5万円（税別）"),("ドラマ型コース","採用ページ・動画・投稿代行・保守","初月6.5万円／2か月目から月3.5万円（税別）")])}
@@ -554,6 +602,94 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 </div></section>{cta()}"""
         write(f"column/{p['slug']}.html", page(f"column/{p['slug']}.html", f"{p['title']}｜有限会社小林塾", p["desc"], art, "column/index.html", light=True,
                                                extra_head=f'<script type="application/ld+json">{ld}</script>\n'))
+
+    # ---- AI事務局 LP（2026-12-08）：無料ツール集・サービスの欄は残し、詳しい説明と動画はここに置く ----
+    JS = "contact.html?s=" + urllib.request.quote("AI事務局の導入の相談")
+    jbtn = lambda t="導入の相談をする（無料）": f'<a class="btn arw" href="{{{{pre}}}}{JS}">{t}</a>'
+    def jvd(vid, tag, title):
+        if not vid:
+            return ""
+        return f'<button class="vd wide rv" data-id="{vid}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{esc(title)}"><span class="tg">{tag}</span><span class="pl"></span></div><div class="tt">{esc(title)}</div></button>'
+    ex = "".join(jvd(v, "約45秒", t) for v, t in [(JIM_VIDS["fuku"], "障害福祉事業所の例｜職員の質問に答える"), (JIM_VIDS["kaikei"], "会計事務所の例｜顧問先の質問に答える"), (JIM_VIDS["shika"], "歯科医院の例｜スタッフの質問に答える")])
+    jim = f"""
+<div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ AI事務局</div>{label("御社専用AIの導入・伴走","AI Office")}
+<h1>人を増やさず、<br>御社専用の事務局を持つ。</h1>
+<p>社員の質問にはAIがまず答え、請求書の取り込みや入金の確認は毎朝AIが進める。社長は「確認箱」に並んだものを見て、承認するだけ。御社の規程やマニュアル、小林塾の業務ソフトとつないで、AIが働く事務局をつくります。</p>
+<div class="nums jnums" style="margin-top:34px"><div class="num"><b>3<small>段階</small></b><em>ライト・スタンダード・フル伴走<br>窓口ひとつからでも始められます</em></div><div class="num hot"><b>約2<small>週間〜</small></b><em>ライトなら、約2週間で稼働</em></div><div class="num"><b>確認<small>だけ</small></b><em>社長の事務は、毎朝の確認箱だけに</em></div></div>
+<div class="cta" style="margin-top:30px">{jbtn()}<a class="btn line w" href="../shachojuku/">AI社長塾から始める</a></div>
+<span class="en">AI Office</span></div></div>
+
+<section><div class="wrap">{label("3分で分かるAI事務局","Movie")}<h2 class="t" style="margin-bottom:12px">AI事務局で、ここまでできます。</h2>
+<p class="lead" style="margin-bottom:30px">見本の会社1社で、ライト → スタンダード → フル伴走と、AIに任せられる仕事が増えていく様子をご覧ください。</p>
+<div class="jmain">{jvd(JIM_VIDS["long"], "約3分40秒", "AI事務局でここまでできる（3段階）")}</div>
+</div></section>
+
+<section class="bg2"><div class="wrap">{label("3つの段階","Plans")}<h2 class="t" style="margin-bottom:12px">窓口ひとつから。会社全体まで。</h2>
+<p class="lead" style="margin-bottom:34px">上に行くほど、AIに任せられる仕事が増えます。料金はすべて税別です。</p>
+<div class="jplans">
+<div class="jp rv"><div class="jh" style="background:#3f6ea8"><small>初級</small><h3>ライト</h3><p>まず、窓口ひとつから</p></div><ul>
+<li>「AI相談窓口」か「決まった事務3つ」のどちらか</li><li>決まった事務：請求書の取り込み・入金の確認・届出の期限</li><li>関係するソフトは1つと数えます（くわしくはご相談）</li><li>規程・よくある質問 20項目まで</li><li>チャットでご相談</li></ul>
+<div class="jpr">導入 <b>198,000</b>円（税別）<br>月額 <b>29,800</b>円（税別）<span>約2週間で稼働</span></div></div>
+<div class="jp main rv d1"><div class="jh" style="background:#23497d"><span class="rib">主力</span><small>中級</small><h3>スタンダード</h3><p>小林塾のソフトとつながって、事務が回る</p></div><ul>
+<li>小林塾の業務ソフト（全部入りパス）込み</li><li>AIエージェントが小林塾のソフトをすべて使います</li><li>事務の自動化すべて＋社内相談窓口</li><li>当番表・確認箱・業務ポータル（業績の見える化）</li><li>成約から入金までの流れ</li><li>他社ソフトとはCSVで連携（API連携は個別見積）</li><li>月1回の定例と毎月の成果レポート</li></ul>
+<div class="jpr">導入 <b>498,000</b>円（税別）<br>月額 <b>79,800</b>円（税別）<span>約1〜1.5か月で稼働</span></div></div>
+<div class="jp rv d2"><div class="jh" style="background:#14325a"><small>上級</small><h3>フル伴走</h3><p>御社のパソコンで、AIが作業までこなす</p></div><ul>
+<li>スタンダードのすべて</li><li>御社のパソコンにAIエージェントが常駐</li><li>今お使いの他社ソフト・Excelも画面操作で入力・集計</li><li>部署ごとの確認箱と振り分け</li><li>会議後の自動記録</li><li>毎週の定例と社員研修（伴走6か月）</li></ul>
+<div class="jpr">導入 <b>980,000</b>円（税別）<br>月額 <b>198,000</b>円（税別）<span>構築 約2〜3か月＋伴走6か月</span></div></div>
+</div>
+<div class="jcustom rv"><b>個別対応</b>御社専用のアプリ・ソフトを作り、AIに動かしてもらうこともできます（スタンダード以上。ライトは軽微なものなら）。内容に合わせて個別にお見積りします。</div>
+<p class="note" style="margin-top:16px">※AI社長塾（49,800円（税別））を受講した会社は、受講料を導入費から差し引きます。<br>※月額には、小林塾のソフトに組み込んだAI（請求書の読み取り・当番表で動く処理など）の利用料を含みます。御社でお使いになるAI（Claude・ChatGPTなど）は御社でのご契約となります。すでにお使いの有料サービス（Slack・Google Workspace・販売管理ソフトなど）も御社のご負担のままです。</p>
+<div style="margin-top:28px">{jbtn()}</div>
+</div></section>
+
+<section><div class="wrap">{label("業種別の例","Examples")}<h2 class="t" style="margin-bottom:12px">答え方は、2通りから選べます。</h2>
+<p class="lead" style="margin-bottom:30px">手順や書式のことは<b>AIがそのまま答える</b>。お金・人事・安全に関わることは<b>AIが下書きを作り、管理者が確認してから返す</b>。質問の種類ごとに決められます。</p>
+<div class="jex">{ex}</div>
+</div></section>
+
+<section class="bg2"><div class="wrap">{label("使う技術とつなぐツール","Technology")}<h2 class="t" style="margin-bottom:30px">専門用語も、ひと言で。</h2>
+<table class="tbl rv"><thead><tr><th>言葉</th><th>ひと言でいうと</th></tr></thead><tbody>
+<tr><td><b>RAG（ラグ）</b></td><td>御社の規程・マニュアル・過去の回答を探して、根拠つきで答えるAI</td></tr>
+<tr><td><b>AIエージェント</b></td><td>指示を待たずに、決まった作業を自分で進めるAI</td></tr>
+<tr><td><b>ヒューマン・イン・ザ・ループ</b></td><td>大事なところだけ人が確認・承認する仕組み（確認箱）</td></tr>
+<tr><td><b>当番表</b></td><td>「毎朝8時に請求書の取り込み」など、AIが動く時刻を決めた表</td></tr>
+<tr><td><b>つなぐツール</b></td><td>Gmail・Googleドライブ、Slack・Chatwork・LINE WORKS・LINE公式アカウントなど（Microsoft Teamsはご相談ください）</td></tr>
+</tbody></table></div></section>
+
+<section><div class="wrap">{label("守りの仕組み","Safety")}<h2 class="t" style="margin-bottom:30px">任せる範囲は、社長が決めます。</h2>
+<div class="jsafe">
+<div class="rv"><b>任せる範囲表</b><p>導入時に「AIに任せる／確認してから／AIは触らない」を社長と一緒に決めます。</p></div>
+<div class="rv d1"><b>送る前に必ず確認</b><p>メールの送信や帳簿への登録は、確認箱で承認してから実行します。</p></div>
+<div class="rv d2"><b>送金・削除はさせない</b><p>振込や送金、データの削除はAIにさせません。</p></div>
+<div class="rv d3"><b>記録と停止ボタン</b><p>AIが何をしたかはすべて記録に残り、停止ボタンでいつでも止められます。</p></div>
+</div></div></section>
+
+<section class="bg2"><div class="wrap">
+  <div class="sh rv"><div>{label("導入の流れ","Flow")}<h2 class="t">ご相談から、稼働まで。</h2></div></div>
+  <div class="steps">
+    <div class="st rv"><b>01</b><h3>無料面談（30分）</h3><p>今の事務と、AIに任せたい仕事をうかがいます。AI社長塾からの方もこちらから。</p></div>
+    <div class="st rv d1"><b>02</b><h3>棚卸しと任せる範囲</h3><p>データや規程がどこにあるかを一覧にし、任せる範囲を社長と決めます。</p></div>
+    <div class="st rv d2"><b>03</b><h3>整備と組み込み</h3><p>規程・よくある質問・顧客台帳をAIが読める形に整え、当番表と確認箱を設定します。</p></div>
+    <div class="st rv d3"><b>04</b><h3>試運転・本番</h3><p>全件を確認箱に出して答えを確かめてから本番へ。その後も毎月改善します。</p></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">{label("よくあるご質問","FAQ")}<h2 class="t" style="margin-bottom:30px">よくあるご質問</h2>
+  <details><summary>小林塾のソフト以外は使えませんか。</summary><p>スタンダードは小林塾の業務ソフト（全部入りパス）を使っていただく形で、他社ソフトとはCSVで連携します。今お使いの他社ソフトやExcelをAIに画面操作で動かしてほしい場合は、フル伴走をお選びください。API連携は個別にお見積りします。</p></details>
+  <details><summary>ソフト代は別にかかりますか。</summary><p>小林塾のソフトは月額に含みます（ライトは使う分だけ、スタンダード・フル伴走は全部入りパス）。すでにお使いの他社ソフトや有料サービスは、御社のご契約のままです。</p></details>
+  <details><summary>AIの契約はどうなりますか。</summary><p>小林塾のソフトに組み込んだAIの利用料は月額に含みます。御社の社員の方が使うAI（Claude・ChatGPTなど）や、フル伴走でパソコンに置くAIエージェントは、御社でご契約いただきます。AIはClaudeを標準に、ChatGPTにも対応します。</p></details>
+  <details><summary>うちの会社専用のソフトも作ってもらえますか。</summary><p>はい。スタンダード以上（ライトは軽微なものなら）で、御社専用のアプリ・ソフトを作り、AIに動かしてもらうこともできます。内容に合わせて個別にお見積りします。</p></details>
+  <details><summary>社員が数人の小さな会社でも使えますか。</summary><p>はい。ライトは窓口ひとつから始められ、約2週間で稼働します。まずAI社長塾で社長と社員がAIに慣れてから進める方法もあります。</p></details>
+</div></section>
+
+<section class="bg2"><div class="wrap"><div class="cta-b rv">
+  <div><div class="label" style="color:#F4B48E"><span class="en">Contact</span>導入のご相談</div>
+  <h2 style="margin-top:14px">求人を出しても来ない。<br>だから、AIの事務局を持つ。</h2>
+  <p>まずは30分の無料面談で、AIに任せられる事務を一緒に洗い出します。</p></div>
+  <div class="bt"><a class="btn arw" href="{{{{pre}}}}{JS}">導入の相談をする（無料）</a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
+</div></div></section>"""
+    write("jimukyoku/index.html", page("jimukyoku/index.html", "AI事務局｜御社専用AIの導入・伴走（RAG・AIエージェント）｜有限会社小林塾",
+        "社員の質問にAIが答え、請求書の取り込みや入金の確認をAIが毎朝進める。社長は確認箱で承認するだけ。ライト（導入198,000円＋月額29,800円・税別）から、スタンダード・フル伴走まで。", jim, "jimukyoku/", extra_head=JSTYLE))
 
     # ---- 障害福祉 法定研修動画パック ----
     KS = "contact.html?s=" + urllib.request.quote("障害福祉の法定研修動画パック")
@@ -722,7 +858,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p><b>AI事務局</b>は、この無料ツール集のソフトを使って、AIが毎日の事務を自動で進めるサービスです。AIが処理した結果が「確認箱」に並び、社長は見て承認するだけで事務が進みます。</p>
 <ul><li>メールで届いた請求書・領収書の添付を読み取り、帳簿（法人ひとり経理・申告ナビ）に入れる候補を作る</li><li>給与を振り込む前に、先月との差を点検し、気になる人だけを知らせる</li><li>入金が遅れている相手への確認文や、口コミへの返信案を下書きする</li><li>算定基礎届・年末調整・償却資産など、届出の期限と準備を知らせる</li></ul>
 <p style="margin-top:14px">御社の規程や業務の流れをAIが読める形に整えるところから、私たちが一緒に作ります。導入198,000円＋月額29,800円（税別）から。AI社長塾を受講した会社は、受講料を導入費から差し引きます。</p>
-<div class="tjm-btns"><a class="tl-more" href="{{{{pre}}}}services.html#jimukyoku">料金とプランを見る</a><a class="tl-go" data-tool="AI事務局" href="{line_msg("AI事務局の導入を相談したい")}" target="_blank" rel="noopener">{LINE_SVG}LINEで相談する</a></div></div></div></section>"""
+<div class="tjm-btns"><a class="tl-more" href="{{{{pre}}}}jimukyoku/">くわしく見る（動画・料金）</a><a class="tl-go" data-tool="AI事務局" href="{line_msg("AI事務局の導入を相談したい")}" target="_blank" rel="noopener">{LINE_SVG}LINEで相談する</a></div></div></div></section>"""
     nt = sum(len(c["items"]) for c in TOOLS)
     cats = "".join(f'<section class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
     tools = f"""
@@ -928,7 +1064,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kenshu/", "shachojuku/", "tools/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kenshu/", "shachojuku/", "tools/", "jimukyoku/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
