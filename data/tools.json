@@ -119,7 +119,35 @@
     "for": "ネットショップ",
     "desc": "Amazon・楽天・Yahoo!・メルカリShopsの注文をまとめて取り込み、佐川・ヤマト・クリックポストの送り状データ、出荷通知、出荷台帳と日々の売上・粗利までつくります。",
     "img": "ec-hassou.jpg",
-    "who": "ネットショップ向け"
+    "who": "ネットショップ向け",
+    "pricing": {
+     "plans": {
+      "入門": {
+       "annual": 19800,
+       "annual_pages": 2000
+      },
+      "標準": {
+       "monthly": 2980,
+       "annual": 29800,
+       "monthly_pages": 500,
+       "annual_pages": 6000
+      },
+      "上位": {
+       "monthly": 4980,
+       "annual": 49800,
+       "monthly_pages": 1000,
+       "annual_pages": 12000
+      },
+      "追加パック": {
+       "pack_price": 1980,
+       "pack_pages": 1000
+      },
+      "大口": {
+       "over_monthly_orders": 3000
+      }
+     },
+     "pass_plan": "標準"
+    }
    }
   ]
  },

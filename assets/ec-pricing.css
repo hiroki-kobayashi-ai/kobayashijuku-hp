@@ -1,0 +1,16 @@
+.ec-pricing { padding: clamp(24px, 5vw, 64px) 0; }
+.ec-inner { width: min(100% - 32px, 880px); margin-inline: auto; }
+.ec-pricing h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; }
+.ec-pricing h2 small { padding: 4px 12px; border-radius: 20px; background: #f7e8d8; color: #663915; font-size: 14px; }
+.ec-pricing p { margin: 16px 0; line-height: 1.8; }
+.ec-pricing .ec-limit { padding: 14px 18px; background: #f8f2ea; border-left: 4px solid #ab4a26; color: #33281e; }
+.ec-pricing table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(14px, 1.4vw, 17px); }
+.ec-pricing th, .ec-pricing td { padding: 12px clamp(6px, 1.3vw, 18px); border-bottom: 1px solid #ded9d4; text-align: left; line-height: 1.6; }
+.ec-pricing thead { background: #16233b; color: white; }
+.ec-pricing tbody th { background: #f8f5f0; }
+.ec-pricing tbody small { display: block; font-size: .85em; font-weight: 500; }
+.ec-pricing td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 520px) {
+  .ec-inner { width: calc(100% - 24px); }
+  .ec-pricing tbody th { min-width: 6em; }
+}
