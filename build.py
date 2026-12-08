@@ -698,7 +698,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 障害福祉の法定研修動画パック</div>{label("障害福祉事業所の方へ","Training")}
 <h1>法定研修を、<br>スマホで「見るだけ」に。</h1>
 <p>虐待防止・身体拘束等の適正化・感染症・業務継続計画（BCP）。年1回以上の研修を、約5分の動画4本と、自動でたまる受講記録でまとめて準備します。</p>
-<div class="nums" style="margin-top:34px"><div class="num hot"><b>4,900<small>円（税別）</small></b><em>4テーマ・1事業所の買い切り<br>通常9,800円。2027年1月31日お申し込み分まで</em></div><div class="num"><b>約5<small>分×4本</small></b><em>職員が各自のスマホで、空いた時間に</em></div><div class="num"><b>0<small>枚</small></b><em>出席簿の手書き。受講記録は自動で一覧に</em></div><div class="num"><b>約5<small>営業日</small></b><em>お振込み確認後、事業所名入りで納品</em></div></div>
+<div class="nums" style="margin-top:34px"><div class="num hot"><b>4,900<small>円（税別）</small></b><em>4テーマ・1事業所の買い切り<br>通常9,800円。2027年1月31日お申し込み分まで</em></div><div class="num"><b>約5<small>分×4本</small></b><em>職員が各自のスマホで、空いた時間に</em></div><div class="num"><b>0<small>枚</small></b><em>出席簿の手書き。受講記録は自動で一覧に</em></div><div class="num"><b>490<small>円</small></b><em>職員10名なら、1人あたり（税別）<br>人数が増えても料金は同じ</em></div></div>
 <div class="cta" style="margin-top:30px">{kbtn()}<span style="font-size:13px;opacity:.85">お申し込みはメール1通で完了・お振込み確認後 約5営業日で納品</span></div>
 <span class="en">Training</span></div></div>
 
@@ -714,11 +714,45 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <tr><td>受講記録の一覧<span class="sub">氏名・受講日時・点数が自動でたまり、まだ見ていない職員も分かります</span></td><td class="y">自動</td></tr>
 <tr><td>法定要件の対応表<span class="sub">「必ずやること」と、動画のどこで扱うか、事業所で足すことを1枚に</span></td><td class="y">テーマごと</td></tr>
 <tr><td>印刷用の資料<span class="sub">配布資料・紙の確認テスト・受講記録シート・委員会の議事録ひな型・研修記録ファイルの表紙</span></td><td class="y">PDF</td></tr>
+<tr><td>指針・BCPのひな形（記入例つき）<span class="sub">虐待防止のための指針／身体拘束等の適正化のための指針／感染症の予防及びまん延の防止のための指針／業務継続計画（BCP）。基準に沿った記入例が入ったWordなので、事業所名と体制を直すだけで使えます</span></td><td class="y">4種・Word</td></tr>
+<tr><td>委員会・訓練の記録ひな形<span class="sub">虐待防止委員会／身体拘束適正化検討委員会／感染対策委員会の議事録、BCPの研修・訓練記録</span></td><td class="y">4種</td></tr>
+<tr><td>ご利用マニュアル<span class="sub">管理者向け（受け取り方・受講記録の見方）と、職員向け（QRからの受け方）</span></td><td class="y">2冊</td></tr>
 <tr><td>事業所名入り<span class="sub">動画の最後の画面と資料に、貴事業所の名前が入ります</span></td><td class="y">標準</td></tr>
 </tbody></table>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
 
-<section><div class="wrap">{label("法定研修の決まり","Rules")}<h2 class="t" style="margin-bottom:20px">回数と記録が、決まりのポイントです。</h2>
+<section><div class="wrap">{label("準備はいりません","No prep")}<h2 class="t" style="margin-bottom:34px">講師も、資料づくりも、集合も、いりません。</h2>
+<table class="tbl rv"><thead><tr><th>これまで</th><th style="text-align:right">このパックなら</th></tr></thead><tbody>
+<tr><td>講師役の職員が、法令を調べて資料を作る</td><td class="y">動画と配布資料がそろっています</td></tr>
+<tr><td>シフトを調整して、全員を集める</td><td class="y">各自のスマホで、空いた時間に約5分</td></tr>
+<tr><td>出席簿を回して、名前を書いてもらう</td><td class="y">確認テストに答えると受講記録が自動で</td></tr>
+<tr><td>指針・委員会の議事録・訓練の記録を一から作る</td><td class="y">記入例つきのひな形をお渡しします</td></tr>
+<tr><td>監査の前に、書類を探してまとめる</td><td class="y">表紙・対応表・記録が1冊にそろいます</td></tr>
+</tbody></table></div></section>
+
+<section class="bg2"><div class="wrap">{label("1人あたりの費用","Per person")}<h2 class="t" style="margin-bottom:20px">職員が多いほど、1人あたりは安くなります。</h2>
+<p class="lead" style="margin-bottom:30px">料金は1事業所の買い切りです。職員が何人でも、月額はかかりません。</p>
+<table class="tbl rv"><thead><tr><th>職員数</th><th>1人あたり（今だけ4,900円の場合）</th><th style="text-align:right">1人あたり（通常9,800円の場合）</th></tr></thead><tbody>
+<tr><td>5名</td><td>980円</td><td class="y">1,960円</td></tr>
+<tr><td>10名</td><td>490円</td><td class="y">980円</td></tr>
+<tr><td>20名</td><td>245円</td><td class="y">490円</td></tr>
+<tr><td>30名</td><td>163円</td><td class="y">327円</td></tr>
+</tbody></table>
+<p class="note">金額はすべて税別。1円未満は切り捨て。月額制のeラーニング（例：1人月500円）なら、職員10名で年60,000円（税別）ほどかかります。</p>
+<div style="margin-top:30px">{kbtn()}</div></div></section>
+
+<section><div class="wrap">{label("義務ごとにそろうもの","Checklist")}<h2 class="t" style="margin-bottom:20px">研修・委員会・指針・訓練。<br>テーマごとに、必要な書類がそろいます。</h2>
+<p class="lead" style="margin-bottom:30px">4つのテーマは、研修だけでなく、委員会・指針・訓練なども求められています。このパックで用意できるものを、テーマごとにまとめました。</p>
+<table class="tbl rv"><thead><tr><th>テーマ</th><th>研修</th><th>委員会</th><th>指針・計画</th><th style="text-align:right">訓練・記録</th></tr></thead><tbody>
+<tr><td>虐待防止</td><td>動画・配布資料・確認テスト</td><td>虐待防止委員会の議事録ひな形</td><td>指針の記入例（Word）</td><td class="y">受講記録・記録ファイル表紙</td></tr>
+<tr><td>身体拘束等の適正化</td><td>動画・配布資料・確認テスト</td><td>身体拘束適正化検討委員会の議事録ひな形</td><td>指針の記入例（Word）</td><td class="y">受講記録・記録ファイル表紙</td></tr>
+<tr><td>感染症の予防とまん延防止</td><td>動画・配布資料・確認テスト</td><td>感染対策委員会の議事録ひな形</td><td>指針の記入例（Word）</td><td class="y">受講記録・訓練は対応表でご案内</td></tr>
+<tr><td>業務継続計画（BCP）</td><td>動画・配布資料・確認テスト</td><td>—</td><td>BCPの記入例（Word）</td><td class="y">研修・訓練記録ひな形</td></tr>
+</tbody></table>
+<p class="note">委員会の開催や訓練の実施、指針の事業所に合わせた手直しは、事業所で行っていただく部分です。何をいつすればよいかは、テーマごとの対応表でご案内します。</p>
+<div style="margin-top:30px">{kbtn()}</div></div></section>
+
+<section class="bg2"><div class="wrap">{label("法定研修の決まり","Rules")}<h2 class="t" style="margin-bottom:20px">回数と記録が、決まりのポイントです。</h2>
 <p class="lead" style="margin-bottom:30px">障害福祉サービスの研修は、テーマごとに「年1回以上」と「新しく職員を採用したとき」に行い、内容（参加者の名簿・資料）を記録しておくことが求められています。<sup>※1</sup></p>
 <table class="tbl rv"><thead><tr><th>決まり</th><th style="text-align:right">このパックでは</th></tr></thead><tbody>
 <tr><td>年1回以上の研修<span class="sub">回数が多い自治体・サービスは、その決まりに合わせます</span></td><td class="y">何度でも視聴可</td></tr>
@@ -729,17 +763,19 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p class="note">※1 研修の目的・回数・記録については、<a href="https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000051/51035/02_siryou_gyakutai.pdf" target="_blank" rel="noopener">枚方市の集団指導資料</a>、<a href="https://www.pref.wakayama.lg.jp/prefg/040400/groupsidou_d/fil/file120.pdf" target="_blank" rel="noopener">和歌山県の留意事項</a>などによります。詳しい回数は自治体・サービスの種類により異なるため、所管の自治体の資料もご確認ください。<br>※2 事業所ごとの指針の確認や、委員会での研修計画の承認は、事業所で行っていただく部分です。対応表で、何をすればよいかをご案内します。</p>
 </div></section>
 
-<section class="bg2"><div class="wrap">{label("ほかの教材との違い","Compare")}<h2 class="t" style="margin-bottom:34px">見せて終わり、にしない。</h2>
+<section><div class="wrap">{label("ほかの教材との違い","Compare")}<h2 class="t" style="margin-bottom:34px">見せて終わり、にしない。</h2>
 <table class="tbl rv"><thead><tr><th>比べるところ</th><th>一般的な研修DVD・動画</th><th style="text-align:right">このパック</th></tr></thead><tbody>
 <tr><td>受講の記録</td><td>事業所で出席簿を作る</td><td class="y">スマホで答えると自動で一覧に</td></tr>
 <tr><td>最後まで見た証拠</td><td>なし</td><td class="y">動画の最後のキーワードで確認</td></tr>
 <tr><td>見ていない職員</td><td>管理者が数える</td><td class="y">一覧で分かる</td></tr>
 <tr><td>監査で出す書類</td><td>自分でまとめる</td><td class="y">表紙・目次・記録がそろう</td></tr>
 <tr><td>事業所名</td><td>入らない</td><td class="y">最後の画面と資料に入る</td></tr>
+<tr><td>指針・委員会・訓練の書類</td><td>別に用意する</td><td class="y">記入例つきのひな形つき</td></tr>
+<tr><td>料金</td><td>月額・人数ごとが多い</td><td class="y">1事業所の買い切り</td></tr>
 </tbody></table>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
 
-<section><div class="wrap">
+<section class="bg2"><div class="wrap">
   <div class="sh rv"><div>{label("お申し込みの流れ","Flow")}<h2 class="t">メール1通から、約5営業日で。</h2></div></div>
   <div class="steps">
     <div class="st rv"><b>01</b><h3>お申し込み</h3><p>事業所名と、ご担当者さまのお名前・連絡先をお送りください。</p></div>
@@ -750,7 +786,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <div style="margin-top:34px">{kbtn()}</div>
 </div></section>
 
-<section class="bg2 faq"><div class="wrap">{label("よくあるご質問","FAQ")}<h2 class="t" style="margin-bottom:30px">よくあるご質問</h2>
+<section class="faq"><div class="wrap">{label("よくあるご質問","FAQ")}<h2 class="t" style="margin-bottom:30px">よくあるご質問</h2>
   <details><summary>動画を見るだけで、法定研修をしたことになりますか。</summary><p>研修の回数と記録は、このパックの動画と受講記録で残せます。あわせて、事業所の指針の確認など、事業所で行っていただく部分を対応表でご案内します。</p></details>
   <details><summary>1本約5分で足りますか。</summary><p>今回調べた自治体の資料では、研修の時間についての決まりは見当たりませんでした。求められているのは、回数・新規採用時の実施・記録です。短いので、忙しい現場でも全員が見やすい長さにしています。</p></details>
   <details><summary>スマホを持っていない職員がいます。</summary><p>事業所のパソコンやタブレットでも見られます。紙の確認テストと受講記録シートもお付けします。</p></details>
@@ -764,7 +800,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <div class="bt"><a class="btn arw" href="{{{{pre}}}}{KS}">お申し込み・お問い合わせ</a><a class="tel" href="mailto:info@kobayashijuku.co.jp?subject=%E6%B3%95%E5%AE%9A%E7%A0%94%E4%BF%AE%E5%8B%95%E7%94%BB%E3%83%91%E3%83%83%E3%82%AF%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">info@kobayashijuku.co.jp<small>メールでもお申し込みいただけます</small></a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
 </div></div></section>"""
     write("kenshu/index.html", page("kenshu/index.html", "障害福祉の法定研修動画パック｜有限会社小林塾",
-        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画4本（各約5分）と、スマホの確認テスト・自動の受講記録・法定要件の対応表。4テーマ9,800円（税別）、2027年1月31日お申し込み分まで4,900円（税別）。", kenshu))
+        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画4本（各約5分）と、スマホの確認テスト・自動の受講記録・法定要件の対応表、指針・BCP・委員会議事録のひな形（記入例つき）。準備不要・1事業所の買い切り。4テーマ9,800円（税別）、2027年1月31日お申し込み分まで4,900円（税別）。", kenshu))
 
     # ---- 無料ツール集（2026-12-04）：見本画面は誰でも見られる。使うのはLINEで友だち登録→使いたいツールを送ってもらってから ----
     LINE_ID = "@946zxquu"
