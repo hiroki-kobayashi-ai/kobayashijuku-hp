@@ -315,7 +315,7 @@ def ec_pricing_section():
             cost, quota = ["個別見積"], ["—"]
         rows.append(f'<tr><th scope="row">{name}</th><td>{"<br>".join(cost)}</td><td>{"<br>".join(quota)}</td></tr>')
     return f'''<section class="ec-pricing" id="pricing" aria-labelledby="ec-pricing-title"><div class="ec-inner">
-      <h2 id="ec-pricing-title">有料版の料金 <small>近日公開</small></h2>
+      <h2 id="ec-pricing-title">有料版の料金</h2>
       <p>納品書・注文伝票を入れるだけで、AIが読み取り、送り状・発送通知・会計・電子取引の保存まで仕上がります。</p>
       <p class="ec-limit"><strong>CSVの取り込み・手入力は、どのプランでも無制限です。枚数の上限があるのはAIの読み取りだけです。</strong></p>
       <table aria-labelledby="ec-pricing-title"><thead><tr><th scope="col">プラン</th><th scope="col">料金</th><th scope="col">AI読み取り</th></tr></thead>
@@ -643,7 +643,8 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         return line_msg(t["name"] + "を使いたい")
     def pro_box(t):
         pr = t["pro"]
-        return (f'<div class="tl-pro"><p class="tl-pro-h">{esc(pr.get("head") or "有料版なら、申請書づくりまで")}<span>{esc(pr["price"])}</span></p><ul>'
+        price = ec_card_price() if t["name"] == "EC発送アシスト" else pr["price"]
+        return (f'<div class="tl-pro"><p class="tl-pro-h">{esc(pr.get("head") or "有料版なら、申請書づくりまで")}<span>{esc(price)}</span></p><ul>'
                 + "".join(f'<li>{esc(x)}</li>' for x in pr["points"]) + '</ul></div>')
     def tslug(t):
         return t["img"].rsplit(".", 1)[0]
@@ -659,8 +660,6 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         if t.get("pro"):
             return (head + pro_box(t) + '<div class="tl-btns">' + more + want + '無料版を使いたい</a>'
                     f'<a class="tl-pro-go" data-tool="{esc(t["name"])}" href="{esc(t["pro"]["url"])}" target="_blank" rel="noopener">有料版を申し込む</a></div></div></div>')
-        if t["name"] == "EC発送アシスト":
-            head += f'<div class="tl-pro"><p class="tl-pro-h">{ec_card_price()} <span>近日公開</span></p></div>'
         return head + '<div class="tl-btns">' + more + want + 'このツールを使いたい</a></div></div></div>'
     # ---- 一覧の上に「集客の目玉」と「お悩み・業種から選ぶ」を足す（2026-12-06 小林さん承認。一覧はそのまま残す） ----
     tbyname = {t["name"]: t for c in TOOLS for t in c["items"]}
