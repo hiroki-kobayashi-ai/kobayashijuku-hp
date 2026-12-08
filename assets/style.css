@@ -424,3 +424,19 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 .hero-v{align-self:center}.hero-v .vd{width:100%}.hero-v .vd.wide .th{aspect-ratio:16/9;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}.hero-v .tt{color:#DDE3EC}
 .vd.wide .th{aspect-ratio:16/9}
 @media(max-width:900px){.two-g{grid-template-columns:1fr}.two-ar{transform:rotate(90deg);height:40px}}
+
+/* 研修動画パック 申込フォーム（2026-12-08） */
+.kf{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.kf-g{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.kf label{display:block;font-size:14px;font-weight:500}
+.kf label em{font-style:normal;font-size:11px;color:#fff;background:#d4603a;border-radius:3px;padding:1px 6px;margin-left:8px}
+.kf input,.kf select,.kf textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;border:1px solid #c9ced6;border-radius:6px;font:inherit;font-size:15px;background:#fff;box-sizing:border-box}
+.kf input:focus,.kf select:focus,.kf textarea:focus{outline:2px solid #e8a33d;border-color:#e8a33d}
+.kf-w{margin-top:18px}
+.kf-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}
+.kf .kf-c{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-weight:400}
+.kf .kf-c input{width:auto;margin:0}
+.kf-p{font-size:14px;margin:6px 0 18px}
+.kf-m{margin-top:12px;font-size:14px}.kf-m.ng{color:#c0392b}
+.kf-ok{padding:10px 4px}.kf-ok b{font-size:18px;display:block;margin-bottom:8px}
+@media(max-width:760px){.kf{padding:20px}.kf-g{grid-template-columns:1fr}}

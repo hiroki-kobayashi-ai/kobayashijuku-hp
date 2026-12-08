@@ -20,6 +20,8 @@ WORKS = json.load(open(D("data/works.json"), encoding="utf-8"))
 TOOLS = json.load(open(D("data/tools.json"), encoding="utf-8"))
 TOOL_PAGES = json.load(open(D("data/tool_pages.json"), encoding="utf-8"))
 # 配信停止の受付（Google Apps Script「配信停止ワンクリック受付」）。停止ページのボタンからここへ渡す
+KENSHU_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc4FPcE27VcJZc3EBrnrPLHBOFdlMI2JYNULoJR8luGvZJ-bQ/formResponse"  # 研修動画パック申込（Googleフォーム。回答は「研修動画パック 申込台帳」、info@に通知）
+KENSHU_ENTRY = "office:986059278,corp:508472672,service:271511105,staff:443478163,name:1969556201,mail:1740414534,tel:912001286,billto:1116768584,note:1989813311,page:85261896"
 STOP_GAS = "https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec"
 BASE = SITE["url"].rstrip("/") + "/"
 DRAMA = "https://drama.lasalle2023.com/"
@@ -693,11 +695,11 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 
     # ---- 障害福祉 法定研修動画パック ----
     KS = "contact.html?s=" + urllib.request.quote("障害福祉の法定研修動画パック")
-    kbtn = lambda t="お申し込み・お問い合わせ": f'<a class="btn arw" href="{{{{pre}}}}{KS}">{t}</a>'
+    kbtn = lambda t="お申し込みフォームへ": '<a class="btn arw" href="#order">' + t + '</a>'
     kenshu = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 障害福祉の法定研修動画パック</div>{label("障害福祉事業所の方へ","Training")}
 <h1>法定研修を、<br>スマホで「見るだけ」に。</h1>
-<p>虐待防止・身体拘束等の適正化・感染症・業務継続計画（BCP）。年1回以上の研修を、約5分の動画4本と、自動でたまる受講記録でまとめて準備します。</p>
+<p>虐待防止・身体拘束等の適正化・感染症・業務継続計画（BCP）。報酬の減算につながる4つのテーマの研修を、約5分の動画4本と、自動でたまる受講記録でまとめて準備します。</p>
 <div class="nums" style="margin-top:34px"><div class="num hot"><b>4,900<small>円（税別）</small></b><em>4テーマ・1事業所の買い切り<br>通常9,800円。2027年1月31日お申し込み分まで</em></div><div class="num"><b>約5<small>分×4本</small></b><em>職員が各自のスマホで、空いた時間に</em></div><div class="num"><b>0<small>枚</small></b><em>出席簿の手書き。受講記録は自動で一覧に</em></div><div class="num"><b>490<small>円</small></b><em>職員10名なら、1人あたり（税別）<br>人数が増えても料金は同じ</em></div></div>
 <div class="cta" style="margin-top:30px">{kbtn()}<span style="font-size:13px;opacity:.85">お申し込みはメール1通で完了・お振込み確認後 約5営業日で納品</span></div>
 <span class="en">Training</span></div></div>
@@ -741,8 +743,8 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p class="note">金額はすべて税別。1円未満は切り捨て。月額制のeラーニング（例：1人月500円）なら、職員10名で年60,000円（税別）ほどかかります。</p>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
 
-<section><div class="wrap">{label("義務ごとにそろうもの","Checklist")}<h2 class="t" style="margin-bottom:20px">研修・委員会・指針・訓練。<br>テーマごとに、必要な書類がそろいます。</h2>
-<p class="lead" style="margin-bottom:30px">4つのテーマは、研修だけでなく、委員会・指針・訓練なども求められています。このパックで用意できるものを、テーマごとにまとめました。</p>
+<section><div class="wrap">{label("義務ごとにそろうもの","Checklist")}<h2 class="t" style="margin-bottom:20px">減算対策の4テーマ。<br>研修・委員会・指針・訓練の書類がそろいます。</h2>
+<p class="lead" style="margin-bottom:30px">虐待防止・身体拘束等の適正化・感染症・BCPの4つは、取り組みが足りないと報酬の減算の対象になるテーマです。研修だけでなく、委員会・指針・訓練なども求められています。このパックで用意できるものを、テーマごとにまとめました。</p>
 <table class="tbl rv"><thead><tr><th>テーマ</th><th>研修</th><th>委員会</th><th>指針・計画</th><th style="text-align:right">訓練・記録</th></tr></thead><tbody>
 <tr><td>虐待防止</td><td>動画・配布資料・確認テスト</td><td>虐待防止委員会の議事録ひな形</td><td>指針の記入例（Word）</td><td class="y">受講記録・記録ファイル表紙</td></tr>
 <tr><td>身体拘束等の適正化</td><td>動画・配布資料・確認テスト</td><td>身体拘束適正化検討委員会の議事録ひな形</td><td>指針の記入例（Word）</td><td class="y">受講記録・記録ファイル表紙</td></tr>
@@ -775,10 +777,31 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 </tbody></table>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
 
+<section id="order"><div class="wrap">{label("お申し込みフォーム","Order form")}<h2 class="t" style="margin-bottom:14px">このページから、そのままお申し込みいただけます。</h2>
+<p class="lead" style="margin-bottom:30px">送信後、当社からご請求書をメールでお送りします。お振込みの確認後、約5営業日で納品します。</p>
+<form class="kf rv" id="kform" novalidate>
+<div class="kf-g"><label>事業所名<em>必須</em><input name="office" required maxlength="100" placeholder="例：グループホーム ひかり"></label>
+<label>法人名<input name="corp" maxlength="100" placeholder="例：株式会社〇〇"></label>
+<label>サービスの種類<select name="service"><option value="">選んでください</option><option>共同生活援助（グループホーム）</option><option>生活介護</option><option>就労継続支援A型</option><option>就労継続支援B型</option><option>就労移行支援</option><option>居宅介護・重度訪問介護</option><option>放課後等デイサービス</option><option>児童発達支援</option><option>短期入所</option><option>施設入所支援</option><option>相談支援</option><option>その他</option></select></label>
+<label>職員数（おおよそ）<input name="staff" maxlength="20" placeholder="例：12名"></label>
+<label>ご担当者名<em>必須</em><input name="name" required maxlength="60" placeholder="例：山田 花子"></label>
+<label>メールアドレス<em>必須</em><input name="mail" type="email" required maxlength="120" placeholder="例：info@example.jp"></label>
+<label>電話番号<input name="tel" type="tel" maxlength="30" placeholder="例：011-000-0000"></label>
+<label>請求書の宛名<input name="billto" maxlength="100" placeholder="空欄なら法人名・事業所名で作成します"></label></div>
+<label class="kf-w">ご要望・ご質問<textarea name="note" rows="4" maxlength="1000" placeholder="複数の事業所でのお申し込み、年2回の研修が必要など、何でもお書きください"></textarea></label>
+<input name="website" class="kf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="kf-c"><input type="checkbox" id="kagree" required> <a href="{{{{pre}}}}privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</label>
+<p class="kf-p">4テーマ・1事業所 <b>9,800円 → 4,900円（税別）</b>（2027年1月31日お申し込み分まで）</p>
+<button class="btn arw" type="submit" id="ksend">この内容で申し込む</button>
+<p class="kf-m" id="kmsg" role="status"></p>
+</form>
+<script>(function(){{var f=document.getElementById("kform"),m=document.getElementById("kmsg"),b=document.getElementById("ksend");f.addEventListener("submit",function(e){{e.preventDefault();m.className="kf-m";if(!f.office.value.trim()||!f.name.value.trim()||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(f.mail.value.trim())){{m.textContent="事業所名・ご担当者名・メールアドレスをご入力ください。";m.className="kf-m ng";return;}}if(f.website.value){{f.innerHTML="<p>送信しました。</p>";return;}}if(!document.getElementById("kagree").checked){{m.textContent="個人情報の取り扱いへの同意にチェックをお願いします。";m.className="kf-m ng";return;}}var d=new URLSearchParams(),fd=new FormData(f);fd.set("page",location.href);"{KENSHU_ENTRY}".split(",").forEach(function(x){{var k=x.split(":");d.append("entry."+k[1],fd.get(k[0])||"")}});b.disabled=true;b.textContent="送信しています…";fetch("{KENSHU_FORM}",{{method:"POST",mode:"no-cors",body:d}}).then(function(){{try{{if(window.gtag)gtag("event","generate_lead",{{form:"kenshu"}})}}catch(x){{}}f.innerHTML='<div class="kf-ok"><b>お申し込みを受け付けました。</b><p>ご入力のメールアドレスに、当社から1営業日以内にご請求書をお送りします。届かない場合は info@kobayashijuku.co.jp または 050-3696-4531 までご連絡ください。</p></div>';}}).catch(function(){{b.disabled=false;b.textContent="この内容で申し込む";m.textContent="送信できませんでした。お手数ですが info@kobayashijuku.co.jp へメールでお申し込みください。";m.className="kf-m ng";}});}});}})();</script>
+</div></section>
+
 <section class="bg2"><div class="wrap">
-  <div class="sh rv"><div>{label("お申し込みの流れ","Flow")}<h2 class="t">メール1通から、約5営業日で。</h2></div></div>
+  <div class="sh rv"><div>{label("お申し込みの流れ","Flow")}<h2 class="t">フォーム送信から、約5営業日で。</h2></div></div>
   <div class="steps">
-    <div class="st rv"><b>01</b><h3>お申し込み</h3><p>事業所名と、ご担当者さまのお名前・連絡先をお送りください。</p></div>
+    <div class="st rv"><b>01</b><h3>お申し込み</h3><p>このページのフォームか、メール・お電話でお申し込みください。</p></div>
     <div class="st rv d1"><b>02</b><h3>ご請求書</h3><p>当社からご請求書をメールでお送りします。</p></div>
     <div class="st rv d2"><b>03</b><h3>お振込み</h3><p>銀行振込です。お振込みを確認してから制作に入ります。</p></div>
     <div class="st rv d3"><b>04</b><h3>納品</h3><p>約5営業日で、事業所名入りの動画・受講ページ・資料をお届けします。</p></div>
