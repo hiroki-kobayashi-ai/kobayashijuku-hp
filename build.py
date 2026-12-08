@@ -641,6 +641,10 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
         if m and m.group(1) in FREE_WEB_IDS:
             return f"https://app.kobayashijuku.co.jp/free/{m.group(1)}/?src={src}"
         return line_msg(t["name"] + "を使いたい")
+    def free_note(t):
+        if free_url(t).startswith("https://app."):
+            return "無料版は、LINEで小林塾を友だち登録すると、あいさつメッセージに「合言葉」が届きます。「無料版を使いたい」から開いて合言葉を入れると、ブラウザですぐお使いいただけます（いまはお一人さま1本限定です）。"
+        return f"無料版は、LINEで友だち登録のあと「{esc(t['name'])}を使いたい」と送っていただくと、使い方とファイルをお送りします（いまはお一人さま1本限定です）。"
     def pro_box(t):
         pr = t["pro"]
         price = ec_card_price() if t["name"] == "EC発送アシスト" else pr["price"]
@@ -725,9 +729,9 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 無料ツール集</div>{label("無料でお使いいただけます","Free tools")}
 <h1>経理も、集客も、書類づくりも。<br>約30本の無料ツール集</h1>
 <p>集客・経理・申告・給与・建設業・補助金・保険・相続まで。有料ソフトと同じ水準を目指して作った、当社の業務ツールです。見本画面はどなたでもご覧いただけます。</p>
-<div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>使いたいツールの名前を送る</div><div><b>3</b>使い方とファイルをお送りします</div></div>
+<div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>あいさつメッセージで「合言葉」が届く</div><div><b>3</b>「無料版を使いたい」から開いて、合言葉を入れるとすぐ使えます</div></div>
 <p class="tl-limit rv">いまはお好きな<b>1本</b>をお選びください（<b>お一人さま1本限定</b>）</p>
-<div class="cta" style="margin-top:26px"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「このツールを使いたい」を押すと、ツール名入りのメッセージが開きます</span></div>
+<div class="cta" style="margin-top:26px"><a class="btn lnb" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_SVG}LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「無料版を使いたい」から、ブラウザですぐ開けます（インストール不要）</span></div>
 <span class="en">Tools</span></div></div>
 {feature}
 {cats}
@@ -755,7 +759,7 @@ document.querySelectorAll('a[href*="line.me/R/ti/p/"]').forEach(function(a){{a.a
 document.querySelectorAll("a.pk-t").forEach(function(a){{a.addEventListener("click",function(){{try{{if(window.gtag)gtag("event","tool_detail_click",{{tool:a.getAttribute("data-tool")||"",from:"pick"}})}}catch(e){{}}}});}});}})();</script>
 <script>(function(){{var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
 function show(t){{document.getElementById("tlmt").textContent=t?"「"+t+"を使いたい」":"「使いたいツールの名前」";m.classList.add("on");}}
-document.querySelectorAll('a.tl-go:not(.tl-paid-go), a[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();show(a.getAttribute("data-tool"));}});}});
+document.querySelectorAll('a[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();show(a.getAttribute("data-tool"));}});}});
 m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");}});}})();</script>"""
     tstyle = """<style>
 .tl-how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:760px}.tl-how div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}.tl-how b{display:block;color:#F4B48E;font-size:20px}
@@ -826,10 +830,10 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
                 plan = (f'<section class="bg2"><div class="wrap">{label("無料版と有料版","Plans")}<h2 class="t" style="margin:12px 0 10px">まずは無料版で。手間を減らしたくなったら有料版へ。</h2>'
                         f'<p style="margin:0 0 22px;color:var(--ink2)">{esc(pro.get("head") or "")}。PCとスマホで同じデータを使え、ご自身のGoogleドライブに保存されます。<b>ご契約1つで、ご本人を含め3人まで</b>（社員の方など）同じ料金でお使いいただけます。</p>'
                         f'<div style="overflow-x:auto"><table class="td-tb"><thead><tr><th>できること</th><th>無料版</th><th class="pro">有料版</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                        f'{ctas()}<p class="td-note">無料版は、LINEで友だち登録のあと「{esc(t["name"])}を使いたい」と送っていただくと、使い方とファイルをお送りします（いまはお一人さま1本限定です）。有料版はブラウザで使え、お申し込み後すぐにご利用いただけます。</p></div></section>')
+                        f'{ctas()}<p class="td-note">{free_note(t)}有料版はブラウザで使え、お申し込み後すぐにご利用いただけます。</p></div></section>')
             else:
                 plan = (f'<section class="bg2"><div class="wrap">{label("ご利用の方法","How to start")}<h2 class="t" style="margin:12px 0 10px">無料でお使いいただけます。</h2>'
-                        f'<p style="margin:0;color:var(--ink2)">LINEで友だち登録のあと「{esc(t["name"])}を使いたい」と送ってください。使い方とファイルをお送りします（いまはお一人さま1本限定です）。AI機能つきの有料版も準備しています。</p>{ctas()}</div></section>')
+                        f'<p style="margin:0;color:var(--ink2)">{free_note(t)}AI機能つきの有料版も準備しています。</p>{ctas()}</div></section>')
             market = (f'<section><div class="wrap">{label("費用の目安","Price")}<h2 class="t" style="margin:12px 0 18px">同じ種類のソフト・サービスとくらべて</h2>'
                       f'<div class="td-mk rv">{esc(pg["market"])}<br><b>{esc(t["name"])}は、' + (f'無料版から始められ、有料版でも{esc(pro["price"])}です。' if pro else '無料でお使いいただけます。') +
                       '</b>当社の業務で実際に使うことを前提に、市販の有料ソフトと同じ水準の使いやすさを目指して作っています。</div></div></section>') if pg.get("market") else ""
@@ -860,7 +864,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_want_click",{{tool:a.getAttribute("data-tool")||"",from:"detail"}});}});}});
 document.querySelectorAll("a.tl-pro-go").forEach(function(a){{a.addEventListener("click",function(){{ev("tool_pro_click",{{tool:a.getAttribute("data-tool")||"",from:"detail"}});}});}});
 var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
-document.querySelectorAll("a.tl-go").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();document.getElementById("tlmt").textContent="「"+a.getAttribute("data-tool")+"を使いたい」";m.classList.add("on");}});}});
+document.querySelectorAll('a.tl-go[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();document.getElementById("tlmt").textContent="「"+a.getAttribute("data-tool")+"を使いたい」";m.classList.add("on");}});}});
 m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");}});}})();</script>"""
             extra_head = dstyle
             if t["name"] == "EC発送アシスト":

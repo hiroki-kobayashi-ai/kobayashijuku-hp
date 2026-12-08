@@ -53,9 +53,9 @@
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 無料ツール集</div><div class="label"><span class="en">Free tools</span>無料でお使いいただけます</div>
 <h1>経理も、集客も、書類づくりも。<br>約30本の無料ツール集</h1>
 <p>集客・経理・申告・給与・建設業・補助金・保険・相続まで。有料ソフトと同じ水準を目指して作った、当社の業務ツールです。見本画面はどなたでもご覧いただけます。</p>
-<div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>使いたいツールの名前を送る</div><div><b>3</b>使い方とファイルをお送りします</div></div>
+<div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>あいさつメッセージで「合言葉」が届く</div><div><b>3</b>「無料版を使いたい」から開いて、合言葉を入れるとすぐ使えます</div></div>
 <p class="tl-limit rv">いまはお好きな<b>1本</b>をお選びください（<b>お一人さま1本限定</b>）</p>
-<div class="cta" style="margin-top:26px"><a class="btn lnb" href="https://line.me/R/ti/p/@946zxquu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「このツールを使いたい」を押すと、ツール名入りのメッセージが開きます</span></div>
+<div class="cta" style="margin-top:26px"><a class="btn lnb" href="https://line.me/R/ti/p/@946zxquu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで友だち登録する</a><span style="font-size:13px;opacity:.85">各ツールの「無料版を使いたい」から、ブラウザですぐ開けます（インストール不要）</span></div>
 <span class="en">Tools</span></div></div>
 <section style="padding-bottom:0"><div class="wrap"><div class="tfe rv">
 <div class="tfe-b"><span class="tfe-tag">注目の集客ツール</span><h2>ChatGPTやGoogleのAIに<br>「おすすめの◯◯は？」と聞かれたとき、<br><span>御社の名前は出ますか？</span></h2>
@@ -102,7 +102,7 @@ document.querySelectorAll('a[href*="line.me/R/ti/p/"]').forEach(function(a){a.ad
 document.querySelectorAll("a.pk-t").forEach(function(a){a.addEventListener("click",function(){try{if(window.gtag)gtag("event","tool_detail_click",{tool:a.getAttribute("data-tool")||"",from:"pick"})}catch(e){}});});})();</script>
 <script>(function(){var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
 function show(t){document.getElementById("tlmt").textContent=t?"「"+t+"を使いたい」":"「使いたいツールの名前」";m.classList.add("on");}
-document.querySelectorAll('a.tl-go:not(.tl-paid-go), a[href*="line.me/R/"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.getAttribute("data-tool"));});});
+document.querySelectorAll('a[href*="line.me/R/"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.getAttribute("data-tool"));});});
 m.addEventListener("click",function(e){if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");});})();</script>
 </main>
 <footer class="ft"><div class="wrap">

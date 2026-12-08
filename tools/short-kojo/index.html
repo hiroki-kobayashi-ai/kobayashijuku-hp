@@ -89,7 +89,7 @@
 document.querySelectorAll("a.tl-go").forEach(function(a){a.addEventListener("click",function(){ev("tool_want_click",{tool:a.getAttribute("data-tool")||"",from:"detail"});});});
 document.querySelectorAll("a.tl-pro-go").forEach(function(a){a.addEventListener("click",function(){ev("tool_pro_click",{tool:a.getAttribute("data-tool")||"",from:"detail"});});});
 var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getElementById("tlm");if(sp||!m)return;
-document.querySelectorAll("a.tl-go").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();document.getElementById("tlmt").textContent="「"+a.getAttribute("data-tool")+"を使いたい」";m.classList.add("on");});});
+document.querySelectorAll('a.tl-go[href*="line.me/R/"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();document.getElementById("tlmt").textContent="「"+a.getAttribute("data-tool")+"を使いたい」";m.classList.add("on");});});
 m.addEventListener("click",function(e){if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");});})();</script>
 </main>
 <footer class="ft"><div class="wrap">
