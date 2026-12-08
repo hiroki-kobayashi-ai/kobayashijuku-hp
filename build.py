@@ -822,6 +822,12 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <details><summary>年に2回研修が必要なサービスです。</summary><p>同じ動画を何度でもご覧いただけます。2回目も受講記録に残ります。</p></details>
 </div></section>
 
+<section class="bg2"><div class="wrap">{label("採用のご協力","Recruit")}<h2 class="t" style="margin-bottom:14px">御社の採用にも、ご協力できます。</h2>
+<p class="lead" style="margin-bottom:28px">人が足りない、応募が来ない。研修とあわせて、職員さんの採用もお手伝いしています。採用ページ・紹介動画・SNSへの投稿をまとめてご用意します。業種別の見本をご覧ください。</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn arw" href="{DRAMA}saiyou/kaigo/sample/?src=kenshu_lp" target="_blank" rel="noopener">介護・福祉事業所の採用ページ見本</a><a class="btn line" href="{DRAMA}saiyou/shika/?src=kenshu_lp" target="_blank" rel="noopener">歯科医院の見本</a><a class="btn line" href="{DRAMA}saiyou/?src=kenshu_lp" target="_blank" rel="noopener">牧場・農業法人の見本</a></div>
+<p class="note" style="margin-top:16px">採用まるごとスターターセット：初月4.98万円、2か月目から月2.5万円（税別）〜。最低契約期間なし。</p>
+</div></section>
+
 <section><div class="wrap"><div class="cta-b rv">
   <div><div class="label" style="color:#F4B48E"><span class="en">Order</span>お申し込み</div>
   <h2 style="margin-top:14px">研修の準備と記録を、<br>まとめて終わらせませんか。</h2>
