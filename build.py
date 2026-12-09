@@ -778,7 +778,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <section><div class="wrap">{label("ほかの教材との違い","Compare")}<h2 class="t" style="margin-bottom:34px">見せて終わり、にしない。</h2>
 <table class="tbl rv"><thead><tr><th>比べるところ</th><th>一般的な研修DVD・動画</th><th style="text-align:right">このパック</th></tr></thead><tbody>
 <tr><td>受講の記録</td><td>事業所で出席簿を作る</td><td class="y">スマホで答えると自動で一覧に</td></tr>
-<tr><td>最後まで見た証拠</td><td>なし</td><td class="y">動画の最後のキーワードで確認</td></tr>
+<tr><td>理解の確認</td><td>なし</td><td class="y">キーワードと5問の確認テストで確認・記録</td></tr>
 <tr><td>見ていない職員</td><td>管理者が数える</td><td class="y">一覧で分かる</td></tr>
 <tr><td>監査で出す書類</td><td>自分でまとめる</td><td class="y">表紙・目次・記録がそろう</td></tr>
 <tr><td>事業所名</td><td>入らない</td><td class="y">最後の画面と資料に入る</td></tr>
