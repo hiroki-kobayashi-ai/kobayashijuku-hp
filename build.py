@@ -1032,7 +1032,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <div class="bt"><a class="btn arw" href="#order">お申し込みフォームへ</a><a class="tel" href="mailto:info@kobayashijuku.co.jp?subject=%E4%BB%8B%E8%AD%B7%E3%81%AE%E6%B3%95%E5%AE%9A%E7%A0%94%E4%BF%AE%E5%8B%95%E7%94%BB%E3%83%91%E3%83%83%E3%82%AF">info@kobayashijuku.co.jp<small>メールでもお申し込みいただけます</small></a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
 </div></div></section>"""
     write("kenshu/kaigo/index.html", page("kenshu/kaigo/index.html", "介護の法定研修動画パック｜有限会社小林塾",
-        f"介護事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画（基礎版4本、標準版は4テーマ×3本の12本、各約5分）と、集合研修キット（60分・120分）・サービス別の訓練シナリオ・記録の様式・管理者マニュアル。1事業所の買い切り。基礎編{KP_BASIC_N}円（税別）・標準版{KP_STD_N}円（税別）、{KP_UNTIL}お申し込み分までは標準版{KP_CAMP}円（税別）、基礎版から標準版へは差額{KP_DIFF}円（税別）。", kaigo))
+        f"介護事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画（基礎版4本、標準版は4テーマ×3本の12本、各約5分）と、集合研修キット（60分・120分）・サービス別の訓練シナリオ・記録の様式・管理者マニュアル。1事業所の買い切り。基礎版{KP_BASIC_N}円（税別）・標準版{KP_STD_N}円（税別）、{KP_UNTIL}お申し込み分までは標準版{KP_CAMP}円（税別）、基礎版から標準版へは差額{KP_DIFF}円（税別）。", kaigo))
 
     # ---- 無料ツール集（2026-12-04）：見本画面は誰でも見られる。使うのはLINEで友だち登録→使いたいツールを送ってもらってから ----
     LINE_ID = "@946zxquu"
