@@ -200,6 +200,8 @@ def page(path, title, desc, body, active="", light=False, extra_head=""):
     depth = path.count("/")
     pre = "../" * depth
     nav = "".join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    kcur = ' aria-current="page"' if path.startswith("kenshu/") else ""
+    nav = nav.replace(f'<a href="{pre}tools/"', f'<div class="nd"><a href="{pre}kenshu/"{kcur}>法定研修動画</a><div class="ndm"><a href="{pre}kenshu/">障害福祉の法定研修動画</a><a href="{pre}kenshu/kaigo/">介護の法定研修動画</a></div></div><a href="{pre}tools/"', 1)
     soc = "".join(f'<a href="{s["url"]}" target="_blank" rel="noopener" aria-label="{s["label"]}">{SNSI[s["type"]]}</a>' for s in SITE["sns"])
     canon = BASE + ("" if path == "index.html" else path)
     return f"""<!DOCTYPE html>
