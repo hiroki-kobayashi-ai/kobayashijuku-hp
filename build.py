@@ -771,6 +771,10 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p class="note">※1 研修の目的・回数・記録については、<a href="https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000051/51035/02_siryou_gyakutai.pdf" target="_blank" rel="noopener">枚方市の集団指導資料</a>、<a href="https://www.pref.wakayama.lg.jp/prefg/040400/groupsidou_d/fil/file120.pdf" target="_blank" rel="noopener">和歌山県の留意事項</a>などによります。詳しい回数は自治体・サービスの種類により異なるため、所管の自治体の資料もご確認ください。<br>※2 事業所ごとの指針の確認や、委員会での研修計画の承認は、事業所で行っていただく部分です。対応表で、何をすればよいかをご案内します。</p>
 </div></section>
 
+<section><div class="wrap">{label("オーダーメイド","Custom")}<h2 class="t" style="margin-bottom:14px">ご要望に合わせた研修動画も、1本からお作りします。</h2>
+<p class="lead">このほか、事業所さまのご要望に合わせたオーダーメイドの研修動画も制作しております。<br>1本5分以内で、2,000円（税別）です。ご希望のテーマがございましたら、お気軽にお申し付けください。</p>
+<p class="note">法令の内容は、厚生労働省の基準・通知などの公的資料にもとづき、出典を明記しています。ご相談は下のお申し込みフォームの「ご要望・ご質問」欄、または info@kobayashijuku.co.jp へどうぞ。</p></div></section>
+
 <section><div class="wrap">{label("ほかの教材との違い","Compare")}<h2 class="t" style="margin-bottom:34px">見せて終わり、にしない。</h2>
 <table class="tbl rv"><thead><tr><th>比べるところ</th><th>一般的な研修DVD・動画</th><th style="text-align:right">このパック</th></tr></thead><tbody>
 <tr><td>受講の記録</td><td>事業所で出席簿を作る</td><td class="y">スマホで答えると自動で一覧に</td></tr>
