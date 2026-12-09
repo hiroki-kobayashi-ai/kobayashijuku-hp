@@ -743,6 +743,9 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 </tbody></table>
 <p class="note">※標準版の場面別編・判断ワーク編の動画は、準備ができしだい順次お届けします。</p>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
+<section><div class="wrap">{label("使い方の流れ","How to use")}<h2 class="t" style="margin-bottom:16px">買ったあと、誰が・いつ・何をするか。</h2>
+<p class="lead" style="margin-bottom:26px">オレンジが管理者、青が職員のすることです。1から順に進めれば、研修から記録までそろいます。<i class="fstd">標準版</i>の印は標準版だけの教材です。</p>
+<div class="flw"><div class="fs"><div class="fh"><span>1</span>準備</div><div class="fb fm"><b>管理者</b>早見表で回数を確かめ、年間計画を立てる。指針・BCPをひな形で整え、動画の案内を職員に配る</div><div class="fb fe"><b>職員</b>案内を受け取る（スマホがあれば準備は不要）</div></div><div class="fs"><div class="fh"><span>2</span>動画を見る</div><div class="fb fm"><b>管理者</b>—</div><div class="fb fe"><b>職員</b>スマホで動画を見る（各約5分）。<i class="fstd">標準版</i>は基礎編→場面別編→判断ワーク編の順</div></div><div class="fs"><div class="fh"><span>3</span>確認する</div><div class="fb fm"><b>管理者</b>受講記録の一覧で、まだの職員を確かめて声をかける。<i class="fstd">標準版</i>未受講者フォロー票に残す</div><div class="fb fe"><b>職員</b>動画の最後のQRコードから、確認テスト5問に答える（受講記録に自動で残る）</div></div><div class="fs"><div class="fh"><span>4</span>話し合う・訓練する<i class="fstd">標準版</i></div><div class="fb fm"><b>管理者</b>集合研修キットで進行する（60分・120分）。訓練キットで机上訓練を行う</div><div class="fb fe"><b>職員</b>カード・事例シートで話し合う。訓練で役割を受け持つ</div></div><div class="fs"><div class="fh"><span>5</span>記録・見直し</div><div class="fb fm"><b>管理者</b>受講記録・対応表・研修記録票をそろえる。委員会で指針・BCPを見直し、職員に知らせる</div><div class="fb fe"><b>職員</b>見直した指針・BCPの周知を受ける。<i class="fstd">標準版</i>受講報告書を書く</div></div></div><p class="floop">↻ 新しく職員を採用したときと、年2回目の研修は、2からくり返します。</p></div></section>
 
 <section><div class="wrap">{label("届くもの","Contents")}<h2 class="t" style="margin-bottom:34px">買えば、研修の準備がまとめて終わります。</h2>
 <table class="tbl rv"><thead><tr><th>届くもの</th><th style="text-align:right">内容</th></tr></thead><tbody>
@@ -933,6 +936,9 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 </tbody></table>
 <p class="note">※標準版の場面別編・判断ワーク編の動画は、準備ができしだい順次お届けします。</p>
 <div style="margin-top:30px">{kkbtn()}</div></div></section>
+<section><div class="wrap">{label("使い方の流れ","How to use")}<h2 class="t" style="margin-bottom:16px">買ったあと、誰が・いつ・何をするか。</h2>
+<p class="lead" style="margin-bottom:26px">オレンジが管理者、青が職員のすることです。1から順に進めれば、研修から記録までそろいます。<i class="fstd">標準版</i>の印は標準版だけの教材です。</p>
+<div class="flw"><div class="fs"><div class="fh"><span>1</span>準備</div><div class="fb fm"><b>管理者</b>早見表と管理者マニュアルで回数を確かめ、年間計画を立てる。動画の案内と確認テストを配る</div><div class="fb fe"><b>職員</b>案内を受け取る</div></div><div class="fs"><div class="fh"><span>2</span>動画を見る</div><div class="fb fm"><b>管理者</b>—</div><div class="fb fe"><b>職員</b>動画を見る（各約5分）。<i class="fstd">標準版</i>は基礎編→場面別編→判断ワーク編の順</div></div><div class="fs"><div class="fh"><span>3</span>確認する</div><div class="fb fm"><b>管理者</b>確認テストを確かめ、研修記録票に記入。まだの職員に声をかける。<i class="fstd">標準版</i>未受講者フォロー票に残す</div><div class="fb fe"><b>職員</b>確認テスト（5問）に答え、受講報告書を書く</div></div><div class="fs"><div class="fh"><span>4</span>話し合う・訓練する<i class="fstd">標準版</i></div><div class="fb fm"><b>管理者</b>集合研修キットで進行する（60分・120分）。訓練キットのシナリオで机上訓練を行う</div><div class="fb fe"><b>職員</b>カード・事例シートで話し合う。訓練で役割カードの役を受け持つ</div></div><div class="fs"><div class="fh"><span>5</span>記録・見直し</div><div class="fb fm"><b>管理者</b>研修記録票・対応表・訓練記録票をそろえる。委員会で指針・BCPを見直し、職員に知らせる</div><div class="fb fe"><b>職員</b>見直した指針・BCPの周知を受ける</div></div></div><p class="floop">↻ 新しく職員を採用したときと、年2回目の研修は、2からくり返します。</p></div></section>
 
 <section class="bg2"><div class="wrap">{label("届くもの","Contents")}<h2 class="t" style="margin-bottom:34px">標準版は、動画を見せて終わりにしない一式です。</h2>
 <table class="tbl rv"><thead><tr><th>届くもの</th><th style="text-align:right">内容</th></tr></thead><tbody>
