@@ -450,3 +450,6 @@ h2.t{font-family:"Noto Serif JP",serif;font-size:clamp(28px,3.6vw,44px);font-wei
 .ndm a:hover{background:var(--bg2)}
 .nd:hover .ndm,.nd:focus-within .ndm{display:block}
 @media(max-width:960px){.nd{display:block}.ndm{position:static;display:block;box-shadow:none;padding:0 0 0 14px;min-width:0;background:transparent}.ndm a{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}}
+
+.frqw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl.frq{min-width:820px;table-layout:fixed}.tbl.frq th,.tbl.frq td{font-size:13.5px;line-height:1.75;padding:14px 14px;vertical-align:top}.tbl.frq td.frqn{font-weight:700;width:22%}.tbl.frq b{display:inline-block;min-width:3.6em;color:var(--navy2);font-weight:700}.tbl.frq em{font-style:normal;color:#c0392b;font-weight:700}
+.frqh{display:none;font-size:12px;color:var(--mute);margin:0 0 6px}@media(max-width:820px){.frqh{display:block}}

@@ -804,15 +804,18 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div style="margin-top:30px">{kbtn()}</div></div></section>
 
 <section class="bg2"><div class="wrap">{label("法定研修の決まり","Rules")}<h2 class="t" style="margin-bottom:20px">回数と記録が、決まりのポイントです。</h2>
-<p class="lead" style="margin-bottom:30px">障害福祉サービスの研修は、テーマごとに「年1回以上」と「新しく職員を採用したとき」に行い、内容（参加者の名簿・資料）を記録しておくことが求められています。<sup>※1</sup></p>
+<p class="lead" style="margin-bottom:30px">障害福祉サービスの研修は、テーマとサービスの種類ごとに回数が決められています。虐待防止・身体拘束等の適正化は「年1回以上」と「新しく職員を採用したとき」、感染症は生活介護・就労系・グループホームなどで「年2回以上」です。内容（参加者の名簿・資料）は記録しておきます。<sup>※1</sup></p>
 <table class="tbl rv"><thead><tr><th>決まり</th><th style="text-align:right">このパックでは</th></tr></thead><tbody>
-<tr><td>年1回以上の研修<span class="sub">回数が多い自治体・サービスは、その決まりに合わせます</span></td><td class="y">何度でも視聴可</td></tr>
+<tr><td>決められた回数の研修<span class="sub">年1回または年2回以上。サービス別の早見表をご覧ください</span></td><td class="y">何度でも視聴可</td></tr>
 <tr><td>新しく採用したときの研修</td><td class="y">採用した日に視聴可</td></tr>
 <tr><td>参加者の名簿と資料の記録</td><td class="y">受講記録が自動</td></tr>
 <tr><td>事業所の指針に基づいた研修<sup>※2</sup><span class="sub">自分の事業所の指針の読み合わせなど</span></td><td class="y">対応表で案内</td></tr>
 </tbody></table>
-<p class="note">※1 研修の目的・回数・記録については、<a href="https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000051/51035/02_siryou_gyakutai.pdf" target="_blank" rel="noopener">枚方市の集団指導資料</a>、<a href="https://www.pref.wakayama.lg.jp/prefg/040400/groupsidou_d/fil/file120.pdf" target="_blank" rel="noopener">和歌山県の留意事項</a>などによります。詳しい回数は自治体・サービスの種類により異なるため、所管の自治体の資料もご確認ください。<br>※2 事業所ごとの指針の確認や、委員会での研修計画の承認は、事業所で行っていただく部分です。対応表で、何をすればよいかをご案内します。</p>
+<p class="note">※1 研修の目的・回数・記録については、<a href="https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000051/51035/02_siryou_gyakutai.pdf" target="_blank" rel="noopener">枚方市の集団指導資料</a>、<a href="https://www.pref.wakayama.lg.jp/prefg/040400/groupsidou_d/fil/file120.pdf" target="_blank" rel="noopener">和歌山県の留意事項</a>などによります。サービスごとの回数は、下の早見表をご覧ください。<br>※2 事業所ごとの指針の確認や、委員会での研修計画の承認は、事業所で行っていただく部分です。対応表で、何をすればよいかをご案内します。</p>
 </div></section>
+<section><div class="wrap">{label("サービス別の早見表","By service")}<h2 class="t" style="margin-bottom:20px">どの研修を、年に何回。<br>サービスごとの一覧です。</h2>
+<p class="lead" style="margin-bottom:24px">自分の事業所の行を見れば、テーマごとに何回やればよいかが分かります。赤字は年2回以上のところです。</p>
+<p class="frqh">表は横にスクロールできます →</p><div class="frqw"><table class="tbl frq"><thead><tr><th>サービス</th><th>虐待防止</th><th>身体拘束等の適正化</th><th>感染症</th><th>BCP</th></tr></thead><tbody><tr><td class="frqn">居宅介護・重度訪問介護など（訪問系）</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 少なくとも年1回<br><b>訓練</b> —</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 少なくとも年1回<br><b>訓練</b> —</td><td><b>研修</b> 年1回以上<br><b>委員会</b> おおむね6か月に1回以上<br><b>訓練</b> 年1回以上</td><td><b>研修</b> 年1回以上<br><b>委員会</b> —<br><b>訓練</b> 年1回以上</td></tr><tr><td class="frqn">生活介護・短期入所・就労移行支援・就労継続支援A型／B型・共同生活援助（グループホーム）</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 少なくとも年1回<br><b>訓練</b> —</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 少なくとも年1回<br><b>訓練</b> —</td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> おおむね3か月に1回以上<br><b>訓練</b> <em>年2回以上</em></td><td><b>研修</b> 年1回以上<br><b>委員会</b> —<br><b>訓練</b> 年1回以上</td></tr><tr><td class="frqn">障害者支援施設</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 少なくとも年1回<br><b>訓練</b> —</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 少なくとも年1回<br><b>訓練</b> —</td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> おおむね3か月に1回以上<br><b>訓練</b> <em>年2回以上</em></td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> —<br><b>訓練</b> <em>年2回以上</em></td></tr></tbody></table></div><p class="note">出典：障害者の日常生活及び社会生活を総合的に支援するための法律に基づく指定障害福祉サービスの事業等の人員、設備及び運営に関する基準（平成18年厚生労働省令第171号）と、その解釈通知（障発第1206001号）、障害者支援施設の基準の解釈通知。身体拘束等の適正化の委員会は、虐待防止の委員会と一体で開いてもかまいません。障害児通所支援（放課後等デイサービスなど）・相談支援は、それぞれの基準で定められています。</p></div></section>
 
 <section><div class="wrap">{label("オーダーメイド","Custom")}<h2 class="t" style="margin-bottom:14px">ご要望に合わせた研修動画も、1本からお作りします。</h2>
 <p class="lead">このほか、事業所さまのご要望に合わせたオーダーメイドの研修動画も制作しております。<br>1本5分以内で、2,000円（税別）です。ご希望のテーマがございましたら、お気軽にお申し付けください。</p>
@@ -955,6 +958,9 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <p class="note">法令の内容は、厚生労働省の基準・通知などの公的資料にもとづき、出典を明記しています。委員会の開催、訓練の実施、指針・計画の事業所に合わせた手直しは、事業所で行っていただく部分です。何をいつすればよいかは、管理者マニュアルと対応表でご案内します。</p>
 <div style="margin-top:30px">{kkbtn()}</div></div></section>
 
+<section><div class="wrap">{label("サービス別の早見表","By service")}<h2 class="t" style="margin-bottom:20px">どの研修を、年に何回。<br>施設・サービスごとの一覧です。</h2>
+<p class="lead" style="margin-bottom:24px">自分の事業所の行を見れば、テーマごとに何回やればよいかが分かります。赤字は年2回以上のところです。</p>
+<p class="frqh">表は横にスクロールできます →</p><div class="frqw"><table class="tbl frq"><thead><tr><th>サービス</th><th>虐待防止</th><th>身体拘束等の適正化</th><th>感染症</th><th>BCP</th></tr></thead><tbody><tr><td class="frqn">特別養護老人ホーム・介護老人保健施設・介護医療院</td><td><b>研修</b> <em>年2回以上</em>＋新規採用時<br><b>委員会</b> 定期的に開催<br><b>訓練</b> —</td><td><b>研修</b> <em>年2回以上</em>＋新規採用時<br><b>委員会</b> 3か月に1回以上<br><b>訓練</b> —</td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> おおむね3か月に1回以上<br><b>訓練</b> <em>年2回以上</em></td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> —<br><b>訓練</b> <em>年2回以上</em></td></tr><tr><td class="frqn">認知症グループホーム・特定施設（有料老人ホームなど）</td><td><b>研修</b> <em>年2回以上</em>＋新規採用時<br><b>委員会</b> 定期的に開催<br><b>訓練</b> —</td><td><b>研修</b> <em>年2回以上</em>＋新規採用時<br><b>委員会</b> 3か月に1回以上<br><b>訓練</b> —</td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> おおむね6か月に1回以上<br><b>訓練</b> <em>年2回以上</em></td><td><b>研修</b> <em>年2回以上</em><br><b>委員会</b> —<br><b>訓練</b> <em>年2回以上</em></td></tr><tr><td class="frqn">訪問介護・通所介護・居宅介護支援など</td><td><b>研修</b> 年1回以上＋新規採用時<br><b>委員会</b> 定期的に開催<br><b>訓練</b> —</td><td>禁止と、やむを得ず行ったときの記録（令和6年4月〜）</td><td><b>研修</b> 年1回以上<br><b>委員会</b> おおむね6か月に1回以上<br><b>訓練</b> 年1回以上</td><td><b>研修</b> 年1回以上<br><b>委員会</b> —<br><b>訓練</b> 年1回以上</td></tr></tbody></table></div><p class="note">出典：介護保険の各サービスの運営基準と、その解釈通知（指定居宅サービス等の基準について〈老企第25号〉など）。短期入所・小規模多機能型居宅介護・看護小規模多機能型居宅介護の身体拘束等の適正化は、施設と同じく委員会3か月に1回以上・研修年2回以上＋新規採用時です。</p></div></section>
 <section class="bg2"><div class="wrap">{label("年2回の研修","Twice a year")}<h2 class="t" style="margin-bottom:20px">1回目と2回目で、中身を変えられます。</h2>
 <table class="tbl rv"><thead><tr><th>回</th><th>時間</th><th style="text-align:right">進め方</th></tr></thead><tbody>
 <tr><td>1回目</td><td>60分</td><td class="y">基礎編・場面別編 → 事例シートで話し合い → カード → 確認テスト・受講報告書</td></tr>
