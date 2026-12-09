@@ -880,7 +880,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../../index.html">トップ</a> ／ 介護の法定研修動画パック</div>{label("介護事業所の方へ","Care training")}
 <h1>介護の法定研修を、<br>動画12本と研修キットで、まるごと。</h1>
 <p>虐待防止・身体拘束等の適正化・感染症・業務継続計画（BCP）。4つのテーマを、各3本（基礎編・場面別編・判断ワーク編）の動画と、集合研修・訓練の進め方、記録の様式までそろえてお届けします。</p>
-<div class="nums" style="margin-top:34px"><div class="num hot"><b>{KP_BASIC}<small>円〜（税別）</small></b><em>4テーマ・1事業所の買い切り<br>基礎編{KP_BASIC}円／標準版{KP_STD}円</em></div><div class="num"><b>12<small>本</small></b><em>4テーマ×3本（各約5分）<br>施設・在宅・通所・ケアマネの場面入り</em></div><div class="num"><b>年2<small>回</small></b><em>施設・居住系の年2回研修に。<br>1回目60分・2回目120分の進め方つき</em></div><div class="num"><b>8<small>本</small></b><em>サービス別の机上訓練シナリオ<br>（感染症・自然災害）</em></div></div>
+<div class="nums" style="margin-top:34px"><div class="num hot"><b>{KP_BASIC}<small>円〜（税別）</small></b><em>4テーマ・1事業所の買い切り<br>基礎編{KP_BASIC}円／標準版{KP_STD}円（税別）</em></div><div class="num"><b>12<small>本</small></b><em>4テーマ×3本（各約5分）<br>施設・在宅・通所・ケアマネの場面入り</em></div><div class="num"><b>年2<small>回</small></b><em>施設・居住系の年2回研修に。<br>1回目60分・2回目120分の進め方つき</em></div><div class="num"><b>8<small>本</small></b><em>サービス別の机上訓練シナリオ<br>（感染症・自然災害）</em></div></div>
 <div class="cta" style="margin-top:30px">{kkbtn()}<span style="font-size:13px;opacity:.85">お申し込みはフォーム1回で完了・お振込み確認後 約5営業日で納品</span></div>
 <span class="en">Care</span></div></div>
 
