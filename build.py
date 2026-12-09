@@ -704,6 +704,12 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div class="cta" style="margin-top:30px">{kbtn()}<span style="font-size:13px;opacity:.85">お申し込みはメール1通で完了・お振込み確認後 約5営業日で納品</span></div>
 <span class="en">Training</span></div></div>
 
+<section style="padding:26px 0 0"><div class="wrap"><a href="#houdei" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:#eef6f2;border:2px solid #2f8a6a;border-radius:14px;padding:20px 26px;text-decoration:none;color:inherit">
+<div><b style="display:inline-block;background:#2f8a6a;color:#fff;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:4px;margin-bottom:8px">放課後等デイサービス・児童発達支援の事業所さまへ</b>
+<div style="font-size:19px;font-weight:700;line-height:1.5">「安全計画・送迎」の研修を加えた<br>5テーマを、同じ料金でお届けします</div>
+<div style="font-size:13px;opacity:.8;margin-top:4px">安全計画の策定・研修と訓練、送迎時の乗降の所在確認・安全装置まで。5テーマ・1事業所 4,900円（税別）です。</div></div>
+<span class="btn arw" style="pointer-events:none">くわしく見る</span></a></div></section>
+
 <section style="padding:26px 0"><div class="wrap"><a href="{{{{pre}}}}tools/" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:#fff7e8;border:2px solid #e8a33d;border-radius:14px;padding:20px 26px;text-decoration:none;color:inherit">
 <div><b style="display:inline-block;background:#d4603a;color:#fff;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:4px;margin-bottom:8px">今なら</b>
 <div style="font-size:19px;font-weight:700;line-height:1.5">障害福祉事業所の経営・運営に使える<br>無料ソフトをプレゼント中</div>
@@ -718,6 +724,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <section class="bg2"><div class="wrap">{label("届くもの","Contents")}<h2 class="t" style="margin-bottom:34px">買えば、研修の準備がまとめて終わります。</h2>
 <table class="tbl rv"><thead><tr><th>届くもの</th><th style="text-align:right">内容</th></tr></thead><tbody>
 <tr><td>研修動画 4本<span class="sub">虐待防止／身体拘束等の適正化／感染症の予防とまん延防止／業務継続計画（BCP）</span></td><td class="y">各 約5分</td></tr>
+<tr><td>放デイ・児発の事業所さまは、5本目「安全計画・送迎」つき<span class="sub">安全計画・設備の安全点検・研修と訓練・保護者への周知・送迎時の乗降の所在確認・安全装置の点検。安全計画のひな形（記入例つき）・乗降チェック表・ヒヤリ・ハット記録用紙もお付けします</span></td><td class="y">同じ料金</td></tr>
 <tr><td>スマホの確認テスト<span class="sub">動画の最後のQRコードから、名前・キーワード・5問に答えるだけ</span></td><td class="y">各5問</td></tr>
 <tr><td>受講記録の一覧<span class="sub">氏名・受講日時・点数が自動でたまり、まだ見ていない職員も分かります</span></td><td class="y">自動</td></tr>
 <tr><td>法定要件の対応表<span class="sub">「必ずやること」と、動画のどこで扱うか、事業所で足すことを1枚に</span></td><td class="y">テーマごと</td></tr>
@@ -758,6 +765,19 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <tr><td>業務継続計画（BCP）</td><td>動画・配布資料・確認テスト</td><td>—</td><td>BCPの記入例（Word）</td><td class="y">研修・訓練記録ひな形</td></tr>
 </tbody></table>
 <p class="note">委員会の開催や訓練の実施、指針の事業所に合わせた手直しは、事業所で行っていただく部分です。何をいつすればよいかは、テーマごとの対応表でご案内します。</p>
+<div style="margin-top:30px">{kbtn()}</div></div></section>
+
+<section id="houdei"><div class="wrap">{label("放課後等デイサービス・児童発達支援","For children")}<h2 class="t" style="margin-bottom:20px">放デイ・児発の事業所さまは、<br>「安全計画・送迎」を加えた5テーマで。</h2>
+<p class="lead" style="margin-bottom:30px">放課後等デイサービス・児童発達支援では、4つのテーマに加えて、安全計画の策定と、それにもとづく研修・訓練、送迎時の所在確認が義務になっています。5本目の動画と書類をお付けして、5テーマ・1事業所 <b>4,900円（税別）</b>でお届けします。</p>
+<table class="tbl rv"><thead><tr><th>義務の内容</th><th>根拠</th><th style="text-align:right">このパックでは</th></tr></thead><tbody>
+<tr><td>安全計画を作り、計画どおりに実施する<span class="sub">設備の安全点検・安全についての指導・職員の研修と訓練</span></td><td>指定通所支援の基準 第40条の2</td><td class="y">安全計画のひな形（記入例つき）</td></tr>
+<tr><td>職員への周知と、研修・訓練の定期的な実施</td><td>同 第40条の2 第2項</td><td class="y">研修動画・確認テスト・受講記録</td></tr>
+<tr><td>保護者への周知・定期的な見直し</td><td>同 第40条の2 第3項・第4項</td><td class="y">保護者向けの案内文ひな形</td></tr>
+<tr><td>車に乗るとき・降りるときの所在確認</td><td>同 第40条の3 第1項</td><td class="y">乗降チェック表</td></tr>
+<tr><td>3列以上の送迎車の安全装置と、それを使った確認</td><td>同 第40条の3 第2項</td><td class="y">動画で手順と点検をご説明</td></tr>
+<tr><td>ヒヤリ・ハットの収集と再発防止</td><td>こども家庭庁 事務連絡（令和5年7月4日）</td><td class="y">ヒヤリ・ハット記録用紙</td></tr>
+</tbody></table>
+<p class="note">児童福祉法に基づく指定通所支援の事業等の人員、設備及び運営に関する基準（平成24年厚生労働省令第15号）。放課後等デイサービスは第71条で準用。法令の内容は、厚生労働省・こども家庭庁の基準・通知などの公的資料にもとづき、出典を明記しています。</p>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
 
 <section class="bg2"><div class="wrap">{label("法定研修の決まり","Rules")}<h2 class="t" style="margin-bottom:20px">回数と記録が、決まりのポイントです。</h2>
@@ -801,7 +821,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <label class="kf-w">ご要望・ご質問<textarea name="note" rows="4" maxlength="1000" placeholder="複数の事業所でのお申し込み、年2回の研修が必要など、何でもお書きください"></textarea></label>
 <input name="website" class="kf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="kf-c"><input type="checkbox" id="kagree" required> <a href="{{{{pre}}}}privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</label>
-<p class="kf-p">4テーマ・1事業所 <b>9,800円 → 4,900円（税別）</b>（2027年1月31日お申し込み分まで）</p>
+<p class="kf-p">4テーマ・1事業所 <b>9,800円 → 4,900円（税別）</b>（2027年1月31日お申し込み分まで）<br>放課後等デイサービス・児童発達支援は「安全計画・送迎」を加えた5テーマで、同じ料金です。</p>
 <button class="btn arw" type="submit" id="ksend">この内容で申し込む</button>
 <p class="kf-m" id="kmsg" role="status"></p>
 </form>
@@ -823,6 +843,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <details><summary>動画を見るだけで、法定研修をしたことになりますか。</summary><p>研修の回数と記録は、このパックの動画と受講記録で残せます。あわせて、事業所の指針の確認など、事業所で行っていただく部分を対応表でご案内します。</p></details>
   <details><summary>1本約5分で足りますか。</summary><p>今回調べた自治体の資料では、研修の時間についての決まりは見当たりませんでした。求められているのは、回数・新規採用時の実施・記録です。短いので、忙しい現場でも全員が見やすい長さにしています。</p></details>
   <details><summary>スマホを持っていない職員がいます。</summary><p>事業所のパソコンやタブレットでも見られます。紙の確認テストと受講記録シートもお付けします。</p></details>
+  <details><summary>放課後等デイサービス（児童発達支援）です。安全計画の研修も入っていますか。</summary><p>はい。放デイ・児発の事業所さまには、5本目「安全計画・送迎」の動画と、安全計画のひな形（記入例つき）・乗降チェック表などをお付けして、5テーマを同じ4,900円（税別）でお届けします。お申し込みフォームの「サービスの種類」で放課後等デイサービス・児童発達支援をお選びください。</p></details>
   <details><summary>年に2回研修が必要なサービスです。</summary><p>同じ動画を何度でもご覧いただけます。2回目も受講記録に残ります。</p></details>
 </div></section>
 
@@ -835,11 +856,11 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <section><div class="wrap"><div class="cta-b rv">
   <div><div class="label" style="color:#F4B48E"><span class="en">Order</span>お申し込み</div>
   <h2 style="margin-top:14px">研修の準備と記録を、<br>まとめて終わらせませんか。</h2>
-  <p>4テーマ・1事業所 9,800円（税別）を、2027年1月31日お申し込み分まで4,900円（税別）でお届けします。</p></div>
+  <p>4テーマ・1事業所 9,800円（税別）を、2027年1月31日お申し込み分まで4,900円（税別）でお届けします。放課後等デイサービス・児童発達支援は、安全計画・送迎を加えた5テーマで同じ料金です。</p></div>
   <div class="bt"><a class="btn arw" href="{{{{pre}}}}{KS}">お申し込み・お問い合わせ</a><a class="tel" href="mailto:info@kobayashijuku.co.jp?subject=%E6%B3%95%E5%AE%9A%E7%A0%94%E4%BF%AE%E5%8B%95%E7%94%BB%E3%83%91%E3%83%83%E3%82%AF%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">info@kobayashijuku.co.jp<small>メールでもお申し込みいただけます</small></a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
 </div></div></section>"""
     write("kenshu/index.html", page("kenshu/index.html", "障害福祉の法定研修動画パック｜有限会社小林塾",
-        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画4本（各約5分）と、スマホの確認テスト・自動の受講記録・法定要件の対応表、指針・BCP・委員会議事録のひな形（記入例つき）。準備不要・1事業所の買い切り。4テーマ9,800円（税別）、2027年1月31日お申し込み分まで4,900円（税別）。", kenshu))
+        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画4本（各約5分）と、スマホの確認テスト・自動の受講記録・法定要件の対応表、指針・BCP・委員会議事録のひな形（記入例つき）。準備不要・1事業所の買い切り。4テーマ9,800円（税別）、2027年1月31日お申し込み分まで4,900円（税別）。放課後等デイサービス・児童発達支援は安全計画・送迎を加えた5テーマで同じ料金。", kenshu))
 
     # ---- 無料ツール集（2026-12-04）：見本画面は誰でも見られる。使うのはLINEで友だち登録→使いたいツールを送ってもらってから ----
     LINE_ID = "@946zxquu"
