@@ -158,7 +158,7 @@ SNSI = {
 NAV = [("index.html", "トップ"), ("services.html", "サービス"), ("jimukyoku/", "AI事務局"), ("works.html", "制作実績"),
        ("price.html", "料金"), ("column/index.html", "コラム"), ("tools/", "無料ツール集"), ("company.html", "会社概要")]
 
-JIM_VIDS = {"long": "kxpZxA4MoQ0", "fuku": "-mX4iMBwkUU", "kaikei": "SWBoJpaORBY", "shika": "XZWy9LT-bA8"}
+JIM_VIDS = {"long": "kxpZxA4MoQ0", "fuku": "-mX4iMBwkUU", "kaikei": "SWBoJpaORBY", "shika": "XZWy9LT-bA8", "plan3": "oObKLi9YFFE", "d_fuku": "dzLQa79cx3A", "d_kaikei": "FXJqiFSrX7E", "d_shika": "xqHFHJNb3TY"}
 JSTYLE = """<style>
 .vd.wide .th{aspect-ratio:16/9}
 .jmain{max-width:860px}.jmain .vd{width:100%}.jmain .tt{font-size:16px}
@@ -620,6 +620,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
             return ""
         return f'<button class="vd wide rv" data-id="{vid}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{esc(title)}"><span class="tg">{tag}</span><span class="pl"></span></div><div class="tt">{esc(title)}</div></button>'
     ex = "".join(jvd(v, "約45秒", t) for v, t in [(JIM_VIDS["fuku"], "障害福祉事業所の例｜職員の質問に答える"), (JIM_VIDS["kaikei"], "会計事務所の例｜顧問先の質問に答える"), (JIM_VIDS["shika"], "歯科医院の例｜スタッフの質問に答える")])
+    ex2 = "".join(jvd(v, "約30秒", t) for v, t in [(JIM_VIDS["d_fuku"], "障害福祉事業所の例｜今日やることを承認"), (JIM_VIDS["d_kaikei"], "会計事務所の例｜今日やることを承認"), (JIM_VIDS["d_shika"], "歯科医院の例｜今日やることを承認")])
     jim = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ AI事務局</div>{label("御社専用AIの導入・伴走","AI Office")}
 <h1>人を増やさず、<br>御社専用の事務局を持つ。</h1>
@@ -635,6 +636,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 
 <section class="bg2"><div class="wrap">{label("3つの段階","Plans")}<h2 class="t" style="margin-bottom:12px">窓口ひとつから。会社全体まで。</h2>
 <p class="lead" style="margin-bottom:34px">上に行くほど、AIに任せられる仕事が増えます。料金はすべて税別です。</p>
+<div class="jmain" style="margin:0 0 34px">{jvd(JIM_VIDS["plan3"], "約2分30秒", "3つのプランと選びかた（動画）")}</div>
 <div class="jplans">
 <div class="jp rv"><div class="jh" style="background:#3f6ea8"><small>初級</small><h3>ライト</h3><p>まず、窓口ひとつから</p></div><ul>
 <li>「AI相談窓口」か「決まった事務3つ」のどちらか</li><li>決まった事務：請求書の取り込み・入金の確認・届出の期限</li><li>関係するソフトは1つと数えます（くわしくはご相談）</li><li>規程・よくある質問 20項目まで</li><li>チャットでご相談</li></ul>
@@ -654,6 +656,9 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <section><div class="wrap">{label("業種別の例","Examples")}<h2 class="t" style="margin-bottom:12px">答え方は、2通りから選べます。</h2>
 <p class="lead" style="margin-bottom:30px">手順や書式のことは<b>AIがそのまま答える</b>。お金・人事・安全に関わることは<b>AIが下書きを作り、管理者が確認してから返す</b>。質問の種類ごとに決められます。</p>
 <div class="jex">{ex}</div>
+<h3 style="font-size:19px;margin:44px 0 10px">毎朝の「今日やること」を、確認して承認するだけ</h3>
+<p class="lead" style="margin-bottom:24px">請求・期限・ご相談の下書きをAIが先に並べます。業種別の見本で、朝の流れを30秒でご覧ください。</p>
+<div class="jex">{ex2}</div>
 </div></section>
 
 <section class="bg2"><div class="wrap">{label("使う技術とつなぐツール","Technology")}<h2 class="t" style="margin-bottom:30px">専門用語も、ひと言で。</h2>
