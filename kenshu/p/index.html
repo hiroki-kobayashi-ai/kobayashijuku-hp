@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>法定研修ページ｜有限会社小林塾</title>
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+:root{--ink:#121C30;--ink2:#38445A;--mute:#6B7485;--line:#E4E6EB;--bg2:#F6F4EF;--navy:#16233B;--accent:#D2582E;--ok:#1e7a4c;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:22px 0 26px}
+header .k{font-size:13px;opacity:.75;letter-spacing:.08em}
+header h1{margin:4px 0 2px;font-size:clamp(22px,4.6vw,32px);line-height:1.35;font-family:"Noto Serif JP","Hiragino Mincho ProN",serif}
+header .p{display:inline-block;margin-top:8px;font-size:13px;background:rgba(255,255,255,.14);border-radius:30px;padding:2px 14px}
+.adm{background:#fff4e5;border:2px solid #f0a040;border-radius:10px;padding:10px 14px;margin:18px 0 0;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.steps div{background:var(--bg2);border-radius:var(--r);padding:14px;text-align:center}
+.steps b{display:block;font-size:30px;color:var(--accent);line-height:1.2;font-family:"Noto Serif JP",serif}
+.steps span{font-size:14px;font-weight:700}
+.steps small{display:block;font-size:12px;color:var(--mute);line-height:1.5}
+h2{font-size:20px;margin:34px 0 10px;font-family:"Noto Serif JP","Hiragino Mincho ProN",serif}
+.theme{border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.th{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff}
+.th b{font-size:18px}.th small{margin-left:auto;font-size:13px;background:rgba(255,255,255,.2);border-radius:20px;padding:1px 10px;white-space:nowrap}
+.vid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.vid:first-of-type{border-top:0}
+.vid .t{font-weight:700}.vid .t small{font-weight:400;color:var(--mute);margin-left:6px}
+.vid .st{font-size:12px;color:var(--mute)}.vid .st.ok{color:var(--ok);font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.b{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+.b.play{background:var(--navy);color:#fff}.b.test{background:var(--accent);color:#fff}.b.line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.b[aria-disabled=true]{background:#d9dce2;color:#6b7485;pointer-events:none}
+.docs{padding:12px 18px;background:#fafbfc;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.docs a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16px}.card p{margin:0;font-size:14px;color:var(--ink2)}
+.card .b{align-self:flex-start;margin-top:auto}
+.card.main{border:2px solid var(--accent);background:#fff8f4}.card.wide{grid-column:span 2}@media(max-width:640px){.card.wide{grid-column:auto}}
+.list{margin:0;padding:0;list-style:none;font-size:14px}.list li{padding:6px 0;border-bottom:1px dashed var(--line)}.list a{text-decoration:none;font-weight:500}.list a:after{content:" ›";color:var(--accent)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:0 0 8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 2px;font-size:14px;color:var(--ink2)}
+.ask{background:var(--bg2);border-radius:var(--r);padding:18px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
+.share{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+#qr{width:150px;height:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}
+#qr img{width:100%;height:100%}
+.url{font-size:12px;word-break:break-all;background:#f3f5f8;border-radius:6px;padding:6px 8px;margin:6px 0}
+footer{margin:40px 0 0;padding:22px 0;background:var(--bg2);font-size:13px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.82);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#000;border-radius:12px;overflow:hidden;width:min(980px,100%);max-height:100%;display:flex;flex-direction:column}
+.mbar{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px}
+.mbar b{font-size:14px;flex:1}
+.mv{position:relative;width:100%;aspect-ratio:16/9;max-height:70vh}
+.mv.tall{aspect-ratio:9/16;max-width:min(420px,100%);margin:0 auto}
+.mv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mfoot{background:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px}
+.msg{padding:60px 20px;text-align:center;color:var(--mute)}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.steps div{display:flex;gap:12px;align-items:center;text-align:left}.vid{grid-template-columns:1fr}.btns{justify-content:flex-start}.share{grid-template-columns:1fr}}
+@media print{.b,.modal,.ask{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">読み込んでいます…</div></div>
+<div class="modal" id="m" role="dialog" aria-modal="true" aria-label="動画">
+  <div class="mbox">
+    <div class="mbar"><b id="mt"></b><button class="b line" id="mx" type="button">閉じる ×</button></div>
+    <div class="mv" id="mv"></div>
+    <div class="mfoot"><span>うまく再生されないときは <a id="mo" href="#" target="_blank" rel="noopener noreferrer">別の画面で開く</a></span><a class="b test" id="mtest" href="#" target="_blank" rel="noopener noreferrer">見終わったら 確認テストに答える</a></div>
+  </div>
+</div>
+<script src="qr.js"></script>
+<script>
+(function(){
+"use strict";
+var app=document.getElementById("app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function fail(t){app.innerHTML='<div class="wrap"><div class="msg"><p><b>このページを開けませんでした。</b></p><p>'+esc(t)+'</p><p>お手数ですが、届いたご案内のアドレスをそのまま開いてください。<br>ご不明な点は 有限会社小林塾（050-3696-4531／info@kobayashijuku.co.jp）までご連絡ください。</p></div></div>'}
+var id=location.search.slice(1).replace(/[^A-Za-z0-9_-]/g,""),key=location.hash.slice(1);
+if(!id||!key){fail("アドレスが途中で切れているようです。");return}
+if(!(window.crypto&&crypto.subtle)){fail("お使いのブラウザでは表示できません。新しいブラウザでお試しください。");return}
+fetch("d/"+id+".txt",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  var raw=b64u(t.trim()),iv=raw.slice(0,12),ct=raw.slice(12);
+  return crypto.subtle.importKey("raw",b64u(key),"AES-GCM",false,["decrypt"]).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k,ct)});
+}).then(function(buf){render(JSON.parse(new TextDecoder().decode(buf)))}).catch(function(){fail("アドレスが正しくないか、ページの公開が終わっています。")});
+
+var store={};try{store=JSON.parse(localStorage.getItem("kj_portal_"+id)||"{}")}catch(e){}
+function save(){try{localStorage.setItem("kj_portal_"+id,JSON.stringify(store))}catch(e){}}
+function view(f){return"https://drive.google.com/file/d/"+f+"/view"}
+function prev(f){return"https://drive.google.com/file/d/"+f+"/preview"}
+function dl(f){return"https://drive.google.com/uc?export=download&id="+f}
+function link(it){return it.url||view(it.file)}
+
+function render(D){
+  document.title=D.office+" 法定研修ページ"+(D.role==="admin"?"（管理者用）":"")+"｜有限会社小林塾";
+  var A=D.role==="admin",h="";
+  h+='<header><div class="wrap"><div class="k">'+esc(D.pack)+'</div><h1>'+esc(D.office)+'　法定研修ページ'+(A?'<br><span style="font-size:.7em">管理者用</span>':'')+'</h1><span class="p">'+esc(D.plan)+'</span></div></header><main class="wrap">';
+  if(A)h+='<div class="adm"><b>このページは管理者用です。</b>職員のみなさんには、下の「職員用ページ」を配ってください。このページのアドレスは職員に送らないでください。</div>';
+  if(A)h+=adminTop(D);
+  h+='<div class="steps"><div><b>1</b><span>動画を見る</span><small>1本 約5分。スマホで見られます</small></div><div><b>2</b><span>テストに答える</span><small>お名前・キーワード・5問</small></div><div><b>3</b><span>おわり</span><small>受講が自動で記録されます</small></div></div>';
+  h+='<h2>研修動画と確認テスト</h2>';
+  if(D.plan.indexOf("標準")>=0)h+='<p style="font-size:14px;color:var(--ink2);margin:-4px 0 12px">各テーマ、<b>基礎編 → 場面別編 → 判断ワーク編</b>の順に見てください。</p>';
+  D.themes.forEach(function(t,ti){
+    h+='<section class="theme"><div class="th" style="background:'+esc(t.color)+'"><b>'+esc(t.no+" "+t.name)+'</b><small>'+t.videos.length+'本</small></div>';
+    t.videos.forEach(function(v,vi){
+      var k=ti+"-"+vi,s=store[k]||{},st=s.t?'<span class="st ok">テスト回答済み（この端末）</span>':(s.v?'<span class="st">見た（この端末）</span>':'<span class="st">まだ</span>');
+      h+='<div class="vid"><div><div class="t">'+(t.videos.length>1?'動画'+v.v+' '+esc(v.hen):esc(t.full))+'<small>約'+(v.min||5)+'分</small></div>'+st+'</div><div class="btns">'+
+        '<button class="b play" type="button" data-k="'+k+'">▶ 見る</button>'+
+        (v.test?'<a class="b test" href="'+esc(v.test)+'" target="_blank" rel="noopener noreferrer" data-t="'+k+'">テストに答える</a>':'<a class="b" aria-disabled="true">テスト準備中</a>')+'</div></div>';
+    });
+    if(t.docs&&t.docs.length)h+='<div class="docs"><span>資料：</span>'+t.docs.map(function(d){return'<a href="'+esc(link(d))+'" target="_blank" rel="noopener noreferrer">'+esc(d.name)+'</a>'}).join("")+'</div>';
+    h+='</section>';
+  });
+  if(D.staffGuide)h+='<p style="font-size:14px"><a href="'+esc(view(D.staffGuide))+'" target="_blank" rel="noopener noreferrer">研修の受け方（職員向けの説明・PDF）</a></p>';
+  if(A)h+=adminBottom(D);
+  h+='<h2>よくある質問</h2>'+faq(A?D.faqAdmin:D.faq);
+  var subj=encodeURIComponent("【研修ページ】"+D.office+"　ご質問");
+  h+='<div class="ask"><b>わからないことがあれば</b><a class="b test" href="mailto:'+esc(D.contact.mail)+'?subject='+subj+'">メールで質問する</a><a class="b line" href="tel:'+esc(D.contact.tel.replace(/-/g,""))+'">電話 '+esc(D.contact.tel)+'</a></div>';
+  h+='</main><footer><div class="wrap">'+esc(D.pack)+'｜有限会社小林塾　TEL '+esc(D.contact.tel)+'／'+esc(D.contact.mail)+'<br>このページは '+esc(D.office)+' さま専用です。'+(D.updated?'（'+esc(D.updated)+' 更新）':'')+'</div></footer>';
+  app.innerHTML=h;
+  bind(D);
+  if(A&&D.admin.staffUrl&&window.qrcode){var q=qrcode(0,"M");q.addData(D.admin.staffUrl);q.make();document.getElementById("qr").innerHTML=q.createImgTag(5,4);document.querySelector("#qr img").alt="職員用ページのQRコード"}
+}
+function adminTop(D){
+  var a=D.admin,h='<h2>まずここから</h2><div class="cards">';
+  h+='<div class="card main"><h3>受講状況を見る</h3><p>職員ごとの受講日・点数・キーワードが自動で並びます。まだの人は「未受講」と赤く出ます。</p><a class="b test" href="'+esc(a.record)+'" target="_blank" rel="noopener noreferrer">受講状況を開く</a></div>';
+  h+='<div class="card wide"><h3>職員用ページを配る</h3><div class="share"><div id="qr"></div><div><p>このQRを休憩室に貼るか、下のアドレスをLINE・メールで送ってください。</p><div class="url" id="su">'+esc(a.staffUrl)+'</div><button class="b line" type="button" id="cp">アドレスをコピー</button></div></div></div>';
+  if(a.manualVideos&&a.manualVideos.length)h+='<div class="card"><h3>使い方の動画（管理者向け）</h3><p>届いてから記録を残すまでを、章ごとに見られます。</p><ul class="list">'+a.manualVideos.map(function(m,i){return'<li><a href="#" data-mv="'+i+'">'+esc(m.name)+'</a></li>'}).join("")+'</ul></div>';
+  h+='</div>';return h;
+}
+function adminBottom(D){
+  var a=D.admin,h='<h2>資料・ひな形</h2><div class="cards">';
+  (a.sections||[]).forEach(function(s){h+='<div class="card"><h3>'+esc(s.title)+'</h3>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'<ul class="list">'+s.items.map(function(it){return'<li><a href="'+esc(link(it))+'" target="_blank" rel="noopener noreferrer">'+esc(it.name)+'</a></li>'}).join("")+'</ul></div>'});
+  h+='<div class="card"><h3>まとめてダウンロード</h3><p>動画・資料をまとめてパソコンに保存できます（Googleドライブが開きます。右上の「すべてダウンロード」）。</p><a class="b line" href="'+esc(a.folder)+'" target="_blank" rel="noopener noreferrer">納品フォルダを開く</a></div>';
+  h+='</div>';return h;
+}
+function faq(list){return(list||[]).map(function(f){return'<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join("")}
+function bind(D){
+  var m=document.getElementById("m"),mv=document.getElementById("mv"),mt=document.getElementById("mt"),mo=document.getElementById("mo"),mtest=document.getElementById("mtest");
+  function open(title,file,test,tall,k){
+    mt.textContent=title;mv.className="mv"+(tall?" tall":"");mv.innerHTML='<iframe src="'+esc(prev(file))+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title)+'"></iframe>';
+    mo.href=view(file);
+    if(test){mtest.style.display="";mtest.href=test;mtest.dataset.t=k||""}else mtest.style.display="none";
+    m.classList.add("on");document.getElementById("mx").focus();
+    if(k){store[k]=store[k]||{};store[k].v=1;save()}
+  }
+  function close(){m.classList.remove("on");mv.innerHTML="";refresh()}
+  function refresh(){document.querySelectorAll("[data-k]").forEach(function(b){var s=store[b.dataset.k]||{},el=b.closest(".vid").querySelector(".st");if(s.t){el.className="st ok";el.textContent="テスト回答済み（この端末）"}else if(s.v){el.className="st";el.textContent="見た（この端末）"}})}
+  document.getElementById("mx").onclick=close;
+  m.addEventListener("click",function(e){if(e.target===m)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on"))close()});
+  document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var p=b.dataset.k.split("-"),t=D.themes[+p[0]],v=t.videos[+p[1]];open(t.no+" "+t.name+(t.videos.length>1?"　動画"+v.v+" "+v.hen:""),v.file,v.test,v.tall!==false,b.dataset.k)}});
+  document.addEventListener("click",function(e){var a=e.target.closest("[data-t]");if(a&&a.dataset.t){store[a.dataset.t]=store[a.dataset.t]||{};store[a.dataset.t].t=1;save();setTimeout(refresh,300)}});
+  document.querySelectorAll("[data-mv]").forEach(function(a){a.onclick=function(e){e.preventDefault();var x=D.admin.manualVideos[+a.dataset.mv];open(x.name,x.file,"",false,"")}});
+  var cp=document.getElementById("cp");if(cp)cp.onclick=function(){var u=D.admin.staffUrl;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){cp.textContent="コピーしました"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("su"));var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent="選択しました。コピーしてください"})};
+}
+})();
+</script>
+</body>
+</html>
