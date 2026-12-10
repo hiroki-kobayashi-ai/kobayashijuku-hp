@@ -186,7 +186,12 @@ def ga_tag():
             'try{if(n==="1")localStorage.setItem("lp_nostat","1");if(n==="0")localStorage.removeItem("lp_nostat");if(localStorage.getItem("lp_nostat")==="1")return;}catch(e){}'
             f'var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={gid}";document.head.appendChild(s);'
             'window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());'
-            f'var c={{}},src=q.get("src");if(src){{c.campaign_source=src;c.campaign_medium="referral";}}gtag("config","{gid}",c);}})();</script>')
+            f'var c={{}},src=q.get("src");if(src){{c.campaign_source=src;c.campaign_medium="referral";}}gtag("config","{gid}",c);'
+            # 2026-12-10 申込の計測：メール・電話・LINEのボタンを押したら記録（研修ページなど全ページ共通）
+            'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;'
+            'var h=a.getAttribute("href")||"",m=h.indexOf("mailto:")===0?"mail":h.indexOf("tel:")===0?"tel":/line\\.me\\//.test(h)?"line":"";'
+            'if(m)gtag("event","contact_click",{method:m,page_path:location.pathname,transport_type:"beacon"});},true);'
+            '})();</script>')
 
 def org_ld():
     return json.dumps({
