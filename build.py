@@ -739,13 +739,29 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <tr><td>集合研修キット（60分・120分の進行ガイド・「当たる？当たらない？」カード・事例シート・ロールプレイ台本）</td><td>—</td><td class="y">○</td></tr>
 <tr><td>訓練キット（グループホーム・日中活動・居宅介護・相談支援ごとの机上訓練シナリオ・訓練記録票）</td><td>—</td><td class="y">○</td></tr>
 <tr><td>研修記録票・受講報告書・未受講者フォロー票</td><td>—</td><td class="y">○</td></tr>
+<tr><td>御社専用の研修ページ（職員用・管理者用）</td><td>○</td><td class="y">○</td></tr>
 <tr><td>放デイ・児発の5本目「安全計画・送迎」</td><td>○</td><td class="y">○</td></tr>
 </tbody></table>
 <p class="note">※標準版の場面別編・判断ワーク編の動画は、準備ができしだい順次お届けします。</p>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
+<section class="bg2"><div class="wrap">{label("御社専用の研修ページ","Your page")}<h2 class="t" style="margin-bottom:16px">全プランに、御社専用の研修ページが付きます。</h2>
+<p class="lead" style="margin-bottom:26px">お届けするのは、ファイルの入ったフォルダだけではありません。職員さんが開くページと、管理者さまが開くページの2つをお作りします。職員さんは「見る」「テストに答える」を押すだけ。管理者さまは、受講状況も資料も、このページから開けます。</p>
+<div style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:end" class="rv kportal">
+<figure style="margin:0"><img src="/img/kenshu/portal_admin.jpg" alt="管理者用ページの画面（見本）" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)"><figcaption style="font-size:13px;color:var(--mute);margin-top:8px"><b>管理者用ページ</b>：受講状況を開く・職員用ページのQRとアドレス・資料とひな形・使い方の動画</figcaption></figure>
+<figure style="margin:0;max-width:300px;justify-self:center"><div style="background:#111;border-radius:34px;padding:10px"><img src="/img/kenshu/portal_staff.jpg" alt="職員用ページの画面（見本）" loading="lazy" style="width:100%;border-radius:26px;display:block"></div><figcaption style="font-size:13px;color:var(--mute);margin-top:8px"><b>職員用ページ</b>：スマホで開いて、見る → テストに答える</figcaption></figure>
+</div>
+<ul style="margin:26px 0 0;padding-left:1.2em;line-height:2">
+<li>職員さんには、QRコードを休憩室に貼るか、アドレスをLINE・メールで送るだけ。アプリもログインもいりません。</li>
+<li>テーマごとに、動画・確認テスト・配布資料が並びます。どこまで見たかも、ひと目で分かります。</li>
+<li>管理者用ページには、受講状況・法定要件の対応表・指針とBCPの記入例・議事録のひな形・使い方の動画がまとまっています。</li>
+<li>どちらのページも、アドレスを知っている方だけが開けます。検索には出ません。</li>
+</ul>
+<p class="note">※画面は見本です。お届けするページには、貴事業所の名前が入ります。</p>
+<style>@media(max-width:720px){{.kportal{{grid-template-columns:1fr!important}}}}</style>
+</div></section>
 <section><div class="wrap">{label("使い方の流れ","How to use")}<h2 class="t" style="margin-bottom:16px">買ったあと、誰が・いつ・何をするか。</h2>
 <p class="lead" style="margin-bottom:26px">オレンジが管理者、青が職員のすることです。1から順に進めれば、研修から記録までそろいます。<i class="fstd">標準版</i>の印は標準版だけの教材です。</p>
-<div class="flw"><div class="fs"><div class="fh"><span>1</span>準備</div><div class="fb fm"><b>管理者</b>早見表で回数を確かめ、年間計画を立てる。指針・BCPをひな形で整え、動画の案内を職員に配る</div><div class="fb fe"><b>職員</b>案内を受け取る（スマホがあれば準備は不要）</div></div><div class="fs"><div class="fh"><span>2</span>動画を見る</div><div class="fb fm"><b>管理者</b>見る期間（例：2週間）を決めて職員に伝える</div><div class="fb fe"><b>職員</b>スマホで動画を見る（各約5分）。<i class="fstd">標準版</i>は基礎編→場面別編→判断ワーク編の順</div></div><div class="fs"><div class="fh"><span>3</span>確認する</div><div class="fb fm"><b>管理者</b>受講記録の一覧で、まだの職員を確かめて声をかける。<i class="fstd">標準版</i>未受講者フォロー票に残す</div><div class="fb fe"><b>職員</b>動画の最後のQRコードから、確認テスト5問に答える（受講記録に自動で残る）</div></div><div class="fs"><div class="fh"><span>4</span>話し合う・訓練する<i class="fstd">標準版</i></div><div class="fb fm"><b>管理者</b>集合研修キットで進行する（60分・120分）。訓練キットで机上訓練を行う</div><div class="fb fe"><b>職員</b>カード・事例シートで話し合う。訓練で役割を受け持つ</div></div><div class="fs"><div class="fh"><span>5</span>記録・見直し</div><div class="fb fm"><b>管理者</b>受講記録・対応表・研修記録票をそろえる。委員会で指針・BCPを見直し、職員に知らせる</div><div class="fb fe"><b>職員</b>見直した指針・BCPの周知を受ける。<i class="fstd">標準版</i>受講報告書を書く</div></div></div><p class="floop">↻ 新しく職員を採用したときと、年2回目の研修は、2からくり返します。</p></div></section>
+<div class="flw"><div class="fs"><div class="fh"><span>1</span>準備</div><div class="fb fm"><b>管理者</b>早見表で回数を確かめ、年間計画を立てる。指針・BCPをひな形で整え、職員用ページを職員に配る</div><div class="fb fe"><b>職員</b>案内を受け取る（スマホがあれば準備は不要）</div></div><div class="fs"><div class="fh"><span>2</span>動画を見る</div><div class="fb fm"><b>管理者</b>見る期間（例：2週間）を決めて職員に伝える</div><div class="fb fe"><b>職員</b>スマホで動画を見る（各約5分）。<i class="fstd">標準版</i>は基礎編→場面別編→判断ワーク編の順</div></div><div class="fs"><div class="fh"><span>3</span>確認する</div><div class="fb fm"><b>管理者</b>受講記録の一覧で、まだの職員を確かめて声をかける。<i class="fstd">標準版</i>未受講者フォロー票に残す</div><div class="fb fe"><b>職員</b>動画の最後のQRコード、または職員用ページから、確認テスト5問に答える（受講記録に自動で残る）</div></div><div class="fs"><div class="fh"><span>4</span>話し合う・訓練する<i class="fstd">標準版</i></div><div class="fb fm"><b>管理者</b>集合研修キットで進行する（60分・120分）。訓練キットで机上訓練を行う</div><div class="fb fe"><b>職員</b>カード・事例シートで話し合う。訓練で役割を受け持つ</div></div><div class="fs"><div class="fh"><span>5</span>記録・見直し</div><div class="fb fm"><b>管理者</b>受講記録・対応表・研修記録票をそろえる。委員会で指針・BCPを見直し、職員に知らせる</div><div class="fb fe"><b>職員</b>見直した指針・BCPの周知を受ける。<i class="fstd">標準版</i>受講報告書を書く</div></div></div><p class="floop">↻ 新しく職員を採用したときと、年2回目の研修は、2からくり返します。</p></div></section>
 
 <section><div class="wrap">{label("届くもの","Contents")}<h2 class="t" style="margin-bottom:34px">買えば、研修の準備がまとめて終わります。</h2>
 <table class="tbl rv"><thead><tr><th>届くもの</th><th style="text-align:right">内容</th></tr></thead><tbody>
@@ -757,7 +773,8 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <tr><td>印刷用の資料<span class="sub">配布資料・紙の確認テスト・受講記録シート・委員会の議事録ひな型・研修記録ファイルの表紙</span></td><td class="y">PDF</td></tr>
 <tr><td>指針・BCPのひな形（記入例つき）<span class="sub">虐待防止のための指針／身体拘束等の適正化のための指針／感染症の予防及びまん延の防止のための指針／業務継続計画（BCP）。基準に沿った記入例が入ったWordなので、事業所名と体制を直すだけで使えます</span></td><td class="y">4種・Word</td></tr>
 <tr><td>委員会・訓練の記録ひな形<span class="sub">虐待防止委員会／身体拘束適正化検討委員会／感染対策委員会の議事録、BCPの研修・訓練記録</span></td><td class="y">4種</td></tr>
-<tr><td>ご利用マニュアル<span class="sub">管理者向け（受け取り方・受講記録の見方）と、職員向け（QRからの受け方）</span></td><td class="y">2冊</td></tr>
+<tr><td>御社専用の研修ページ<span class="sub">職員用（動画・確認テスト・資料）と管理者用（受講状況・資料・ひな形）の2ページ。アドレスを知っている方だけが開け、検索には出ません</span></td><td class="y">全プラン</td></tr>
+<tr><td>ご利用マニュアル<span class="sub">管理者向け（PDFと、章ごとに見られる使い方の動画）と、職員向け（研修の受け方）</span></td><td class="y">PDF・動画</td></tr>
 <tr><td>事業所名入り<span class="sub">動画の最後の画面と資料に、貴事業所の名前が入ります</span></td><td class="y">標準</td></tr>
 </tbody></table>
 <div style="margin-top:30px">{kbtn()}</div></div></section>
