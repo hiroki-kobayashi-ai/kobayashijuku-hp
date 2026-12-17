@@ -1370,6 +1370,8 @@ var sp=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),m=document.getEleme
 document.querySelectorAll('a.tl-go[href*="line.me/R/"]').forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();document.getElementById("tlmt").textContent="「"+a.getAttribute("data-tool")+"を使いたい」";m.classList.add("on");}});}});
 m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="tl-x")m.classList.remove("on");}});}})();</script>"""
             extra_head = dstyle
+            if slug == "kyuyo":
+                extra_head += '<style>@media(max-width:600px){.td-tb{table-layout:fixed;font-size:14px}.td-tb th,.td-tb td{padding:11px 7px;overflow-wrap:anywhere}.td-tb th:nth-child(n+2){width:19%;text-align:center;white-space:nowrap}}</style>'
             if t["name"] == "EC発送アシスト":
                 extra_head += '<link rel="stylesheet" href="../../assets/ec-pricing.css">'
             write(f"tools/{slug}/index.html", page(f"tools/{slug}/index.html", f"{t['name']}｜{pg['catch'][:30]}｜有限会社小林塾",
