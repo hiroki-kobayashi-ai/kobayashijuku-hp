@@ -1328,8 +1328,9 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
                 rows = "".join(f'<tr><td>{esc(f["t"])}</td><td class="c">○</td><td class="c">○</td></tr>' for f in pg["features"])
                 rows += "".join(f'<tr><td>{esc(x)}</td><td class="m">―</td><td class="c">○</td></tr>' for x in pro["points"] if "無料版のすべて" not in x)
                 rows += f'<tr><td>料金</td><td class="c">無料</td><td class="c">{esc(pro["price"])}</td></tr>'
+                plan_price = f'　<span style="white-space:nowrap">{esc(pro["price"])}</span>' if slug == "kyuyo" else ""
                 plan = (f'<section class="bg2"><div class="wrap">{label("無料版と有料版","Plans")}<h2 class="t" style="margin:12px 0 10px">まずは無料版で。手間を減らしたくなったら有料版へ。</h2>'
-                        f'<p style="margin:0 0 22px;color:var(--ink2)">{esc(pro.get("head") or "")}。PCとスマホで同じデータを使え、ご自身のGoogleドライブに保存されます。<b>ご契約1つで、ご本人を含め3人まで</b>（社員の方など）同じ料金でお使いいただけます。</p>'
+                        f'<p style="margin:0 0 22px;color:var(--ink2)">{esc(pro.get("head") or "")}{plan_price}。PCとスマホで同じデータを使え、ご自身のGoogleドライブに保存されます。<b>ご契約1つで、ご本人を含め3人まで</b>（社員の方など）同じ料金でお使いいただけます。</p>'
                         f'<div style="overflow-x:auto"><table class="td-tb"><thead><tr><th>できること</th><th>無料版</th><th class="pro">有料版</th></tr></thead><tbody>{rows}</tbody></table></div>'
                         f'{ctas()}<p class="td-note">{free_note(t)}有料版はブラウザで使え、お申し込み後すぐにご利用いただけます。</p></div></section>')
             else:
