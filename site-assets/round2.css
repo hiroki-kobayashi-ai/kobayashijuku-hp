@@ -1,0 +1,51 @@
+/* The number and its unit are indivisible runs. Base the type scale on the space inside the box. */
+body.lum main figure.editionPicture{display:block;margin:0;position:relative;min-width:0;overflow:hidden;border-radius:5px;background:#f5f3eb;padding:0}
+body.lum main figure.editionPicture img{display:block;width:100%;height:auto;aspect-ratio:2752/1536;object-fit:cover;transform:none;opacity:1;border-radius:0;box-shadow:none}
+body.lum.site0 .concept{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,5vw,84px);align-items:center}
+body.lum.site0 .concept>div{min-width:0}
+body.lum.site0 .concept figure.editionPicture{margin-top:32px}
+body.lum.site0 .concept .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:22px}
+body.lum.site0 .concept .num{container-type:inline-size;min-width:0;max-width:none;margin:0;display:block;padding:clamp(16px,1.5vw,27px);background:#f5f4ed!important}
+body.lum.site0 .concept .num:before,body.lum.site0 .concept .num:after{display:none}
+body.lum.site0 .concept .num b{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 10px;line-height:1.15;letter-spacing:0;font-size:1rem}
+body.lum.site0 .concept .num b :is(span,small){white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;flex:none;display:inline-block;max-width:none;padding:0;margin:0;letter-spacing:0;line-height:1.25}
+body.lum.site0 .concept .num b span[data-count]{font:700 35px/1.1 SoraJP,sans-serif;font-size:clamp(24px,19cqi,49px);font-variant-numeric:tabular-nums;letter-spacing:-.032em}
+body.lum.site0 .concept .num b small{font:620 15px/1.55 SoraJP,sans-serif}
+body.lum.site0 .concept .num em{display:block;font:500 15px/1.7 SoraJP,sans-serif;letter-spacing:0;margin:0}
+body.lum.site0 #keiri figure.editionPicture{margin-top:20px}
+body.lum.site0 #movies .shootIntro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:6vw;margin-bottom:40px}
+body.lum.site0 #movies .shootIntro p.lead{margin:14px 0 0!important}
+body.lum.site1 #work .jobStory .heritagePhoto{padding:0 0 16px;background:#f7f1e7}
+body.lum.site1 #work .heritagePhoto img{aspect-ratio:2752/1536;object-fit:cover}
+body.lum.site1 #work .heritagePhoto figcaption{margin:15px auto 10px}
+body.lum.site1 #work .heritagePhoto ol{margin-inline:16px}
+body.lum.site1 section.msg{padding:clamp(46px,7vw,96px) 0;background:#f8f4e9!important;min-height:auto;text-align:left}
+body.lum.site1 section.msg>.w{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,.85fr);gap:clamp(28px,5vw,90px);align-items:center;max-width:1290px;width:87%;margin:auto}
+body.lum.site1 section.msg .w>.mb{max-width:100%;width:auto;padding:0;border:0;background:none;box-shadow:none;margin:0;display:block;text-align:left}
+body.lum.site1 section.msg .w .mb h2{font:700 clamp(24px,2.25vw,38px)/1.5 SoraJP,sans-serif;letter-spacing:.008em;margin:0 0 24px;text-align:left;text-wrap:balance}
+body.lum.site1 section.msg .w .mb p{font:450 clamp(16px,1.13vw,18px)/2 SoraJP,sans-serif;text-align:left;margin:0;max-width:none}
+body.lum.site1 section.msg .w .mb p+p{margin-top:1.05em}
+body.lum.site1 section.msg figure.editionPicture img{aspect-ratio:1.1;object-position:58% 50%}
+body.lum.site1 #company figure.editionPicture{margin:12px auto 38px}
+body.lum.site1 #company figure.editionPicture img{aspect-ratio:3.4;object-position:50% 50%}
+@media(max-width:1000px){
+ body.lum.site0 .concept{grid-template-columns:1fr}
+ body.lum.site0 .concept>div:first-child{display:grid;grid-template-columns:1fr 1.1fr;gap:0 25px;align-items:center}
+ body.lum.site0 .concept>div:first-child .label{align-self:end}
+ body.lum.site0 .concept>div:first-child h2{align-self:start}
+ body.lum.site0 .concept figure.editionPicture{margin:0;grid-column:2;grid-row:1/3}
+ body.lum.site1 section.msg>.w{grid-template-columns:minmax(0,1fr)}
+ body.lum.site1 section.msg figure.editionPicture img{aspect-ratio:2.4}
+}
+@media(max-width:690px){
+ body.lum.site0 .concept>div:first-child,body.lum.site0 #movies .shootIntro{display:block}
+ body.lum.site0 .concept figure.editionPicture,body.lum.site0 #movies figure.editionPicture{margin-top:22px}
+ body.lum.site0 .concept .nums{gap:11px}
+ body.lum.site0 .concept .num{padding:15px 12px}
+ body.lum.site0 .concept .num b{flex-direction:column;align-items:start}
+ body.lum.site0 .concept .num b span[data-count]{font-size:clamp(23px,22cqi,38px)}
+ body.lum.site0 .concept .num b small{font-size:14px}
+ body.lum.site0 .concept .num em{font-size:14px}
+ body.lum.site1 #company figure.editionPicture img,body.lum.site1 section.msg figure.editionPicture img{aspect-ratio:2752/1536}
+ body.lum.site1 section.msg .w .mb h2{font-size:clamp(20px,5.65vw,26px);text-wrap:pretty}
+}

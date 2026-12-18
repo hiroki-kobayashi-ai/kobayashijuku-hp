@@ -1,0 +1,41 @@
+body.lum :is(.hd,.sunHeader,footer,.logo) img.sunLogo{filter:none!important;opacity:1!important;transform:none!important;object-fit:contain!important;min-width:32px!important;min-height:32px!important;flex:none!important}
+body.lum .signatureEnd,body.lum .closingMark{display:block;clear:both;background:#fff;padding:22px 5vw;margin:0 auto;text-align:left}
+body.lum .closingMark,body.lum.site1 footer .fl .signedName{display:flex!important;align-items:center;gap:14px;color:#102e48!important;font:700 clamp(15px,1.55vw,20px)/1.5 SoraJP,sans-serif}
+body.lum.site1 footer .fl .signedName b{margin:0!important;color:inherit!important;font:inherit!important}
+body.lum footer .fl{display:block!important;min-width:0}
+body.lum footer .logo:has(.sunLogo){display:flex!important;align-items:center!important;gap:13px!important}
+body.lum .signedName,body.lum .closingMark,body.lum footer .logo:has(.sunLogo){margin:0 0 17px!important}
+body.lum footer .closingMark img.sunLogo{flex:0 0 42px!important;width:42px!important;max-width:42px!important;height:42px!important;margin:0!important}
+body.lum.site2 .sunHeader .sunLogo{width:32px!important;height:32px!important}
+body.lum.site2 .sunHeader .jpName{font-size:clamp(13px,3.45vw,18px)!important}
+body.lum footer .legalWord{white-space:normal!important;font:inherit;letter-spacing:.01em;color:inherit!important}
+body.lum .signedName,body.lum footer .logo:has(.sunLogo){color:#132542!important;padding:0!important;width:fit-content!important;max-width:100%;height:auto!important}
+body.lum footer .signedName .sunLogo{margin:0!important;flex-shrink:0}
+body.lum footer .logo:has(.sunLogo) *{color:#132542!important}
+body.lum .featurePair{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:4%;margin-bottom:clamp(45px,6vw,88px)}
+body.lum .featureSite{display:block;text-decoration:none;color:#132542;text-align:left;min-width:0}
+body.lum .featureSite img{display:block;width:100%;height:auto;border:1px solid #dfE7ed}
+body.lum .featureSite h3{font-size:clamp(19px,1.7vw,25px);line-height:1.5;margin:1em 0 .5em;font-weight:750}
+body.lum .featureSite p{font-size:16px;line-height:1.9;margin:0 0 .75em}
+body.lum .featureSite span,body.lum a.guideClip strong{font-weight:700;font-size:16px;color:#193853;text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+body.lum a.featureSite:hover span,body.lum a.guideClip:hover strong{color:#a63514}
+body.lum .filmReel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(12px,2.5vw,36px)}
+body.lum .filmReel a.watchClip{color:#132542!important;display:block;font-size:clamp(15px,1.18vw,18px);line-height:1.65;text-decoration:none;text-align:left}
+body.lum .watchClip .filmCover{display:block;position:relative;overflow:hidden;aspect-ratio:9/16;background:#ecf3f5}
+body.lum .watchClip .filmCover img{display:block;width:100%!important;height:100%!important;position:absolute;inset:0;object-fit:cover;object-position:center}
+body.lum .filmReel .filmTitle{padding-top:.9em;font-weight:650;color:#132542!important}
+body.lum .filmReel a:hover .filmTitle{text-decoration:underline;text-underline-offset:4px}
+body.lum .filmReel .use{position:absolute;top:10px;left:10px;padding:4px 10px;background:#fff;color:#132542!important;font-size:13px;font-weight:700}
+body.lum #functions #video:has(.guideClip){display:block;height:auto;width:100%;overflow:visible;margin:0 0 clamp(38px,5vw,80px);padding:0}
+body.lum a.guideClip{margin:auto;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,70px);width:min(90%,900px);padding:24px;background:white;text-decoration:none;text-align:left;color:#132542}
+body.lum a.guideClip .filmCover{width:clamp(138px,16vw,210px);flex:none}
+body.lum a.guideClip h3{font-size:clamp(21px,2vw,31px);line-height:1.5;margin:0}
+body.lum a.guideClip p{font-size:16px;line-height:1.8;margin:12px 0 18px}
+@media(max-width:760px){
+body.lum .featurePair{grid-template-columns:auto;gap:40px}body.lum .featureSite p{font-size:15px}
+body.lum .filmReel{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+body.lum .filmReel .use{top:6px;left:6px;font-size:11px;padding:3px 7px}
+body.lum a.guideClip{padding:16px;gap:16px}body.lum a.guideClip .filmCover{width:34%}body.lum a.guideClip h3{font-size:18px}body.lum a.guideClip p,body.lum a.guideClip strong{font-size:14px}
+body.lum .closingMark,body.lum.site1 footer .fl .signedName{font-size:15px!important;gap:10px;padding-inline:0}
+}
+@media print{body.lum :is(header,footer) img.sunLogo{display:block!important;width:12mm!important;height:12mm!important;print-color-adjust:exact}body.lum footer{break-inside:avoid}}

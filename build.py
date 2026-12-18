@@ -1476,7 +1476,45 @@ document.getElementById("stop").onclick=function(){{try{{if(window.gtag)gtag("ev
 def write(rel, s):
     p = D(rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w", encoding="utf-8").write(s)
+    _publish_page(p, s)
+
+# Preserve the published design while continuing to refresh the original feeds.
+def _publish_page(path, new_html):
+    from pathlib import Path
+    import re
+    path = Path(path)
+    if not path.is_file():
+        path.write_text(new_html, encoding="utf-8")
+        return
+    live = path.read_text(encoding="utf-8")
+    if 'name="site-edition"' not in live:
+        path.write_text(new_html, encoding="utf-8")
+        return
+    # Only tag the parts that are updated from news and column data.
+    def blocks(s, tag, cls):
+        for m in re.finditer('<'+tag+r'\s+class="'+cls+r'"[^>]*>', s):
+            level = 1
+            for x in re.finditer(r'</?'+tag+r'(?:\s[^>]*)?>', s[m.end():]):
+                level += (-1 if x[0][1]=='/' else 1)
+                if not level:
+                    yield m.end(),m.end()+x.start()
+                    break
+    for tag, cls in [('div','cols'), ('div','cls'), ('ul','news'), ('div','taglist'), ('div','ig-grid')]:
+        for (a,b),(c,d) in reversed(list(zip(blocks(live,tag,cls),blocks(new_html,tag,cls)))):
+            part = new_html[c:d]
+            if not part.strip():continue
+            # Only replace the auto-generated region on an actual feed change.
+            def key(s):
+                return (re.findall(r'(?:href|src|data-tag)="([^"]*)"',s),re.sub(r'\s+','',''.join(re.split(r'<[^>]*>',s))))
+            if cls == 'cols':
+                links = lambda body: re.findall(r'<a\b[^>]*?href="([^"]+)"',body)
+                if links(live[a:b])==links(part): continue
+                approved = {links(card)[0]:card for card in re.findall(r'<a\b[^>]*>.*?</a>',live[a:b],re.S) if links(card)}
+                part = re.sub(r'<a\b[^>]*>.*?</a>',lambda m:approved.get((links(m[0])or[''])[0],m[0]),part,flags=re.S)
+            if key(live[a:b]) != key(part):
+                live = live[:a]+part+live[b:]
+    if live != path.read_text(encoding="utf-8"):
+        path.write_text(live, encoding="utf-8")
 
 if __name__ == "__main__":
     if os.environ.get("NO_FETCH") != "1":
