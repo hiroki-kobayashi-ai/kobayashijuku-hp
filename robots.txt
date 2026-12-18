@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /kenshu/p/
+Disallow: /preview-0166e15a5153f4bbda7474078b/
 Sitemap: https://kobayashijuku.co.jp/sitemap.xml
