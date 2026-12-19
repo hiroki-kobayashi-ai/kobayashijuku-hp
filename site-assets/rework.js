@@ -12,17 +12,22 @@
   const input=q('#catalogueFind'),groups=all('.catalogueGroup')
   const normalize=t=>t.normalize('NFKC').replace(/\s/g,'').toLowerCase()
   function filter(){
-   let n=0
+   let n=0,video=false
    const key=normalize(input.value)
    for(const group of groups){
     const cards=all('.catalogueItem',group)
+    if(!cards.length && group.querySelector('.vd[data-id]')){
+     group.hidden=!!key&&!normalize(group.textContent).includes(key)
+     if(!group.hidden)video=true
+     continue
+    }
     for(const card of cards){
      card.hidden=!!key&&!normalize(card.textContent+q('h2',group).textContent).includes(key)
      if(!card.hidden)n++
     }
     group.hidden=cards.every(c=>c.hidden)
    }
-   q('#catalogueCount').textContent=key?(n?n+'件':'該当なし'):'全'+n+'件'
+   q('#catalogueCount').textContent=key?(n?n+'件':video?'研修動画の見本':'該当なし'):'全'+n+'件'
   }
   input.addEventListener('input',filter)
   for(const link of all('.quickCategories a'))link.addEventListener('click',()=>{input.value='';filter()})
