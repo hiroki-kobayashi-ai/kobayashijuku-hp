@@ -9,7 +9,7 @@ body.ed :is(.hd,header),body.ed .sunHeader{background-color:white}
 body.ed :where(.sec.gy,.bg2,.homeFees,.limits,.faq.measure){background-color:var(--pale)}
 body.ed figure.edition-photo,body.ed figure.casephoto{margin:0;padding:0;overflow:hidden;background:var(--pale);position:relative;border:0;box-shadow:none;isolation:isolate}
 body.ed img.edshot,.ed .diagram>img.edshot{position:static!important;inset:auto!important;display:block!important;transform:none!important;opacity:1!important;object-fit:cover!important;object-position:50% 48%;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;border-radius:0!important;margin:0!important;filter:none!important;box-shadow:none}
-body.ed figure.wide-intro{width:100vw!important;max-width:none!important;left:50%;margin-left:-50vw!important;aspect-ratio:auto;height:clamp(385px, min(42vw,58vh),700px);border-radius:0!important;display:block;align-self:stretch}
+body.ed figure.wide-intro{width:100%!important;max-width:100%!important;left:auto;margin-left:0!important;aspect-ratio:auto;height:clamp(385px, min(42vw,58vh),700px);border-radius:0!important;display:block;align-self:stretch}
 .ed-g .hero .scene::before,.ed-g .hero .scene:after,body.ed .photoHead::before,body.ed .photoHead::after,.ed :is(.photoHead,.casephoto) .nativePhoto:before,.ed :is(.photoHead,.casephoto) .nativePhoto:after,.ed .jobStory .casephoto:before{display:none!important}
 body.ed .sunHero.photoHead,body.ed .hero.photoHead,body.ed .serviceHero.photoHead{padding:0!important;display:block!important;position:relative;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;gap:0!important;margin:0 auto!important;background:#fff!important;color:var(--ink)!important;overflow:visible!important;border-radius:0!important}
 body.ed .photoHead .sunWords,body.ed .photoHead>.heroWords,body.ed-g .photoHead>:is(.measure,.wide){display:block!important;position:relative!important;inset:auto!important;transform:none!important;margin:auto!important;padding:clamp(28px,3.2vw,62px) 0!important;width:var(--page)!important;max-width:1260px!important;height:auto!important;min-height:0!important;opacity:1!important;text-align:left;background:white!important}
@@ -119,3 +119,15 @@ body.ed-k .photoHead>.crumb{position:relative!important;left:auto!important;tran
 
 /* hands */
 body.ed figure.wide-intro img.edshot[data-photo="G03"]{object-position:50% 91%!important}
+
+/* Match the available page width even when scrollbars occupy layout space. */
+@supports (width: 1cqi) {
+ html:has(> body.ed figure.wide-intro) { container-type: inline-size; }
+ body.ed figure.wide-intro { width:100cqi!important;max-width:none!important;left:50%;margin-left:-50cqi!important }
+}
+
+body.ed-k.reading26.kind-product .sunFoot:has(> #links24){display:flex!important;flex-direction:column;gap:0!important;align-items:stretch;width:94%;max-width:1216px}
+body.ed-k.reading26.kind-product .sunFoot:has(> #links24)>*{box-sizing:border-box;width:100%!important;min-width:0}
+body.ed-k.reading26.kind-product .sunFoot #sunFaq{text-align:center}
+body.ed-k.reading26.kind-product .sunFoot #sunFaq a{display:inline-block;padding:8px 12px}
+body.ed-k.kind-lesson table.tbl td.y:last-child{white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-break:strict}
