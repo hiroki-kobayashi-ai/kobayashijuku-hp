@@ -28,7 +28,7 @@
   document.querySelectorAll(".vd").forEach(function(b){
     b.addEventListener("click", function(){
       if(!modal) return;
-      modal.querySelector(".fr").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="動画"></iframe>';
+      modal.querySelector(".fr").innerHTML = '<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="動画"></iframe>';
       modal.classList.add("open");
       if(window.gtag) gtag("event","video_open",{video_id:b.dataset.id});
     });

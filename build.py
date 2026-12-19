@@ -1341,7 +1341,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
                       f'<div class="td-mk rv">{esc(pg["market"])}<br><b>{esc(t["name"])}は、' + (f'無料版から始められ、有料版でも{esc(pro["price"])}です。' if pro else '無料でお使いいただけます。') +
                       '</b>当社の業務で実際に使うことを前提に、市販の有料ソフトと同じ水準の使いやすさを目指して作っています。</div></div></section>') if pg.get("market") else ""
             vid = (f'<section id="video" style="padding-bottom:0;scroll-margin-top:80px"><div class="wrap">{label("紹介動画","Video")}<h2 class="t" style="margin:12px 0 18px">{esc(t["name"])}が、動画でわかります</h2>'
-                   f'<div class="td-vid rv"><iframe src="https://www.youtube-nocookie.com/embed/{esc(t["video"])}?rel=0" title="{esc(t["name"])}の紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></section>') if t.get("video") else ""
+                   f'<div class="td-vid rv"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/{esc(t["video"])}?rel=0" title="{esc(t["name"])}の紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></section>') if t.get("video") else ""
             others = "".join(f'<a href="../{tslug(o)}/">{esc(o["name"])}</a>' for o in all_tools if o["name"] != t["name"] and any(o in cc["items"] and t in cc["items"] for cc in TOOLS))
             body = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../../index.html">トップ</a> ／ <a href="../">無料ツール集</a> ／ {esc(t["name"])}</div>
