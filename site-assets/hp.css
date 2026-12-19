@@ -53,9 +53,8 @@ body.lum .reading{width:min(88vw,1420px);margin:5vw auto;display:grid;grid-templ
 .lum .proofFigures strong{display:block;font:600 clamp(65px,7.7vw,151px)/1.15 SoraJP;color:var(--sun);font-variant-numeric:tabular-nums}
 .lum .nativePhoto{grid-area:1/2/4/3;display:block;position:relative;margin:0;align-self:center;overflow:hidden;width:100%}
 .lum .nativePhoto img{display:block;width:100%;max-height:33vw;object-fit:contain;transform:translateY(calc((var(--focus,0) - .5)*12px));background:white}
-.lum .nativePhoto figcaption,.lum .practice figcaption{font:450 13px/1.8 SoraJP;text-align:right;margin:15px 0 0}
-.lum :is(.practice,.sapporo){margin:35px auto;width:min(100%,1050px)}
-.lum .practice img{width:100%;max-height:350px;object-fit:cover}
+.lum .nativePhoto figcaption{font:450 13px/1.8 SoraJP;text-align:right;margin:15px 0 0}
+.lum .sapporo{margin:35px auto;width:min(100%,1050px)}
 .lum .sapporo img{width:100%;max-height:460px;object-fit:cover}
 .lum.site1 #gallery .gl{display:block;width:100%;height:auto;transform:none;overflow:visible;animation:none}
 .lum.site1 .gl .sapporo img{display:block;width:100%;height:auto;min-width:0}
