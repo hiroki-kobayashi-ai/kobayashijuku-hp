@@ -14,7 +14,7 @@ const derive=async code=>{
 };
 const verify=async key=>{let box=bytes('ZXLkWjEaUUC-NZcoCEZlSmLLA-S43jAqDhVq_s6DjimnyLWx8vP7YzkoRds');await crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12),additionalData:enc.encode(path+'1')},key,box.slice(12))};
 const unpack=async key=>{
- const r=await fetch('content.bin?v=93f000d7676e',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+ const r=await fetch('content.bin?v=a5e959a3eb32',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
  if(!r.ok)throw Error();
  const buf=new Uint8Array(await r.arrayBuffer());
  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:enc.encode(path+'2')},key,buf.slice(12));
