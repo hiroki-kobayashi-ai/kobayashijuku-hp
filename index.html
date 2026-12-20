@@ -20,6 +20,12 @@
 .takeoffStage .heroCopy .hcSmall{display:block;font-size:clamp(14px,1.25vw,19px);font-weight:600;letter-spacing:.08em;margin:0 0 .7em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .takeoffStage .heroCopy .hcBig{display:block;font-size:clamp(30px,4.3vw,66px);font-weight:800;line-height:1.25;letter-spacing:.02em;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .takeoffStage .heroCopy .hcBig span{display:inline-block}
+.takeoffStage .heroCopy .hcLinks{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(16px,1.8vw,26px) 0 0;pointer-events:auto}
+.takeoffStage .heroCopy .hcLinks a{display:flex;flex-direction:column;gap:2px;min-width:180px;padding:11px 18px 12px;border-radius:10px;background:rgba(255,255,255,.94);color:#0b2a4a;text-decoration:none;font-weight:800;font-size:clamp(15px,1.15vw,18px);line-height:1.3;box-shadow:0 6px 22px rgba(4,20,40,.22);transition:transform .2s,box-shadow .2s}
+.takeoffStage .heroCopy .hcLinks a small{font-weight:600;font-size:12px;color:#3d5874;letter-spacing:.02em}
+.takeoffStage .heroCopy .hcLinks a:hover,.takeoffStage .heroCopy .hcLinks a:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(4,20,40,.3)}
+.takeoffStage .heroCopy .hcLinks a::after{content:"→";position:absolute;opacity:0}
+
 @media (max-width:720px){.takeoffStage .heroCopy{display:none}}
 @media (min-width:721px){.sunWords .firm{display:none}}
 @media (prefers-reduced-motion:reduce){.takeoffStage .heroCopy{transition:none;opacity:1;transform:none}}
@@ -36,7 +42,7 @@
 <source media="(max-width: 720px)" src="site-assets/takeoff-small.mp4?v=pace1" type="video/mp4"/>
 <source src="site-assets/takeoff.mp4?v=pace1" type="video/mp4"/>
 </video>
-<div class="heroCopy" id="heroCopy"><span class="hcSmall">2000年設立　教育・研修・改善指導、四半世紀。</span><span class="hcBig"><span>札幌から、</span><span>全国の小さな会社へ。</span></span></div>
+<div class="heroCopy" id="heroCopy"><span class="hcSmall">2000年設立　教育・研修・改善指導、四半世紀。</span><span class="hcBig"><span>札幌から、</span><span>全国の小さな会社へ。</span></span><nav class="hcLinks" aria-label="ご相談の入口"><a href="shachojuku/"><small>社長と社員のAI研修</small>AI社長塾</a><a href="jimukyoku/"><small>会社の事務をAIで回す</small>AI事務局</a><a href="tools/"><small>画面を見て選べる</small>32本のソフト</a></nav></div>
 <div aria-hidden="true" aria-label="紙飛行機の立体。ドラッグと左右キーで回転できます" class="flight" data-k="" inert="" role="img" tabindex="0"><svg viewbox="0 0 560 380"><path d="M43 94 538 37 171 319 182 158Z" fill="#f05226"></path><path d="m182 158-11 161 62-123L538 37Z" fill="#a72d22"></path><path d="M43 94 538 37 182 158Z" fill="#ff9264"></path></svg></div></div>
 <div aria-label="映像の操作" class="takeoffControls" role="group">
 <button class="expandFilm" type="button">全画面</button>
