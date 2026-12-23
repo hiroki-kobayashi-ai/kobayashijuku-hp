@@ -8,3 +8,10 @@
   - SNS・チャンネル・GA4：`data/site.json`
   - コラム：`column/posts/YYYY-MM-DD-名前.md`（先頭に title / date / tag / description）
 - 更新は GitHub Actions（`.github/workflows/build.yml`）が毎朝6:10と、上のファイルを変えたときに自動で行います。
+
+## 規約・個人情報・特商法のページ（2026-12-23 法務部）
+
+- `terms.html`・`privacy.html`・`tokushoho.html`・`kiyaku*.html` は、**公開中のHTMLが正本**です。HTMLを直接直します。`build.py` の中の同じページの文は古い版で、公開中のページには使われません。
+- 正本の文は、マイドライブ「10_法務部」の文書です。文を変えるときは、法務部の文書を先に直し、改定日を書き足します。
+- 値段や条件を変えたら、`tokushoho.html` と各規約の金額もそろえます。
+- 日付の決まった切り替え：2027年1月1日に動画の「初回80%OFF」を終える。2027年2月1日に法定研修動画を19,800円（税別）へ。

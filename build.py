@@ -1446,7 +1446,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kenshu/", "kenshu/kaigo/", "shachojuku/", "tools/", "jimukyoku/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kiyaku.html", "kiyaku-shachojuku.html", "kiyaku-kenshu.html", "kiyaku-douga.html", "kiyaku-homepage.html", "kiyaku-free.html", "kenshu/", "kenshu/kaigo/", "shachojuku/", "tools/", "jimukyoku/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /kenshu/p/\nDisallow: /preview-0166e15a5153f4bbda7474078b/\nSitemap: {BASE}sitemap.xml\n")
