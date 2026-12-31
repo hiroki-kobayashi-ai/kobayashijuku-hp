@@ -741,9 +741,9 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <div class="rv d1" style="max-width:300px"><button class="vd" data-id="aIK2_FNcEIM"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/aIK2_FNcEIM/oardefault.jpg" alt="虐待防止研修の見本"><span class="tg">見本・約60秒</span><span class="pl"></span></div><div class="tt">障害福祉事業所向け｜虐待防止研修（見本）</div></button></div>
 </div></section>
 
-<section class="bg2"><div class="wrap">{label("2つのプラン","Plans")}<h2 class="t" style="margin-bottom:20px">基礎版と標準版。<br>2027年1月31日までは、標準版が4,900円（税別）。</h2>
-<p class="lead" style="margin-bottom:30px">基礎版は、各テーマ1本の動画と記録・ひな形のセット。標準版は、各テーマ3本の動画に、集合研修キット・訓練キット・記録の様式まで入った全部入りです。2027年1月31日お申し込み分までは、標準版を4,900円（税別）でお届けします。2月からは基礎版9,800円（税別）・標準版19,800円（税別）で、基礎版から標準版へは差額の10,000円（税別）で切り替えられます。</p>
-<table class="tbl rv"><thead><tr><th>届くもの</th><th>基礎版<br>9,800円（税別）<br><small>2027年2月から</small></th><th style="text-align:right">標準版<br>19,800円 → 今だけ4,900円（税別）</th></tr></thead><tbody>
+<section class="bg2"><div class="wrap">{label("2つのプラン","Plans")}<h2 class="t" style="margin-bottom:20px">シンプル版と標準版。<br>2027年1月31日までは、標準版が4,900円（税別）。</h2>
+<p class="lead" style="margin-bottom:30px">シンプル版は、各テーマ1本の動画と記録・ひな形のセット。標準版は、各テーマ3本の動画に、集合研修キット・訓練キット・記録の様式まで入った全部入りです。2027年1月31日お申し込み分までは、標準版を4,900円（税別）でお届けします。2月からはシンプル版9,800円（税別）・標準版19,800円（税別）で、シンプル版から標準版へは差額の10,000円（税別）で切り替えられます。</p>
+<table class="tbl rv"><thead><tr><th>届くもの</th><th>シンプル版<br>9,800円（税別）<br><small>2027年2月から</small></th><th style="text-align:right">標準版<br>19,800円 → 今だけ4,900円（税別）</th></tr></thead><tbody>
 <tr><td>研修動画</td><td>4本（各テーマの基礎編）</td><td class="y">12本（基礎編・場面別編・判断ワーク編）</td></tr>
 <tr><td>確認テスト・受講記録の一覧</td><td>4テーマ分</td><td class="y">12本分</td></tr>
 <tr><td>法定要件の対応表・印刷用の資料</td><td>○</td><td class="y">○</td></tr>
@@ -792,7 +792,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 
 <section><div class="wrap">{label("届くもの","Contents")}<h2 class="t" style="margin-bottom:34px">買えば、研修の準備がまとめて終わります。</h2>
 <table class="tbl rv"><thead><tr><th>届くもの</th><th style="text-align:right">内容</th></tr></thead><tbody>
-<tr><td>研修動画（標準版は12本・基礎版は4本）<span class="sub">虐待防止／身体拘束等の適正化／感染症の予防とまん延防止／業務継続計画（BCP）。標準版は各テーマ3本（基礎編・場面別編・判断ワーク編）</span></td><td class="y">各 約5分</td></tr>
+<tr><td>研修動画（標準版は12本・シンプル版は4本）<span class="sub">虐待防止／身体拘束等の適正化／感染症の予防とまん延防止／業務継続計画（BCP）。標準版は各テーマ3本（基礎編・場面別編・判断ワーク編）</span></td><td class="y">各 約5分</td></tr>
 <tr><td>管理者専用の使い方動画<span class="sub">届いてから記録を残すまでを、章ごとに見られる動画（6本・通しで約8分）。準備・職員への配り方・受講状況の見方・記録のそろえ方まで、見ればそのまま進められます。管理者用ページからいつでも見られます</span></td><td class="y">全プラン</td></tr>
 <tr><td>放デイ・児発の事業所さまは、5本目「安全計画・送迎」つき<span class="sub">安全計画・設備の安全点検・研修と訓練・保護者への周知・送迎時の乗降の所在確認・安全装置の点検。安全計画のひな形（記入例つき）・乗降チェック表・ヒヤリ・ハット記録用紙もお付けします</span></td><td class="y">同じ料金</td></tr>
 <tr><td>スマホの確認テスト<span class="sub">動画の最後のQRコードから、名前・キーワード・5問に答えるだけ</span></td><td class="y">各5問</td></tr>
@@ -887,7 +887,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div class="kf-g"><label>事業所名<em>必須</em><input name="office" required maxlength="100" placeholder="例：グループホーム ひかり"></label>
 <label>法人名<input name="corp" maxlength="100" placeholder="例：株式会社〇〇"></label>
 <label>サービスの種類<select name="service"><option value="">選んでください</option><option>共同生活援助（グループホーム）</option><option>生活介護</option><option>就労継続支援A型</option><option>就労継続支援B型</option><option>就労移行支援</option><option>居宅介護・重度訪問介護</option><option>放課後等デイサービス</option><option>児童発達支援</option><option>短期入所</option><option>施設入所支援</option><option>相談支援</option><option>その他</option></select></label>
-<label>プラン<em>必須</em><select name="plan" required><option value="">選んでください</option><option>標準版（全部入り）今だけ 4,900円（税別）</option><option>基礎版から標準版へ切り替え（差額 10,000円（税別））</option></select></label>
+<label>プラン<em>必須</em><select name="plan" required><option value="">選んでください</option><option>標準版（全部入り）今だけ 4,900円（税別）</option><option>シンプル版から標準版へ切り替え（差額 10,000円（税別））</option></select></label>
 <label>職員数（おおよそ）<input name="staff" maxlength="20" placeholder="例：12名"></label>
 <label>ご担当者名<em>必須</em><input name="name" required maxlength="60" placeholder="例：山田 花子"></label>
 <label>メールアドレス<em>必須</em><input name="mail" type="email" required maxlength="120" placeholder="例：info@example.jp"></label>
@@ -896,7 +896,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <label class="kf-w">ご要望・ご質問<textarea name="note" rows="4" maxlength="1000" placeholder="複数の事業所でのお申し込み、年2回の研修が必要など、何でもお書きください"></textarea></label>
 <input name="website" class="kf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="kf-c"><input type="checkbox" id="kagree" required> <a href="{{{{pre}}}}privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</label>
-<p class="kf-p">標準版（全部入り）・1事業所 <b>19,800円 → 4,900円（税別）</b>（2027年1月31日お申し込み分まで）<br>2027年2月からは基礎版 9,800円／標準版 19,800円（税別）です。<br>放課後等デイサービス・児童発達支援は「安全計画・送迎」を加えた5テーマで、同じ料金です。</p>
+<p class="kf-p">標準版（全部入り）・1事業所 <b>19,800円 → 4,900円（税別）</b>（2027年1月31日お申し込み分まで）<br>2027年2月からはシンプル版 9,800円／標準版 19,800円（税別）です。<br>放課後等デイサービス・児童発達支援は「安全計画・送迎」を加えた5テーマで、同じ料金です。</p>
 <button class="btn arw" type="submit" id="ksend">この内容で申し込む</button>
 <p class="kf-m" id="kmsg" role="status"></p>
 </form>
@@ -919,7 +919,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <details><summary>1本約5分で足りますか。</summary><p>今回調べた自治体の資料では、研修の時間についての決まりは見当たりませんでした。求められているのは、回数・新規採用時の実施・記録です。短いので、忙しい現場でも全員が見やすい長さにしています。</p></details>
   <details><summary>スマホを持っていない職員がいます。</summary><p>事業所のパソコンやタブレットでも見られます。紙の確認テストと受講記録シートもお付けします。</p></details>
   <details><summary>放課後等デイサービス（児童発達支援）です。安全計画の研修も入っていますか。</summary><p>はい。放デイ・児発の事業所さまには、5本目「安全計画・送迎」の動画と、安全計画のひな形（記入例つき）・乗降チェック表などをお付けして、5テーマを同じ4,900円（税別）でお届けします。お申し込みフォームの「サービスの種類」で放課後等デイサービス・児童発達支援をお選びください。</p></details>
-  <details><summary>基礎版と標準版の違いは何ですか。</summary><p>基礎版は各テーマ1本の動画と記録・ひな形のセットです。標準版は各テーマ3本の動画に、集合研修キット・訓練キット・記録の様式まで入った全部入りです。2027年1月31日お申し込み分までは、標準版を4,900円（税別）でお届けします。</p></details>
+  <details><summary>シンプル版と標準版の違いは何ですか。</summary><p>シンプル版は各テーマ1本の動画と記録・ひな形のセットです。標準版は各テーマ3本の動画に、集合研修キット・訓練キット・記録の様式まで入った全部入りです。2027年1月31日お申し込み分までは、標準版を4,900円（税別）でお届けします。</p></details>
   <details><summary>年に2回研修が必要なサービスです。</summary><p>同じ動画を何度でもご覧いただけます。2回目も受講記録に残ります。</p></details>
 </div></section>
 
@@ -932,11 +932,11 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <section><div class="wrap"><div class="cta-b rv">
   <div><div class="label" style="color:#F4B48E"><span class="en">Order</span>お申し込み</div>
   <h2 style="margin-top:14px">研修の準備と記録を、<br>まとめて終わらせませんか。</h2>
-  <p>基礎版 9,800円（税別）／標準版 19,800円（税別）。2027年1月31日お申し込み分までは、全部入りの標準版を4,900円（税別）でお届けします。放課後等デイサービス・児童発達支援は、安全計画・送迎を加えた5テーマで同じ料金です。</p></div>
+  <p>シンプル版 9,800円（税別）／標準版 19,800円（税別）。2027年1月31日お申し込み分までは、全部入りの標準版を4,900円（税別）でお届けします。放課後等デイサービス・児童発達支援は、安全計画・送迎を加えた5テーマで同じ料金です。</p></div>
   <div class="bt"><a class="btn arw" href="{{{{pre}}}}{KS}">お申し込み・お問い合わせ</a><a class="tel" href="mailto:info@kobayashijuku.co.jp?subject=%E6%B3%95%E5%AE%9A%E7%A0%94%E4%BF%AE%E5%8B%95%E7%94%BB%E3%83%91%E3%83%83%E3%82%AF%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">info@kobayashijuku.co.jp<small>メールでもお申し込みいただけます</small></a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
 </div></div></section>"""
     write("kenshu/index.html", page("kenshu/index.html", "障害福祉の法定研修動画パック｜有限会社小林塾",
-        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画（基礎版4本、標準版は4テーマ×3本の12本、各約5分）と集合研修・訓練キット、スマホの確認テスト・自動の受講記録・法定要件の対応表、指針・BCP・委員会議事録のひな形（記入例つき）。準備不要・1事業所の買い切り。基礎版9,800円（税別）・標準版19,800円（税別）、2027年1月31日お申し込み分までは標準版4,900円（税別）。放課後等デイサービス・児童発達支援は安全計画・送迎を加えた5テーマで同じ料金。", kenshu))
+        "障害福祉事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画（シンプル版4本、標準版は4テーマ×3本の12本、各約5分）と集合研修・訓練キット、スマホの確認テスト・自動の受講記録・法定要件の対応表、指針・BCP・委員会議事録のひな形（記入例つき）。準備不要・1事業所の買い切り。シンプル版9,800円（税別）・標準版19,800円（税別）、2027年1月31日お申し込み分までは標準版4,900円（税別）。放課後等デイサービス・児童発達支援は安全計画・送迎を加えた5テーマで同じ料金。", kenshu))
 
     # ---- 介護版 法定研修動画パック（2026-12-09 下書き：料金は承認後に確定） ----
     KP_BASIC_N, KP_STD_N, KP_UNTIL = "9,800", "19,800", "2027年1月31日"  # 通常価格（税別）と、半額キャンペーンの期限
@@ -973,8 +973,8 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 </div></section>
 
 <section><div class="wrap">{label("2つのプラン","Plans")}<h2 class="t" style="margin-bottom:20px">{KP_UNTIL}までは、<br>全部入りの標準版を{KP_CAMP}円（税別）で。</h2>
-<p class="lead" style="margin-bottom:30px">{KP_UNTIL}お申し込み分までは、動画12本とキット一式の標準版を{KP_CAMP}円（税別）でお届けします。2027年2月からは、基礎版{KP_BASIC_N}円（税別）・標準版{KP_STD_N}円（税別）の2つのプランになり、基礎版から標準版へは差額の{KP_DIFF}円（税別）で切り替えられます。</p>
-<table class="tbl rv"><thead><tr><th>届くもの</th><th>基礎版<br>{KP_BASIC_N}円（税別）<br><small>2027年2月から</small></th><th style="text-align:right">標準版<br>{KP_STD_N}円 → 今だけ{KP_CAMP}円（税別）</th></tr></thead><tbody>
+<p class="lead" style="margin-bottom:30px">{KP_UNTIL}お申し込み分までは、動画12本とキット一式の標準版を{KP_CAMP}円（税別）でお届けします。2027年2月からは、シンプル版{KP_BASIC_N}円（税別）・標準版{KP_STD_N}円（税別）の2つのプランになり、シンプル版から標準版へは差額の{KP_DIFF}円（税別）で切り替えられます。</p>
+<table class="tbl rv"><thead><tr><th>届くもの</th><th>シンプル版<br>{KP_BASIC_N}円（税別）<br><small>2027年2月から</small></th><th style="text-align:right">標準版<br>{KP_STD_N}円 → 今だけ{KP_CAMP}円（税別）</th></tr></thead><tbody>
 <tr><td>研修動画</td><td>4本（各テーマの基礎編）</td><td class="y">12本（基礎編・場面別編・判断ワーク編）</td></tr>
 <tr><td>確認テストと受講記録（スマホで答えると自動で記録。印刷用も付き）</td><td>4本</td><td class="y">12本</td></tr>
 <tr><td>研修記録票・受講報告書</td><td>○</td><td class="y">○</td></tr>
@@ -984,7 +984,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <tr><td>集合研修キット（60分・120分の進行ガイド・カード・事例シート・ロールプレイ台本）</td><td>—</td><td class="y">○</td></tr>
 <tr><td>訓練キット（サービス別の机上訓練シナリオ8本・役割カード・訓練記録票）</td><td>—</td><td class="y">○</td></tr>
 <tr><td>未受講者フォロー票・委員会議事録の様式</td><td>—</td><td class="y">○</td></tr>
-<tr><td>基礎版からの切り替え</td><td>—</td><td class="y">差額 {KP_DIFF}円（税別）</td></tr>
+<tr><td>シンプル版からの切り替え</td><td>—</td><td class="y">差額 {KP_DIFF}円（税別）</td></tr>
 </tbody></table>
 <p class="note">※標準版の場面別編・判断ワーク編の動画は、準備ができしだい順次お届けします。</p>
 <div style="margin-top:30px">{kkbtn()}</div></div></section>
@@ -1087,7 +1087,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <div class="kf-g"><label>事業所名<em>必須</em><input name="office" required maxlength="100" placeholder="例：デイサービス ひかり"></label>
 <label>法人名<input name="corp" maxlength="100" placeholder="例：株式会社〇〇"></label>
 <label>サービスの種類<select name="service"><option value="">選んでください</option><option>介護老人福祉施設（特養）</option><option>介護老人保健施設</option><option>介護医療院</option><option>認知症対応型共同生活介護（グループホーム）</option><option>特定施設（有料老人ホーム等）</option><option>小規模多機能・看護小規模多機能</option><option>短期入所</option><option>通所介護・通所リハビリ・地域密着型通所介護</option><option>訪問介護・訪問入浴・訪問看護</option><option>居宅介護支援</option><option>福祉用具貸与・販売</option><option>その他</option></select></label>
-<label>プラン<em>必須</em><select name="plan" required><option value="">選んでください</option><option>標準版（全部入り）今だけ {KP_CAMP}円（税別）</option><option>基礎版から標準版へ切り替え（差額 {KP_DIFF}円（税別））</option></select></label>
+<label>プラン<em>必須</em><select name="plan" required><option value="">選んでください</option><option>標準版（全部入り）今だけ {KP_CAMP}円（税別）</option><option>シンプル版から標準版へ切り替え（差額 {KP_DIFF}円（税別））</option></select></label>
 <label>職員数（おおよそ）<input name="staff" maxlength="20" placeholder="例：25名"></label>
 <label>ご担当者名<em>必須</em><input name="name" required maxlength="60" placeholder="例：山田 花子"></label>
 <label>メールアドレス<em>必須</em><input name="mail" type="email" required maxlength="120" placeholder="例：info@example.jp"></label>
@@ -1096,7 +1096,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 <label class="kf-w">ご要望・ご質問<textarea name="note" rows="4" maxlength="1000" placeholder="複数の事業所でのお申し込みなど、何でもお書きください"></textarea></label>
 <input name="website" class="kf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="kf-c"><input type="checkbox" id="kagree" required> <a href="{{{{pre}}}}privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</label>
-<p class="kf-p">介護版 4テーマ・1事業所 <b>標準版（全部入り）{KP_STD_N}円 → {KP_CAMP}円（税別）</b>（{KP_UNTIL}お申し込み分まで）<br>2027年2月からは基礎版 {KP_BASIC_N}円／標準版 {KP_STD_N}円（税別）です。</p>
+<p class="kf-p">介護版 4テーマ・1事業所 <b>標準版（全部入り）{KP_STD_N}円 → {KP_CAMP}円（税別）</b>（{KP_UNTIL}お申し込み分まで）<br>2027年2月からはシンプル版 {KP_BASIC_N}円／標準版 {KP_STD_N}円（税別）です。</p>
 <button class="btn arw" type="submit" id="ksend">この内容で申し込む</button>
 <p class="kf-m" id="kmsg" role="status"></p>
 </form>
@@ -1118,18 +1118,18 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
   <details><summary>施設で年2回の研修が必要です。同じ動画で2回目をしてもよいですか。</summary><p>同じ教材を時期を分けて使うことを禁じる国の規定は見当たりません。このパックでは、1回目（60分）と2回目（120分）で使う動画・事例・テストを変えられるようにしているので、別の研修として記録できます。</p></details>
   <details><summary>訪問介護・通所介護・居宅介護支援でも使えますか。</summary><p>使えます。場面別編に訪問・通所・ケアマネジャーの場面が入っています。管理者マニュアルに、サービスごとの研修・委員会・訓練の回数をまとめています。</p></details>
   <details><summary>感染症とBCPの「訓練」も、動画で済みますか。</summary><p>訓練は、動画を見るだけでは行ったことになりません。サービス別の机上訓練シナリオと役割カード・訓練記録票をお付けしているので、それに沿って行い、記録してください。</p></details>
-  <details><summary>基礎版を買ったあとで、標準版にできますか。</summary><p>できます。差額の{KP_DIFF}円（税別）で、場面別編・判断ワーク編の動画8本と、集合研修キット・訓練キット・様式をお届けします。お申し込みフォームで「基礎版から標準版へ切り替え」をお選びください。</p></details>
+  <details><summary>シンプル版を買ったあとで、標準版にできますか。</summary><p>できます。差額の{KP_DIFF}円（税別）で、場面別編・判断ワーク編の動画8本と、集合研修キット・訓練キット・様式をお届けします。お申し込みフォームで「シンプル版から標準版へ切り替え」をお選びください。</p></details>
   <details><summary>2027年4月の改正には対応していますか。</summary><p>経過措置が終わるものと、令和9年度改定の案を分けてご案内しています。改定の内容が決まりしだい、資料を無料で更新します。</p></details>
 </div></section>
 
 <section><div class="wrap"><div class="cta-b rv">
   <div><div class="label" style="color:#F4B48E"><span class="en">Order</span>お申し込み</div>
   <h2 style="margin-top:14px">介護の法定研修の準備と記録を、<br>まとめて終わらせませんか。</h2>
-  <p>介護版 4テーマ・1事業所 基礎版 {KP_BASIC_N}円（税別）／標準版 {KP_STD_N}円（税別）。{KP_UNTIL}お申し込み分までは、全部入りの標準版を{KP_CAMP}円（税別）でお届けします。基礎版から標準版へは差額 {KP_DIFF}円（税別）で切り替えられます。</p></div>
+  <p>介護版 4テーマ・1事業所 シンプル版 {KP_BASIC_N}円（税別）／標準版 {KP_STD_N}円（税別）。{KP_UNTIL}お申し込み分までは、全部入りの標準版を{KP_CAMP}円（税別）でお届けします。シンプル版から標準版へは差額 {KP_DIFF}円（税別）で切り替えられます。</p></div>
   <div class="bt"><a class="btn arw" href="#order">お申し込みフォームへ</a><a class="tel" href="mailto:info@kobayashijuku.co.jp?subject=%E4%BB%8B%E8%AD%B7%E3%81%AE%E6%B3%95%E5%AE%9A%E7%A0%94%E4%BF%AE%E5%8B%95%E7%94%BB%E3%83%91%E3%83%83%E3%82%AF">info@kobayashijuku.co.jp<small>メールでもお申し込みいただけます</small></a><a class="tel" href="tel:05036964531">050-3696-4531<small>お電話でのご相談も承ります</small></a></div>
 </div></div></section>"""
     write("kenshu/kaigo/index.html", page("kenshu/kaigo/index.html", "介護の法定研修動画パック｜有限会社小林塾",
-        f"介護事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画（基礎版4本、標準版は4テーマ×3本の12本、各約5分）と、集合研修キット（60分・120分）・サービス別の訓練シナリオ・記録の様式・管理者マニュアル。1事業所の買い切り。基礎版{KP_BASIC_N}円（税別）・標準版{KP_STD_N}円（税別）、{KP_UNTIL}お申し込み分までは標準版{KP_CAMP}円（税別）、基礎版から標準版へは差額{KP_DIFF}円（税別）。", kaigo))
+        f"介護事業所向け。虐待防止・身体拘束等の適正化・感染症・BCPの研修動画（シンプル版4本、標準版は4テーマ×3本の12本、各約5分）と、集合研修キット（60分・120分）・サービス別の訓練シナリオ・記録の様式・管理者マニュアル。1事業所の買い切り。シンプル版{KP_BASIC_N}円（税別）・標準版{KP_STD_N}円（税別）、{KP_UNTIL}お申し込み分までは標準版{KP_CAMP}円（税別）、シンプル版から標準版へは差額{KP_DIFF}円（税別）。", kaigo))
 
     # ---- 無料ツール集（2026-12-04）：見本画面は誰でも見られる。使うのはLINEで友だち登録→使いたいツールを送ってもらってから ----
     LINE_ID = "@946zxquu"
