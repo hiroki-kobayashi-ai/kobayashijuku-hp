@@ -14,7 +14,7 @@ input,select,textarea{border:1.5px solid #a9bcc2;border-radius:8px;background:#f
 button{min-height:46px;padding:8px 20px;border:1.5px solid #a9bcc2;border-radius:8px;background:#fff;font-weight:700;cursor:pointer}
 button:hover{background:var(--pale)}button.p{background:var(--main);border-color:var(--main);color:#fff}button.p:hover{background:#085565}
 button.t{border:0;background:none;color:var(--main);padding:8px 6px;text-decoration:underline;text-underline-offset:4px}
-:focus-visible{outline:3px solid #f0a02c;outline-offset:2px}label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+#login a{color:var(--main)}:focus-visible{outline:3px solid #f0a02c;outline-offset:2px}label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
 .err{color:#a11;font-size:14px;min-height:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -29,7 +29,7 @@ button.t{border:0;background:none;color:var(--main);padding:8px 6px;text-decorat
 @media(max-width:760px){#login{grid-template-columns:minmax(0,1fr);min-height:0}}
 </style>
 <section id="login"><div class="l"><h1>虐待防止・身体拘束<br>適正化等 取組状況</h1><p>委員会・研修・計画の記録を、1つのページで。</p></div>
-<div class="r"><h2>パスワードを入れて開く</h2><form id="lf"><label for="pw">パスワード</label><input id="pw" type="password" autocomplete="current-password"><p class="err" id="le" aria-live="polite"></p><label style="display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px"><input type="checkbox" id="sw" style="width:22px;min-height:22px">パスワードを表示する</label><button class="p" id="go">開く</button></form>
+<div class="r"><h2>パスワードを入れて開く</h2><form id="lf"><label for="pw">パスワード</label><input id="pw" type="password" autocomplete="current-password"><p class="err" id="le" aria-live="polite"></p><label style="display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px"><input type="checkbox" id="sw" style="width:22px;min-height:22px">パスワードを表示する</label><button class="p" id="go">開く</button></form><p class="s" style="margin-top:14px">お使いになった方は、<a href="/kiyaku-kenshu.html#torikumi" target="_blank" rel="noopener">取組状況ページのご利用条件</a>に同意したものとします。<a href="/privacy.html#kenshu" target="_blank" rel="noopener">個人情報の取り扱い</a></p>
 <div class="memo" id="mihon" hidden></div><p class="s" style="margin-top:18px">パスワードが分からない時は、事業所の管理者の方へお尋ねください。</p></div></section>
 
 <style>
@@ -136,7 +136,7 @@ const vJ=()=>{const q=Q(),N=[1,1,q.kt,q.bt],cell=(r,i)=>{const l=r[i].filter(inY
  ${ADM()?`<div class="row"><div><label for="nn">新しい職員のお名前</label><input id="nn" maxlength="40" autocomplete="off"></div><button class="p" data-a="adds">足す</button></div><p class="err" id="ne" aria-live="polite"></p>`:''}`};
 const blank=k=>({k:k||'g',d:today,at:S.mt.length?[...S.mt].sort((a,b)=>a.d<b.d?1:-1)[0].at:'',th:'',b:'',dc:'',sd:'',sh:''});
 const vM=()=>{if(!U.f)U.f=blank();const f=U.f,l=S.mt.filter(x=>inY(x.d)).sort((a,b)=>a.d<b.d?1:-1),ta=(id,la,n,ph)=>`<div class="w"><label for="${id}">${la}</label><textarea id="${id}" data-f="${id}" rows="${n}" maxlength="2000" placeholder="${ph}">${esc(f[id])}</textarea></div>`;
- return`<h2>委員会の議事録</h2><p>保存すると、パソコンでもスマホでも見られ、取組状況に自動で印が付きます。</p><div class="mg ${ADM()?'':'one'}">${ADM()?`<form id="mf" class="f"><h3 class="w">${U.ed?'議事録を直す':'新しく書く'}</h3>${!U.ed&&S.mt.some(x=>x.k===f.k)?'<div class="w"><button type="button" data-a="cp">前回の議事録を写す</button></div>':''}<p class="note w">利用者さんのお名前は書かず、「Aさん」などにしてください。</p>
+ return`<h2>委員会の議事録</h2><p>保存すると、パソコンでもスマホでも見られ、取組状況に自動で印が付きます。</p><div class="mg ${ADM()?'':'one'}">${ADM()?`<form id="mf" class="f"><h3 class="w">${U.ed?'議事録を直す':'新しく書く'}</h3>${!U.ed&&S.mt.some(x=>x.k===f.k)?'<div class="w"><button type="button" data-a="cp">前回の議事録を写す</button></div>':''}<p class="note w">利用者さんのお名前や病名は書かず、「Aさん」などにしてください。</p>
  <div><label for="k">委員会</label><select id="k" data-f="k">${Object.entries(CM).map(([a,b])=>`<option value="${a}" ${f.k===a?'selected':''}>${b}</option>`).join('')}</select></div><div><label for="d">開催日</label><input type="date" id="d" data-f="d" max="${today}" value="${esc(f.d)}"></div>
  <div class="w"><label for="at">出席した方</label><input id="at" data-f="at" maxlength="300" value="${esc(f.at)}"></div>${ta('th','議題',2,'例：1. 上半期の振り返り')}${ta('b','話し合った内容',4,'出た意見や、確かめたこと')}${ta('dc','決まったこと',2,'だれが、いつまでに、何をするか')}
  <div><label for="sd">職員に伝えた日</label><input type="date" id="sd" data-f="sd" max="${today}" value="${esc(f.sd)}"></div><div><label for="sh">伝え方</label><input id="sh" data-f="sh" maxlength="200" placeholder="例：申し送りで説明、回覧" value="${esc(f.sh)}"></div>
@@ -168,7 +168,7 @@ ${ADM()?`<div class="np" style="margin-top:24px">${U.del==='sg'?'<b>チェック
 const PQ=new Map();let pt=0,pf=0;const flush=async()=>{clearTimeout(pt);if(pf){pt=setTimeout(flush,600);return}if(!PQ.size)return;const L=[...PQ.values()].map(({n,st,due,who})=>({n,st,due,who}));PQ.clear();pf=1;const r=await call({a:'do',op:{t:'sgc',L}});pf=0;if(r.out){bye(r.err);return}if(r.err){L.forEach(x=>PQ.has(x.n)||PQ.set(x.n,x));toast('まだ保存できていません。もう一度ためします。');pt=setTimeout(flush,6000)}else if(PQ.size)pt=setTimeout(flush,600);else toast('保存しました。')};
 const sgp=(n,o)=>{const x=S.sg.L.find(x=>x.n===n);Object.assign(x,o);PQ.set(n,x);clearTimeout(pt);pt=setTimeout(flush,1200)};
 addEventListener('beforeunload',e=>{if(PQ.size||pf)e.preventDefault()});
-const draw=()=>{$('login').hidden=!!U.role;$('app').hidden=!U.role;if(!U.role)return;$('sub').textContent=`${S.office}　${ADM()?'管理者の画面':'見るだけの画面'}`;$('fy').innerHTML=years().map(y=>`<option value="${y}" ${y===fy?'selected':''}>令和${y-2018}年度${y===cy?'（今年度）':''}</option>`).join('');$('tabs').innerHTML=TAB.filter(t=>t[0]!=='s'||S.sg).map(([k,n])=>`<button data-a="tab" data-v="${k}" ${U.tab===k?'aria-current="page"':''}>${n}</button>`).join('');$('v').innerHTML={t:vT,j:vJ,m:vM,p:vP,s:vS}[U.tab]();{const n=$('tabs'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}};
+const draw=()=>{$('login').hidden=!!U.role;$('app').hidden=!U.role;if(!U.role)return;$('sub').textContent=`${S.office}　${ADM()?'管理者の画面':'見るだけの画面'}${S.until?'　ご利用期間 '+wa(S.until)+'まで':''}`;$('fy').innerHTML=years().map(y=>`<option value="${y}" ${y===fy?'selected':''}>令和${y-2018}年度${y===cy?'（今年度）':''}</option>`).join('');$('tabs').innerHTML=TAB.filter(t=>t[0]!=='s'||S.sg).map(([k,n])=>`<button data-a="tab" data-v="${k}" ${U.tab===k?'aria-current="page"':''}>${n}</button>`).join('');$('v').innerHTML={t:vT,j:vJ,m:vM,p:vP,s:vS}[U.tab]();{const n=$('tabs'),c=n.querySelector('[aria-current]');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}};
 // 1つの操作を受け口へ送り、返ってきた最新の中身で描き直す
 const op=async(o,t,after)=>{if(busy)return;busy=1;document.body.classList.add('busy');toast('保存しています…');const r=await call(o.t?{a:'do',op:o}:o);busy=0;document.body.classList.remove('busy');if(r.out){bye(r.err);return}if(r.S)S=r.S;else if(r.P)Object.assign(S,r.P);if(r.today)setDay(r.today);if(!r.err&&after)after();if(r.S||r.P||!r.err)draw();toast(r.err||t||'保存しました。');return r};
 $('sw').addEventListener('change',e=>$('pw').type=e.target.checked?'text':'password');
