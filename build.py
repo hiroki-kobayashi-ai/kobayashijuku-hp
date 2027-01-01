@@ -955,7 +955,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
 
 <section style="padding:26px 0 0"><div class="wrap"><a href="{{{{pre}}}}tools/" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:#fff7e8;border:2px solid #e8a33d;border-radius:14px;padding:20px 26px;text-decoration:none;color:inherit">
 <div><b style="display:inline-block;background:#d4603a;color:#fff;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:4px;margin-bottom:8px">今なら</b>
-<div style="font-size:19px;font-weight:700;line-height:1.5">介護事業所の経営・運営に使える<br>無料ソフト（約30本）をプレゼント中</div>
+<div style="font-size:19px;font-weight:700;line-height:1.5">介護事業所の経営・運営に使える<br>無料ソフト（34本）をプレゼント中</div>
 <div style="font-size:13px;opacity:.8;margin-top:4px">勤怠・シフト、給与・年末調整、請求書づくり、委員会の議事録、資金繰りなど、日々の事務に使えるソフトを無料でお使いいただけます。</div></div>
 <span class="btn arw" style="pointer-events:none">無料ソフトを見る</span></a></div></section>
 
@@ -1225,7 +1225,7 @@ try{{if(window.gtag)gtag("event","contact_from_service",{{s:t}})}}catch(e){{}}}}
     cats = "".join(f'<section class="{"bg2" if i % 2 else ""}"><div class="wrap"><h2 class="t tl-cat">{esc(c["cat"])}<small>{len(c["items"])}本</small></h2><div class="tl-g">' + "".join(tool_card(t) for t in c["items"]) + '</div></div></section>' for i, c in enumerate(TOOLS))
     tools = f"""
 <div class="ph"><div class="wrap"><div class="crumb"><a href="../index.html">トップ</a> ／ 無料ツール集</div>{label("無料でお使いいただけます","Free tools")}
-<h1>経理も、集客も、書類づくりも。<br>約30本の無料ツール集</h1>
+<h1>経理も、集客も、書類づくりも。<br>34本の無料ツール集</h1>
 <p>集客・経理・申告・給与・建設業・補助金・保険・相続まで。有料ソフトと同じ水準を目指して作った、当社の業務ツールです。見本画面はどなたでもご覧いただけます。</p>
 <div class="tl-how rv"><div><b>1</b>LINEで「小林塾」を友だち登録</div><div><b>2</b>あいさつメッセージで「合言葉」が届く</div><div><b>3</b>「無料版を使いたい」から開いて、合言葉を入れるとすぐ使えます</div></div>
 <p class="tl-limit rv">いまはお好きな<b>1本</b>をお選びください（<b>お一人さま1本限定</b>）</p>
@@ -1281,7 +1281,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
 .tl-mb h3{font-size:18px;margin:0 0 6px}.tl-mb p{font-size:14px;line-height:1.7;margin:0 0 8px;color:var(--ink2)}.tl-mb b{color:#06C755}.tl-x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#888}
 </style>
 """
-    write("tools/index.html", page("tools/", "無料ツール集（約30本）｜有限会社小林塾",
+    write("tools/index.html", page("tools/", "無料ツール集（34本）｜有限会社小林塾",
         "集客・経理・申告・給与・建設業・補助金・保険・相続の無料ツール集。見本画面はどなたでも見られます。ご利用はLINEの友だち登録から。", tools, "tools/", extra_head=tstyle))
 
 
@@ -1443,7 +1443,7 @@ m.addEventListener("click",function(e){{if(e.target===m||e.target.className==="t
     write("404.html", re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', r'\1="/', nfp))
 
     # ---- サイトマップ ----
-    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kiyaku.html", "kiyaku-shachojuku.html", "kiyaku-kenshu.html", "kiyaku-douga.html", "kiyaku-homepage.html", "kiyaku-free.html", "kiyaku-kojin.html", "kenshu/", "kenshu/kaigo/", "shachojuku/", "tools/", "jimukyoku/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
+    urls = ["", "services.html", "works.html", "price.html", "company.html", "contact.html", "news.html", "column/index.html", "privacy.html", "terms.html", "tokushoho.html", "kiyaku.html", "kiyaku-shachojuku.html", "kiyaku-kenshu.html", "kiyaku-douga.html", "kiyaku-homepage.html", "kiyaku-free.html", "kiyaku-kojin.html", "kenshu/", "kenshu/kaigo/", "shachojuku/", "tools/", "jimukyoku/", "hitori/"] + [f"tools/{t['img'].rsplit('.', 1)[0]}/" for c in TOOLS for t in c["items"] if t["name"] in TOOL_PAGES] + [f"column/{p['slug']}.html" for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(D("sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(D("robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /kenshu/p/\nDisallow: /kenshu/t/\nDisallow: /preview-0166e15a5153f4bbda7474078b/\nSitemap: {BASE}sitemap.xml\n")
@@ -1460,7 +1460,7 @@ def stop_page(n, company, tools_url):
 .o b{{display:block;font-size:16px}}.o span{{font-size:13px;color:#6B7485}}.o1{{border-color:#D2582E;background:#FDF3EC}}.o1 b{{color:#D2582E}}
 .n{{font-size:12px;color:#6B7485;margin:14px 0 0}}.e{{display:none;color:#A32D2D;font-size:14px}}</style></head><body>
 <div class="b"><div class="c"><p class="co">{company}</p><h1>どちらにしますか？</h1><p class="k" id="k"></p>
-<a class="o o1" href="{tools_url}" onclick="try{{if(window.gtag)gtag('event','stop_choose_tools',{{transport_type:'beacon'}})}}catch(e){{}}"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など約30本。見本画面をご覧いただけます</span></a>
+<a class="o o1" href="{tools_url}" onclick="try{{if(window.gtag)gtag('event','stop_choose_tools',{{transport_type:'beacon'}})}}catch(e){{}}"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など34本。見本画面をご覧いただけます</span></a>
 <button class="o" id="stop" type="button"><b>② 今後のご案内を停止する</b><span>押すと配信停止の受付が完了します</span></button>
 <p class="e" id="e">リンクが正しくありません。お手数ですが、このメールに「配信停止」とご返信ください。</p>
 <p class="n">配信停止は②を1回押すだけで完了します。</p></div></div>
